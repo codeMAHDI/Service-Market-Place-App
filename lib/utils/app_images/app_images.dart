@@ -11,7 +11,8 @@ class AppImages {
 
   static const String logo = "$basePath/logo.png";
   static const String image = "$basePath/imagei.png";
-  static const String mapimage = "$basePath/Image+Border.png";
+  static const String imageBorder = "$basePath/Image+Border.png";
+  static const String paymentImage = "$basePath/payment.png";
   static const String confirmbooking = "$basePath/confirmbooking.png";
   static const String bookedImage = "$basePath/bookedImage.png";
   static const String vectorImage = "$basePath/vectorimage.png";

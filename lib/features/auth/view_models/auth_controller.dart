@@ -34,13 +34,15 @@ class AuthController extends GetxController {
   void login() {
     // Implement Login logic here
     print("Login with: ${loginEmailController.text}");
-    // After successful login navigate to home based on role
+    // Navigate to Customer Dashboard temporarily
+    Get.offAllNamed(AppRoutes.customerDashboardScreen);
   }
 
   void register() {
     // Implement Register logic here
     print("Register with: ${registerEmailController.text}");
-    // After successful register
+    // Navigate to Customer Dashboard temporarily
+    Get.offAllNamed(AppRoutes.customerDashboardScreen);
   }
 
   void loginWithPhone() {

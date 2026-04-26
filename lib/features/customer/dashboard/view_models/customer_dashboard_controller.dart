@@ -1,0 +1,18 @@
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import '../../home/views/customer_home_screen.dart';
+import 'package:service_market_place_app/features/profile/views/profile_screen.dart';
+
+class CustomerDashboardController extends GetxController {
+  var selectedIndex = 0.obs;
+
+  final List<Widget> pages = [
+    const CustomerHomeScreen(),
+    const Center(child: Text('Bookings Page')), // Placeholder
+    const ProfileScreen(),
+  ];
+
+  void changePage(int index) {
+    selectedIndex.value = index;
+  }
+}

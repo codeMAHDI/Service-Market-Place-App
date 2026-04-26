@@ -1,6 +1,6 @@
 import 'package:get/get.dart';
-import '../../utils/utils/app_const/app_const.dart';
-import '../../utils/utils/helper/ToastMsg/toast_message.dart';
+import '../../utils/app_const/app_const.dart';
+import '../../utils/helper/ToastMsg/toast_message.dart';
 import '../local/shared_prefe.dart';
 
 class ApiChecker {

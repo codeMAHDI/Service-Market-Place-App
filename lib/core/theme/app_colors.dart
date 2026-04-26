@@ -21,4 +21,6 @@ class AppColors {
   static const Color lightBlue = Color(0xff57b2f4);
   static const Color termsColor = Color(0xff3D8385);
   static const Color orange = Color(0xffFF9800);
+  static const Color primary = Color(0xff246BFD);
+  static const Color dotLight = Color(0xffE2E8F0);
 }

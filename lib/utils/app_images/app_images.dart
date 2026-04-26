@@ -2,18 +2,19 @@ class AppImages {
   static const String basePath = "assets/images";
 
   ///====================== SplashScreen =========================
-  static const String onboarding1 = "$basePath/onboarding1.png";
-  static const String onboarding2 = "$basePath/onboarding2.png";
-  static const String onboarding3 = "$basePath/onboarding3.png";
+  static const String appLogo = "assets/icons/app_logo.png";
 
-  ///====================== Onborading =========================
+  ///====================== Onboarding =========================
+  static const String onboarding1 = "$basePath/onboardin_1.png";
+  static const String onboarding2 = "$basePath/onboardin_2.png";
+  static const String onboarding3 = "$basePath/onboardin_3.png";
+
   static const String logo = "$basePath/logo.png";
   static const String image = "$basePath/imagei.png";
   static const String mapimage = "$basePath/Image+Border.png";
   static const String confirmbooking = "$basePath/confirmbooking.png";
   static const String bookedImage = "$basePath/bookedImage.png";
   static const String vectorImage = "$basePath/vectorimage.png";
-  static const String imgPng = "$basePath/onboarding1.png";
   static const String imgCard = "$basePath/img_card.png";
 
   ///====================== Customer =========================

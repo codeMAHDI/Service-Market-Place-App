@@ -22,6 +22,8 @@ class CustomButton extends StatelessWidget {
     this.imageSrc,
     this.imageSize,
     this.imageSpacing = 8,
+    this.suffixIcon,
+    this.suffixIconColor,
   });
 
   final double height;
@@ -39,6 +41,8 @@ class CustomButton extends StatelessWidget {
   final String? imageSrc;
   final double? imageSize;
   final double imageSpacing;
+  final IconData? suffixIcon;
+  final Color? suffixIconColor;
 
   @override
   Widget build(BuildContext context) {
@@ -84,15 +88,29 @@ class CustomButton extends StatelessWidget {
               textAlign: TextAlign.center,
               text: title,
             ),
+            if (suffixIcon != null) ...[
+              SizedBox(width: imageSpacing),
+              Icon(suffixIcon, color: suffixIconColor ?? textColor, size: imageSize ?? 20.sp),
+            ],
           ],
         )
-            : CustomText(
-          fontSize: fontSize ?? 18.sp,
-          fontWeight: FontWeight.w600,
-          color: textColor,
-          textAlign: TextAlign.center,
-          text: title,
-        ),
+            : Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  CustomText(
+                    fontSize: fontSize ?? 18.sp,
+                    fontWeight: FontWeight.w600,
+                    color: textColor,
+                    textAlign: TextAlign.center,
+                    text: title,
+                  ),
+                  if (suffixIcon != null) ...[
+                    SizedBox(width: imageSpacing),
+                    Icon(suffixIcon, color: suffixIconColor ?? textColor, size: imageSize ?? 20.sp),
+                  ],
+                ],
+              ),
       ),
     );
   }

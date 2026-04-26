@@ -6,6 +6,7 @@ class AppIcons {
   static const String serviceProvider = "$basePath/service_provider.svg";
   static const String guest = "$basePath/guest.svg";
   static const String roleHome = "$basePath/role_home.svg";
+  static const String cleaner = "$basePath/cleaner.png";
 
   ///=========================selectYourRole======================
   static const String googleIcon = "$basePath/google.svg";

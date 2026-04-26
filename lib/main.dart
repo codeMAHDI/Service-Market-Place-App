@@ -1,7 +1,7 @@
-import 'package:barber_app/utils/helper/device_utils/device_utils.dart';
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:service_market_place_app/utils/utils/helper/device_utils/device_utils.dart';
 
 import 'core/theme/app_colors.dart';
 import 'core/app_routes/app_routes.dart';
@@ -45,3 +45,4 @@ class MyApp extends StatelessWidget {
     );
   }
 }
+

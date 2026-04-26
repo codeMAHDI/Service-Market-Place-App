@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 
-import '../../../../core/core/theme/app_colors.dart';
+import '../../../core/theme/app_colors.dart';
 void showCustomSnackBar(String? message, {bool isError = true}) {
   if (message != null && message.isNotEmpty) {
     Fluttertoast.showToast(

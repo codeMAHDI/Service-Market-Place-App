@@ -1,4 +1,4 @@
-import '../../../../data/api/api_url.dart';
+import '../../../data/api/api_url.dart';
 import '../../app_images/app_images.dart';
 
 class ImageHandler{

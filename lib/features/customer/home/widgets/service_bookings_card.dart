@@ -1,13 +1,21 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:service_market_place_app/core/theme/app_colors.dart';
+import 'package:service_market_place_app/features/customer/dashboard/view_models/customer_dashboard_controller.dart';
 
 class ServiceBookingsCard extends StatelessWidget {
   const ServiceBookingsCard({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.all(16),
+    return GestureDetector(
+      onTap: () {
+        if (Get.isRegistered<CustomerDashboardController>()) {
+          Get.find<CustomerDashboardController>().changePage(1);
+        }
+      },
+      child: Container(
+        padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         color: AppColors.white,
         borderRadius: BorderRadius.circular(16),
@@ -67,6 +75,6 @@ class ServiceBookingsCard extends StatelessWidget {
           ),
         ],
       ),
-    );
+    ));
   }
 }

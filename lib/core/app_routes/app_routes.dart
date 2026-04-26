@@ -14,6 +14,7 @@ import 'package:service_market_place_app/features/customer/booking/views/schedul
 import 'package:service_market_place_app/features/customer/booking/views/review_service_screen.dart';
 import 'package:service_market_place_app/features/customer/booking/views/payment_screen.dart';
 import 'package:service_market_place_app/features/customer/booking/views/booking_confirmed_screen.dart';
+import 'package:service_market_place_app/features/customer/bookings/views/booking_details_screen.dart';
 import 'package:service_market_place_app/features/profile/views/edit_profile_screen.dart';
 import 'package:service_market_place_app/features/profile/views/account_settings_screen.dart';
 import 'package:service_market_place_app/features/profile/views/change_password_screen.dart';
@@ -42,6 +43,7 @@ class AppRoutes {
   static const String reviewServiceScreen = "/review_service_screen";
   static const String paymentScreen = "/payment_screen";
   static const String bookingConfirmedScreen = "/booking_confirmed_screen";
+  static const String bookingDetailsScreen = "/booking_details_screen";
 
   /// ==================== PROFILE ROUTES ====================
   static const String editProfileScreen = "/edit_profile_screen";
@@ -79,6 +81,7 @@ class AppRoutes {
     GetPage(name: reviewServiceScreen, page: () => const ReviewServiceScreen()),
     GetPage(name: paymentScreen, page: () => const PaymentScreen()),
     GetPage(name: bookingConfirmedScreen, page: () => const BookingConfirmedScreen()),
+    GetPage(name: bookingDetailsScreen, page: () => const BookingDetailsScreen()),
 
     /// ==================== PROFILE PAGES ====================
     GetPage(name: editProfileScreen, page: () => const EditProfileScreen()),

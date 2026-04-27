@@ -5,6 +5,7 @@ import 'package:service_market_place_app/core/theme/app_colors.dart';
 import 'customer_nav_controller.dart';
 import 'custom_nav_bar.dart';
 import 'package:service_market_place_app/features/chat/views/chat_list_screen.dart';
+import 'package:service_market_place_app/features/profile/views/profile_screen.dart';
 
 class CustomerNavBar extends StatelessWidget {
   const CustomerNavBar({super.key});
@@ -17,7 +18,7 @@ class CustomerNavBar extends StatelessWidget {
       const Center(child: Text("Home Screen")),
       const Center(child: Text("Bookings Screen")),
       const ChatListScreen(),
-      const Center(child: Text("Profile Screen")),
+      const ProfileScreen(),
     ];
 
     return Scaffold(

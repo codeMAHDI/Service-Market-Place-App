@@ -8,6 +8,7 @@ import 'package:service_market_place_app/features/provider/earnings/views/provid
 import 'provider_nav_controller.dart';
 import 'custom_nav_bar.dart';
 import 'package:service_market_place_app/features/chat/views/chat_list_screen.dart';
+import 'package:service_market_place_app/features/profile/views/profile_screen.dart';
 
 class ProviderNavBar extends StatelessWidget {
   const ProviderNavBar({super.key});
@@ -20,7 +21,7 @@ class ProviderNavBar extends StatelessWidget {
       const ProviderHomeScreen(),
       const ProviderEarningsScreen(),
       const ChatListScreen(),
-      const Center(child: Text("Profile Screen")),
+      const ProfileScreen(),
     ];
 
     return Scaffold(

@@ -8,6 +8,12 @@ import 'package:service_market_place_app/features/auth/views/verify_otp_screen.d
 import 'package:service_market_place_app/features/auth/views/set_new_password_screen.dart';
 import 'package:service_market_place_app/features/customer/dashboard/views/customer_dashboard_screen.dart';
 import 'package:service_market_place_app/features/customer/home/views/find_trusted_services_screen.dart';
+import 'package:service_market_place_app/global_widgets/custom_nav_bar/provider_nav_bar.dart';
+import 'package:service_market_place_app/features/provider/profile_setup/views/cleaner_profile_setup_screen.dart';
+import 'package:service_market_place_app/features/provider/jobs/views/open_jobs_screen.dart';
+import 'package:service_market_place_app/features/provider/jobs/views/job_details_screen.dart';
+import 'package:service_market_place_app/features/provider/jobs/views/work_progress_screen.dart';
+import 'package:service_market_place_app/features/provider/jobs/views/job_completed_screen.dart';
 import 'package:service_market_place_app/features/customer/booking/views/book_service_screen.dart';
 import 'package:service_market_place_app/features/customer/booking/views/customize_service_screen.dart';
 import 'package:service_market_place_app/features/customer/booking/views/schedule_service_screen.dart';
@@ -21,6 +27,8 @@ import 'package:service_market_place_app/features/profile/views/account_settings
 import 'package:service_market_place_app/features/profile/views/change_password_screen.dart';
 import 'package:service_market_place_app/features/profile/views/legal_policy_screen.dart';
 import 'package:service_market_place_app/features/profile/views/payment_history_screen.dart';
+import 'package:service_market_place_app/features/chat/views/chat_list_screen.dart';
+import 'package:service_market_place_app/features/chat/views/chat_details_screen.dart';
 
 
 class AppRoutes {
@@ -58,7 +66,14 @@ class AppRoutes {
 
 
   /// ==================== PROVIDER ROLE ROUTES ====================
-
+  static const String providerDashboardScreen = "/provider_dashboard_screen";
+  static const String cleanerProfileSetupScreen = "/cleaner_profile_setup_screen";
+  static const String openJobsScreen = "/open_jobs_screen";
+  static const String jobDetailsScreen = "/job_details_screen";
+  static const String workProgressScreen = "/work_progress_screen";
+  static const String jobCompletedScreen = "/job_completed_screen";
+  static const String chatListScreen = "/chat_list_screen";
+  static const String chatDetailsScreen = "/chat_details_screen";
 
   /// ==================== SHARED ROUTES (Profile - Both Roles) ====================
 
@@ -97,7 +112,14 @@ class AppRoutes {
 
 
     /// ==================== PROVIDER PAGES ====================
-
+    GetPage(name: providerDashboardScreen, page: () => const ProviderNavBar()),
+    GetPage(name: cleanerProfileSetupScreen, page: () => const CleanerProfileSetupScreen()),
+    GetPage(name: openJobsScreen, page: () => const OpenJobsScreen()),
+    GetPage(name: jobDetailsScreen, page: () => const JobDetailsScreen()),
+    GetPage(name: workProgressScreen, page: () => const WorkProgressScreen()),
+    GetPage(name: jobCompletedScreen, page: () => const JobCompletedScreen()),
+    GetPage(name: chatListScreen, page: () => const ChatListScreen()),
+    GetPage(name: chatDetailsScreen, page: () => const ChatDetailsScreen()),
 
     /// ==================== SHARED PAGES (Profile - Both Roles) ====================
 

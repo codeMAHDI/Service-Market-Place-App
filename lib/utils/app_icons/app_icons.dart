@@ -60,4 +60,9 @@ class AppIcons {
   static const String stripe = "$basePath/stripe.svg";
   static const String verifiedBadge = "$basePath/verified.png";
   static const String notification = "$basePath/notification.svg";
+  
+  ///=========================Nav Bar Icons======================
+  static const String chatNavBar = "$basePath/chat.svg";
+  static const String earningNavBar = "$basePath/earning.svg";
+  static const String bookingSvg = "$basePath/booking_svg.svg";
 }

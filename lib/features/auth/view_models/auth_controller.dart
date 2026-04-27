@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:service_market_place_app/core/app_routes/app_routes.dart';
 
+import 'package:service_market_place_app/features/choose_role/view_models/choose_role_controller.dart';
+
 class AuthController extends GetxController {
   // Toggle State
   var isLogin = true.obs;
@@ -34,15 +36,31 @@ class AuthController extends GetxController {
   void login() {
     // Implement Login logic here
     print("Login with: ${loginEmailController.text}");
-    // Navigate to Customer Dashboard temporarily
-    Get.offAllNamed(AppRoutes.customerDashboardScreen);
+    String role = 'Customer';
+    if (Get.isRegistered<ChooseRoleController>()) {
+      role = Get.find<ChooseRoleController>().selectedRole.value;
+    }
+    
+    if (role == 'Cleaner') {
+      Get.offAllNamed(AppRoutes.cleanerProfileSetupScreen);
+    } else {
+      Get.offAllNamed(AppRoutes.customerDashboardScreen);
+    }
   }
 
   void register() {
     // Implement Register logic here
     print("Register with: ${registerEmailController.text}");
-    // Navigate to Customer Dashboard temporarily
-    Get.offAllNamed(AppRoutes.customerDashboardScreen);
+    String role = 'Customer';
+    if (Get.isRegistered<ChooseRoleController>()) {
+      role = Get.find<ChooseRoleController>().selectedRole.value;
+    }
+    
+    if (role == 'Cleaner') {
+      Get.offAllNamed(AppRoutes.cleanerProfileSetupScreen);
+    } else {
+      Get.offAllNamed(AppRoutes.customerDashboardScreen);
+    }
   }
 
   void loginWithPhone() {

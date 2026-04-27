@@ -10,6 +10,7 @@ class CustomerDashboardController extends GetxController {
   final List<Widget> pages = [
     const CustomerHomeScreen(),
     const CustomerBookingsScreen(),
+    const Center(child: Text("Chat Screen")),
     const ProfileScreen(),
   ];
 

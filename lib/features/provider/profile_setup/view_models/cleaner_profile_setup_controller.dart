@@ -32,7 +32,7 @@ class CleanerProfileSetupController extends GetxController {
       return;
     }
     // Proceed to the provider dashboard
-    Get.offAllNamed(AppRoutes.providerDashboardScreen);
+    Get.offAllNamed(AppRoutes.cleanerDashboardScreen);
   }
 
   @override

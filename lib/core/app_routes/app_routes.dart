@@ -30,18 +30,26 @@ import 'package:service_market_place_app/features/profile/views/payment_history_
 import 'package:service_market_place_app/features/chat/views/chat_list_screen.dart';
 import 'package:service_market_place_app/features/chat/views/chat_details_screen.dart';
 
-
 class AppRoutes {
-  /// ==================== COMMON ROUTES (Both Roles) ====================
+  /// ==================== INITIAL & AUTH ROUTES ====================
   static const String splashScreen = "/splash_screen";
   static const String onboardingScreen = "/onboarding_screen";
   static const String chooseRoleScreen = "/choose_role_screen";
-
-  /// ==================== AUTH ROUTES ====================
   static const String authScreen = "/auth_screen";
   static const String forgotPasswordScreen = "/forgot_password_screen";
   static const String verifyOtpScreen = "/verify_otp_screen";
   static const String setNewPasswordScreen = "/set_new_password_screen";
+
+  /// ==================== SHARED ROUTES (Profile & Chat) ====================
+  static const String editProfileScreen = "/edit_profile_screen";
+  static const String accountSettingsScreen = "/account_settings_screen";
+  static const String changePasswordScreen = "/change_password_screen";
+  static const String termsConditionsScreen = "/terms_conditions_screen";
+  static const String privacyPolicyScreen = "/privacy_policy_screen";
+  static const String aboutUsScreen = "/about_us_screen";
+  static const String paymentHistoryScreen = "/payment_history_screen";
+  static const String chatListScreen = "/chat_list_screen";
+  static const String chatDetailsScreen = "/chat_details_screen";
 
   /// ==================== CUSTOMER ROLE ROUTES ====================
   static const String customerDashboardScreen = "/customer_dashboard_screen";
@@ -55,39 +63,34 @@ class AppRoutes {
   static const String bookingDetailsScreen = "/booking_details_screen";
   static const String serviceRatingScreen = "/service_rating_screen";
 
-  /// ==================== PROFILE ROUTES ====================
-  static const String editProfileScreen = "/edit_profile_screen";
-  static const String accountSettingsScreen = "/account_settings_screen";
-  static const String changePasswordScreen = "/change_password_screen";
-  static const String termsConditionsScreen = "/terms_conditions_screen";
-  static const String privacyPolicyScreen = "/privacy_policy_screen";
-  static const String aboutUsScreen = "/about_us_screen";
-  static const String paymentHistoryScreen = "/payment_history_screen";
-
-
   /// ==================== CLEANER ROLE ROUTES ====================
-  static const String providerDashboardScreen = "/provider_dashboard_screen";
+  static const String cleanerDashboardScreen = "/cleaner_dashboard_screen";
   static const String cleanerProfileSetupScreen = "/cleaner_profile_setup_screen";
   static const String openJobsScreen = "/open_jobs_screen";
   static const String jobDetailsScreen = "/job_details_screen";
   static const String workProgressScreen = "/work_progress_screen";
   static const String jobCompletedScreen = "/job_completed_screen";
-  static const String chatListScreen = "/chat_list_screen";
-  static const String chatDetailsScreen = "/chat_details_screen";
-
-  /// ==================== SHARED ROUTES (Profile - Both Roles) ====================
-
 
   static List<GetPage> routes = [
-    /// ==================== COMMON PAGES ====================
+    /// ==================== INITIAL & AUTH PAGES ====================
     GetPage(name: splashScreen, page: () => const SplashScreen()),
     GetPage(name: onboardingScreen, page: () => const OnboardingScreen()),
     GetPage(name: chooseRoleScreen, page: () => const ChooseRoleScreen()),
-    
     GetPage(name: authScreen, page: () => const AuthScreen()),
     GetPage(name: forgotPasswordScreen, page: () => const ForgotPasswordScreen()),
     GetPage(name: verifyOtpScreen, page: () => const VerifyOtpScreen()),
     GetPage(name: setNewPasswordScreen, page: () => const SetNewPasswordScreen()),
+
+    /// ==================== SHARED PAGES (Profile & Chat) ====================
+    GetPage(name: editProfileScreen, page: () => const EditProfileScreen()),
+    GetPage(name: accountSettingsScreen, page: () => const AccountSettingsScreen()),
+    GetPage(name: changePasswordScreen, page: () => const ChangePasswordScreen()),
+    GetPage(name: termsConditionsScreen, page: () => const LegalPolicyScreen(title: 'Terms of Conditions')),
+    GetPage(name: privacyPolicyScreen, page: () => const LegalPolicyScreen(title: 'Privacy Policy')),
+    GetPage(name: aboutUsScreen, page: () => const LegalPolicyScreen(title: 'About us')),
+    GetPage(name: paymentHistoryScreen, page: () => const PaymentHistoryScreen()),
+    GetPage(name: chatListScreen, page: () => const ChatListScreen()),
+    GetPage(name: chatDetailsScreen, page: () => const ChatDetailsScreen()),
 
     /// ==================== CUSTOMER PAGES ====================
     GetPage(name: customerDashboardScreen, page: () => const CustomerDashboardScreen()),
@@ -101,27 +104,12 @@ class AppRoutes {
     GetPage(name: bookingDetailsScreen, page: () => const BookingDetailsScreen()),
     GetPage(name: serviceRatingScreen, page: () => const ServiceRatingScreen()),
 
-    /// ==================== PROFILE PAGES ====================
-    GetPage(name: editProfileScreen, page: () => const EditProfileScreen()),
-    GetPage(name: accountSettingsScreen, page: () => const AccountSettingsScreen()),
-    GetPage(name: changePasswordScreen, page: () => const ChangePasswordScreen()),
-    GetPage(name: termsConditionsScreen, page: () => const LegalPolicyScreen(title: 'Terms of Conditions')),
-    GetPage(name: privacyPolicyScreen, page: () => const LegalPolicyScreen(title: 'Privacy Policy')),
-    GetPage(name: aboutUsScreen, page: () => const LegalPolicyScreen(title: 'About us')),
-    GetPage(name: paymentHistoryScreen, page: () => const PaymentHistoryScreen()),
-
-
     /// ==================== CLEANER PAGES ====================
-    GetPage(name: providerDashboardScreen, page: () => const ProviderNavBar()),
+    GetPage(name: cleanerDashboardScreen, page: () => const ProviderNavBar()),
     GetPage(name: cleanerProfileSetupScreen, page: () => const CleanerProfileSetupScreen()),
     GetPage(name: openJobsScreen, page: () => const OpenJobsScreen()),
     GetPage(name: jobDetailsScreen, page: () => const JobDetailsScreen()),
     GetPage(name: workProgressScreen, page: () => const WorkProgressScreen()),
     GetPage(name: jobCompletedScreen, page: () => const JobCompletedScreen()),
-    GetPage(name: chatListScreen, page: () => const ChatListScreen()),
-    GetPage(name: chatDetailsScreen, page: () => const ChatDetailsScreen()),
-
-
   ];
 }
-

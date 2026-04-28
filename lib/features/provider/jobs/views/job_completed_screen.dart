@@ -133,7 +133,7 @@ class JobCompletedScreen extends StatelessWidget {
                 width: double.infinity,
                 child: MaterialButton(
                   onPressed: () {
-                    Get.offAllNamed(AppRoutes.providerDashboardScreen);
+                    Get.offAllNamed(AppRoutes.cleanerDashboardScreen);
                   },
                   color: AppColors.primary,
                   elevation: 0,
@@ -156,7 +156,7 @@ class JobCompletedScreen extends StatelessWidget {
                 width: double.infinity,
                 child: OutlinedButton(
                   onPressed: () {
-                    Get.offAllNamed(AppRoutes.providerDashboardScreen);
+                    Get.offAllNamed(AppRoutes.cleanerDashboardScreen);
                     final navBarController = Get.find<ProviderNavController>();
                     navBarController.changeIndex(1); // Index 1 is Earnings
                   },

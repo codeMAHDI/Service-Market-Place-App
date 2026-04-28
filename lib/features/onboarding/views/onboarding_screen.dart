@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:service_market_place_app/core/theme/app_colors.dart';
 import '../view_models/onboarding_controller.dart';
 import '../../../global_widgets/custom_text/custom_text.dart';
@@ -12,7 +13,7 @@ class OnboardingScreen extends StatelessWidget {
     final controller = Get.find<OnboardingController>();
 
     return Scaffold(
-      backgroundColor: const Color(0xFFF8F9FA), // Slightly off-white matching design
+      backgroundColor: const Color(0xFFF8F9FA),
       body: SafeArea(
         child: Column(
           children: [
@@ -28,14 +29,14 @@ class OnboardingScreen extends StatelessWidget {
                   ),
                   child: const CustomText(
                     text: 'Skip',
-                    fontSize: 16,
+                    fontSize: 14,
                     fontWeight: FontWeight.w600,
                     color: AppColors.greyShade,
                   ),
                 ),
               ),
             ),
-
+            SizedBox(height: 30,),
             // PageView for content
             Expanded(
               child: PageView.builder(
@@ -50,12 +51,14 @@ class OnboardingScreen extends StatelessWidget {
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         // Image
-                        Expanded(
-                          flex: 3,
-                          child: Center(
+                        Center(
+                          child: ClipRRect(
+                            borderRadius: BorderRadius.circular(28.r),
                             child: Image.asset(
                               page.image,
-                              fit: BoxFit.contain,
+                              height: 390.h,
+                              width: 326.w,
+                              fit: BoxFit.cover,
                             ),
                           ),
                         ),
@@ -70,7 +73,7 @@ class OnboardingScreen extends StatelessWidget {
                                 textAlign: TextAlign.center,
                                 text: TextSpan(
                                   style: const TextStyle(
-                                    fontSize: 32,
+                                    fontSize: 30,
                                     fontWeight: FontWeight.w800,
                                     color: AppColors.black,
                                     height: 1.2,
@@ -91,6 +94,7 @@ class OnboardingScreen extends StatelessWidget {
                               CustomText(
                                 text: page.subtitle,
                                 textAlign: TextAlign.center,
+                                fontWeight: FontWeight.w500,
                                 fontSize: 16,
                                 color: AppColors.greyShade,
                               ),

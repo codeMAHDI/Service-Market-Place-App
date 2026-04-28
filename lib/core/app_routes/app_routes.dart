@@ -65,7 +65,7 @@ class AppRoutes {
   static const String paymentHistoryScreen = "/payment_history_screen";
 
 
-  /// ==================== PROVIDER ROLE ROUTES ====================
+  /// ==================== CLEANER ROLE ROUTES ====================
   static const String providerDashboardScreen = "/provider_dashboard_screen";
   static const String cleanerProfileSetupScreen = "/cleaner_profile_setup_screen";
   static const String openJobsScreen = "/open_jobs_screen";
@@ -111,7 +111,7 @@ class AppRoutes {
     GetPage(name: paymentHistoryScreen, page: () => const PaymentHistoryScreen()),
 
 
-    /// ==================== PROVIDER PAGES ====================
+    /// ==================== CLEANER PAGES ====================
     GetPage(name: providerDashboardScreen, page: () => const ProviderNavBar()),
     GetPage(name: cleanerProfileSetupScreen, page: () => const CleanerProfileSetupScreen()),
     GetPage(name: openJobsScreen, page: () => const OpenJobsScreen()),
@@ -121,7 +121,6 @@ class AppRoutes {
     GetPage(name: chatListScreen, page: () => const ChatListScreen()),
     GetPage(name: chatDetailsScreen, page: () => const ChatDetailsScreen()),
 
-    /// ==================== SHARED PAGES (Profile - Both Roles) ====================
 
   ];
 }

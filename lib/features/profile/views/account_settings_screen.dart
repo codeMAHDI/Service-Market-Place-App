@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:service_market_place_app/core/app_routes/app_routes.dart';
 import 'package:service_market_place_app/core/theme/app_colors.dart';
-import 'package:service_market_place_app/global_widgets/custom_dialog.dart';
+import 'package:service_market_place_app/global_widgets/custom_dialog/custom_dialog.dart';
 
 class AccountSettingsScreen extends StatelessWidget {
   const AccountSettingsScreen({super.key});

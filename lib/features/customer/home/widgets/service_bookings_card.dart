@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:service_market_place_app/core/theme/app_colors.dart';
 import 'package:service_market_place_app/features/customer/dashboard/view_models/customer_dashboard_controller.dart';
+import 'package:service_market_place_app/global_widgets/custom_image/custom_image.dart';
+import 'package:service_market_place_app/utils/app_icons/app_icons.dart';
 import '../../../../global_widgets/custom_text/custom_text.dart';
 
 class ServiceBookingsCard extends StatelessWidget {
@@ -35,11 +37,7 @@ class ServiceBookingsCard extends StatelessWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              const Icon(
-                Icons.calendar_today_outlined,
-                color: AppColors.primary,
-                size: 20,
-              ),
+              CustomImage(imageSrc: AppIcons.bookings,imageColor: AppColors.primary,height: 20,width: 20),
               Container(
                 padding: const EdgeInsets.all(6),
                 decoration: const BoxDecoration(
@@ -47,10 +45,11 @@ class ServiceBookingsCard extends StatelessWidget {
                   shape: BoxShape.circle,
                 ),
                 child: const CustomText(
+                  bottom: 1,
                   text: '2',
                   color: AppColors.white,
-                  fontSize: 12,
-                  fontWeight: FontWeight.bold,
+                  fontSize: 16,
+                  fontWeight: FontWeight.w500,
                 ),
               ),
             ],
@@ -58,7 +57,7 @@ class ServiceBookingsCard extends StatelessWidget {
           const SizedBox(height: 12),
           const CustomText(
             text: 'Service Bookings',
-            fontSize: 16,
+            fontSize: 18,
             fontWeight: FontWeight.bold,
             color: AppColors.black,
           ),
@@ -66,7 +65,7 @@ class ServiceBookingsCard extends StatelessWidget {
           CustomText(
             text: 'Ongoing',
             fontSize: 14,
-            color: AppColors.black.withOpacity(0.6),
+            color: AppColors.gery2,
           ),
         ],
       ),

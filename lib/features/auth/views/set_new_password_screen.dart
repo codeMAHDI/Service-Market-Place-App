@@ -54,7 +54,8 @@ class SetNewPasswordScreen extends StatelessWidget {
               hintText: 'Enter your password',
               hintStyle: const TextStyle(fontSize: 14, color: AppColors.gery2),
               isPassword: true,
-              prefixIcon: const Icon(Icons.lock_outline, color: AppColors.gery2, size: 20),
+              prefixIcon: const Icon(
+                  Icons.lock_outline, color: AppColors.gery2, size: 20),
               fillColor: AppColors.white,
               fieldBorderColor: AppColors.gery2.withOpacity(0.3),
             ),
@@ -74,7 +75,8 @@ class SetNewPasswordScreen extends StatelessWidget {
               hintText: 'Enter your password',
               hintStyle: const TextStyle(fontSize: 14, color: AppColors.gery2),
               isPassword: true,
-              prefixIcon: const Icon(Icons.lock_outline, color: AppColors.gery2, size: 20),
+              prefixIcon: const Icon(
+                  Icons.lock_outline, color: AppColors.gery2, size: 20),
               fillColor: AppColors.white,
               fieldBorderColor: AppColors.gery2.withOpacity(0.3),
             ),

@@ -19,7 +19,7 @@ class TrustedServicesSection extends StatelessWidget {
           children: [
             const CustomText(
               text: 'Find Trusted Services',
-              fontSize: 18,
+              fontSize: 20,
               fontWeight: FontWeight.bold,
               color: AppColors.black,
             ),

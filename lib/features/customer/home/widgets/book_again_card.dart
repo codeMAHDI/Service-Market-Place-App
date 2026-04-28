@@ -26,13 +26,13 @@ class BookAgainCard extends StatelessWidget {
           Container(
             padding: const EdgeInsets.all(12),
             decoration: BoxDecoration(
-              color: AppColors.primary,
+              color: Color(0xFF0040A1),
               borderRadius: BorderRadius.circular(12),
             ),
             child: const Icon(
               Icons.history,
               color: AppColors.white,
-              size: 24,
+              size: 22,
             ),
           ),
           const SizedBox(width: 16),
@@ -42,7 +42,7 @@ class BookAgainCard extends StatelessWidget {
               children: [
                 const CustomText(
                   text: 'Book Again?',
-                  fontSize: 16,
+                  fontSize: 14,
                   fontWeight: FontWeight.bold,
                   color: AppColors.black,
                 ),
@@ -62,7 +62,7 @@ class BookAgainCard extends StatelessWidget {
               foregroundColor: AppColors.black,
               elevation: 0,
               shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(12),
+                borderRadius: BorderRadius.circular(40),
               ),
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
             ),

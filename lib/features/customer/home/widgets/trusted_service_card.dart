@@ -30,8 +30,8 @@ class TrustedServiceCard extends StatelessWidget {
                 borderRadius: BorderRadius.circular(12),
                 child: Image.asset(
                   imagePath,
-                  height: 80,
-                  width: 80,
+                  height: 96,
+                  width: 96,
                   fit: BoxFit.cover,
                 ),
               ),
@@ -45,19 +45,19 @@ class TrustedServiceCard extends StatelessWidget {
                         Container(
                           padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                           decoration: BoxDecoration(
-                            color: const Color(0xFFE2F4E9), // Light green
-                            borderRadius: BorderRadius.circular(4),
+                            color: const Color(0xFFA1F5BC), // Light green
+                            borderRadius: BorderRadius.circular(10),
                           ),
                           child: const CustomText(
                             text: 'CLEANING',
                             fontSize: 10,
                             fontWeight: FontWeight.bold,
-                            color: Color(0xFF2A9D5C),
+                            color: AppColors.black,
                           ),
                         ),
-                        const SizedBox(width: 8),
+                        const SizedBox(width: 22),
                         const Icon(Icons.star, color: AppColors.orange, size: 14),
-                        const SizedBox(width: 4),
+                        const SizedBox(width: 2),
                         const CustomText(
                           text: '3.4',
                           fontSize: 12,
@@ -74,7 +74,7 @@ class TrustedServiceCard extends StatelessWidget {
                     const SizedBox(height: 8),
                     const CustomText(
                       text: 'Premium House\nClean',
-                      fontSize: 16,
+                      fontSize: 18,
                       fontWeight: FontWeight.bold,
                       color: AppColors.black,
                       textAlign: TextAlign.start,
@@ -83,7 +83,7 @@ class TrustedServiceCard extends StatelessWidget {
                     Row(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        const Icon(Icons.location_on_outlined, size: 14, color: AppColors.greyShade),
+                        const Icon(Icons.location_on_outlined, size: 16, color: AppColors.greyShade),
                         const SizedBox(width: 4),
                         Expanded(
                           child: CustomText(
@@ -103,7 +103,7 @@ class TrustedServiceCard extends StatelessWidget {
           const SizedBox(height: 24),
           CustomText(
             text: 'AVAILABLE PACKAGES',
-            fontSize: 10,
+            fontSize: 12,
             fontWeight: FontWeight.bold,
             color: AppColors.black.withOpacity(0.5),
           ),
@@ -112,7 +112,7 @@ class TrustedServiceCard extends StatelessWidget {
           _buildPackageItem('Office Cleaning', '\$20'),
           _buildPackageItem('Fridge Cleaning', '\$20'),
           _buildPackageItem('Table Clean', '\$5'),
-          const SizedBox(height: 24),
+          const SizedBox(height: 5),
           Row(
             children: [
               Expanded(
@@ -175,7 +175,7 @@ class TrustedServiceCard extends StatelessWidget {
                 child: const Icon(
                   Icons.check,
                   color: AppColors.white,
-                  size: 14,
+                  size: 16,
                 ),
               ),
               const SizedBox(width: 12),

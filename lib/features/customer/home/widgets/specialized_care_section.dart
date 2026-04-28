@@ -13,7 +13,7 @@ class SpecializedCareSection extends StatelessWidget {
       children: [
         const CustomText(
           text: 'Specialized Care',
-          fontSize: 18,
+          fontSize: 20,
           fontWeight: FontWeight.bold,
           color: AppColors.black,
         ),
@@ -50,7 +50,7 @@ class SpecializedCareSection extends StatelessWidget {
     required String rating,
   }) {
     return Container(
-      width: 160,
+      width: 254,
       decoration: BoxDecoration(
         color: AppColors.white,
         borderRadius: BorderRadius.circular(16),
@@ -72,7 +72,7 @@ class SpecializedCareSection extends StatelessWidget {
                 borderRadius: const BorderRadius.vertical(top: Radius.circular(16)),
                 child: Image.asset(
                   imagePath,
-                  height: 100,
+                  height: 110,
                   width: double.infinity,
                   fit: BoxFit.cover,
                 ),
@@ -83,19 +83,19 @@ class SpecializedCareSection extends StatelessWidget {
                 child: Container(
                   padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
                   decoration: BoxDecoration(
-                    color: const Color(0xFFE2F4E9),
+                    color: const Color(0xFFA1F5BC),
                     borderRadius: BorderRadius.circular(8),
                   ),
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      const Icon(Icons.star, color: Color(0xFF2A9D5C), size: 10),
+                      const Icon(Icons.star, color:AppColors.black, size: 10),
                       const SizedBox(width: 2),
                       CustomText(
                         text: rating,
                         fontSize: 10,
                         fontWeight: FontWeight.bold,
-                        color: const Color(0xFF2A9D5C),
+                        color: AppColors.black,
                       ),
                     ],
                   ),
@@ -115,7 +115,7 @@ class SpecializedCareSection extends StatelessWidget {
                     children: [
                       CustomText(
                         text: title,
-                        fontSize: 12,
+                        fontSize: 14,
                         fontWeight: FontWeight.bold,
                         color: AppColors.black,
                         maxLines: 1,
@@ -136,11 +136,19 @@ class SpecializedCareSection extends StatelessWidget {
                   decoration: BoxDecoration(
                     color: AppColors.background,
                     shape: BoxShape.circle,
+                    border: Border.all(color: AppColors.gery2.withOpacity(0.2)),
+                    boxShadow: [
+                      BoxShadow(
+                        color: AppColors.lightBlue.withOpacity(0.2),
+                        blurRadius: 10,
+                        offset: const Offset(0, 4),
+                      )
+                    ],
                   ),
                   child: const Icon(
                     Icons.add,
                     color: AppColors.primary,
-                    size: 16,
+                    size: 20,
                   ),
                 ),
               ],

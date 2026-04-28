@@ -45,8 +45,8 @@ class HomeHeader extends StatelessWidget {
           children: [
             SvgPicture.asset(
               AppIcons.notification,
-              height: 28,
-              width: 28,
+              height: 24,
+              width: 24,
               colorFilter: const ColorFilter.mode(AppColors.primary, BlendMode.srcIn),
             ),
             Positioned(

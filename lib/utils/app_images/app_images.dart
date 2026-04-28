@@ -23,5 +23,5 @@ class AppImages {
   static const String luxuryNailSalon = "$basePath/Luxury Nail Salon Setup.png";
   static const String premiumBarberShop = "$basePath/img.png";
 
-  ///====================== Provider =========================
+  ///====================== Cleaner =========================
 }

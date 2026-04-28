@@ -22,8 +22,8 @@ class SplashScreen extends StatelessWidget {
           Center(
             child: Image.asset(
               AppImages.appLogo,
-              width: 150,
-              height: 150,
+              width: 170,
+              height: 170,
             ),
           ),
           const Spacer(),
@@ -31,7 +31,7 @@ class SplashScreen extends StatelessWidget {
             padding: EdgeInsets.only(bottom: 40.0),
             child: SpinKitThreeBounce(
               color: AppColors.primary,
-              size: 30.0,
+              size: 35.0,
             ),
           ),
         ],

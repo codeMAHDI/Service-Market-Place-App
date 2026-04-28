@@ -7,6 +7,8 @@ import '../../../../global_widgets/custom_text/custom_text.dart';
 
 import '../view_models/cleaner_profile_setup_controller.dart';
 
+import 'package:service_market_place_app/global_widgets/custom_royel_appbar/custom_royel_appbar.dart';
+
 class CleanerProfileSetupScreen extends StatelessWidget {
   const CleanerProfileSetupScreen({super.key});
 
@@ -16,20 +18,9 @@ class CleanerProfileSetupScreen extends StatelessWidget {
 
     return Scaffold(
       backgroundColor: AppColors.background,
-      appBar: AppBar(
-        backgroundColor: AppColors.background,
-        elevation: 0,
-        centerTitle: true,
-        leading: IconButton(
-          icon: const Icon(Icons.arrow_back, color: AppColors.black),
-          onPressed: () => Get.back(),
-        ),
-        title: CustomText(
-          text: 'Build your profile',
-          fontSize: 18.sp,
-          fontWeight: FontWeight.bold,
-          color: AppColors.black,
-        ),
+      appBar: const CustomRoyelAppbar(
+        titleName: 'Build your profile',
+        leftIcon: true,
       ),
       body: SingleChildScrollView(
         padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 10.h),

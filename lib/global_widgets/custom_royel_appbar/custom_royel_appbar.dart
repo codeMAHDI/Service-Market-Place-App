@@ -12,6 +12,7 @@ class CustomRoyelAppbar extends StatelessWidget implements PreferredSizeWidget {
   final bool? leftIcon;
   final bool showAddButton;
   final Color? titleColor;
+  final PreferredSizeWidget? bottom;
 
   const CustomRoyelAppbar({
     super.key,
@@ -22,6 +23,7 @@ class CustomRoyelAppbar extends StatelessWidget implements PreferredSizeWidget {
     this.leftIcon = false,
     this.showAddButton = false,
     this.titleColor,
+    this.bottom,
   });
 
   @override
@@ -83,9 +85,10 @@ class CustomRoyelAppbar extends StatelessWidget implements PreferredSizeWidget {
         fontWeight: FontWeight.w700,
         color: AppColors.red,
       ),
+      bottom: bottom,
     );
   }
 
   @override
-  Size get preferredSize => const Size.fromHeight(60);
+  Size get preferredSize => Size.fromHeight(80 + (bottom?.preferredSize.height ?? 0));
 }

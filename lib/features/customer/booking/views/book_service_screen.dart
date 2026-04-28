@@ -6,6 +6,8 @@ import '../view_models/booking_controller.dart';
 import '../widgets/provider_info_card.dart';
 import '../widgets/service_type_item.dart';
 
+import 'package:service_market_place_app/global_widgets/custom_royel_appbar/custom_royel_appbar.dart';
+
 class BookServiceScreen extends StatelessWidget {
   const BookServiceScreen({super.key});
 
@@ -15,20 +17,9 @@ class BookServiceScreen extends StatelessWidget {
 
     return Scaffold(
       backgroundColor: AppColors.white,
-      appBar: AppBar(
-        backgroundColor: AppColors.white,
-        elevation: 0,
-        centerTitle: true,
-        leading: IconButton(
-          icon: const Icon(Icons.arrow_back, color: AppColors.black),
-          onPressed: () => Get.back(),
-        ),
-        title: const CustomText(
-          text: 'Book Service',
-          fontSize: 18,
-          fontWeight: FontWeight.bold,
-          color: AppColors.black,
-        ),
+      appBar: const CustomRoyelAppbar(
+        titleName: 'Book Service',
+        leftIcon: true,
       ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 16.0),

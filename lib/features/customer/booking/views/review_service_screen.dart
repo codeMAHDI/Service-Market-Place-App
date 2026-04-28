@@ -6,6 +6,8 @@ import '../../../../global_widgets/custom_text/custom_text.dart';
 import '../view_models/booking_controller.dart';
 import '../widgets/provider_info_card.dart';
 
+import 'package:service_market_place_app/global_widgets/custom_royel_appbar/custom_royel_appbar.dart';
+
 class ReviewServiceScreen extends StatelessWidget {
   const ReviewServiceScreen({super.key});
 
@@ -15,20 +17,9 @@ class ReviewServiceScreen extends StatelessWidget {
 
     return Scaffold(
       backgroundColor: AppColors.background,
-      appBar: AppBar(
-        backgroundColor: AppColors.white,
-        elevation: 0,
-        centerTitle: true,
-        leading: IconButton(
-          icon: const Icon(Icons.arrow_back, color: AppColors.black),
-          onPressed: () => Get.back(),
-        ),
-        title: const CustomText(
-          text: 'Review Service',
-          fontSize: 18,
-          fontWeight: FontWeight.bold,
-          color: AppColors.black,
-        ),
+      appBar: const CustomRoyelAppbar(
+        titleName: 'Review Booking',
+        leftIcon: true,
       ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(24.0),

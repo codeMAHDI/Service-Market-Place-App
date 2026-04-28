@@ -5,6 +5,8 @@ import 'package:service_market_place_app/core/theme/app_colors.dart';
 import 'package:service_market_place_app/utils/app_images/app_images.dart';
 import '../../../../global_widgets/custom_text/custom_text.dart';
 
+import 'package:service_market_place_app/global_widgets/custom_royel_appbar/custom_royel_appbar.dart';
+
 class BookingDetailsScreen extends StatelessWidget {
   const BookingDetailsScreen({super.key});
 
@@ -16,20 +18,9 @@ class BookingDetailsScreen extends StatelessWidget {
 
     return Scaffold(
       backgroundColor: AppColors.white,
-      appBar: AppBar(
-        backgroundColor: AppColors.white,
-        elevation: 0,
-        centerTitle: true,
-        leading: IconButton(
-          icon: const Icon(Icons.arrow_back, color: AppColors.black),
-          onPressed: () => Get.back(),
-        ),
-        title: const CustomText(
-          text: 'Service Details',
-          fontSize: 18,
-          fontWeight: FontWeight.bold,
-          color: AppColors.black,
-        ),
+      appBar: const CustomRoyelAppbar(
+        titleName: 'Booking Details',
+        leftIcon: true,
       ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),

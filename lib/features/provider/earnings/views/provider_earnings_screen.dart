@@ -6,6 +6,8 @@ import '../../../../global_widgets/custom_text/custom_text.dart';
 
 import '../view_models/provider_earnings_controller.dart';
 
+import 'package:service_market_place_app/global_widgets/custom_royel_appbar/custom_royel_appbar.dart';
+
 class ProviderEarningsScreen extends StatelessWidget {
   const ProviderEarningsScreen({super.key});
 
@@ -15,17 +17,9 @@ class ProviderEarningsScreen extends StatelessWidget {
 
     return Scaffold(
       backgroundColor: AppColors.background,
-      appBar: AppBar(
-        backgroundColor: AppColors.background,
-        elevation: 0,
-        centerTitle: true,
-        automaticallyImplyLeading: false,
-        title: CustomText(
-          text: 'Earnings',
-          fontSize: 18.sp,
-          fontWeight: FontWeight.bold,
-          color: AppColors.black,
-        ),
+      appBar: const CustomRoyelAppbar(
+        titleName: 'Earnings',
+        leftIcon: true,
       ),
       body: SingleChildScrollView(
         padding: EdgeInsets.only(left: 20.w, right: 20.w, top: 10.h, bottom: 100.h),

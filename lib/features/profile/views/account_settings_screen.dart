@@ -5,6 +5,8 @@ import 'package:service_market_place_app/core/theme/app_colors.dart';
 import 'package:service_market_place_app/global_widgets/custom_dialog/custom_dialog.dart';
 import '../../../global_widgets/custom_text/custom_text.dart';
 
+import 'package:service_market_place_app/global_widgets/custom_royel_appbar/custom_royel_appbar.dart';
+
 class AccountSettingsScreen extends StatelessWidget {
   const AccountSettingsScreen({super.key});
 
@@ -12,20 +14,9 @@ class AccountSettingsScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.background,
-      appBar: AppBar(
-        backgroundColor: AppColors.background,
-        elevation: 0,
-        centerTitle: false,
-        leading: IconButton(
-          icon: const Icon(Icons.arrow_back, color: AppColors.black),
-          onPressed: () => Get.back(),
-        ),
-        title: const CustomText(
-          text: 'Account Settings',
-          fontSize: 18,
-          fontWeight: FontWeight.bold,
-          color: AppColors.primary,
-        ),
+      appBar: const CustomRoyelAppbar(
+        titleName: 'Account Settings',
+        leftIcon: true,
       ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),

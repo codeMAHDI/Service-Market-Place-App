@@ -5,6 +5,8 @@ import 'package:service_market_place_app/core/theme/app_colors.dart';
 import '../../../../global_widgets/custom_text/custom_text.dart';
 import '../view_models/booking_controller.dart';
 
+import 'package:service_market_place_app/global_widgets/custom_royel_appbar/custom_royel_appbar.dart';
+
 class ScheduleServiceScreen extends StatelessWidget {
   const ScheduleServiceScreen({super.key});
 
@@ -26,20 +28,9 @@ class ScheduleServiceScreen extends StatelessWidget {
 
     return Scaffold(
       backgroundColor: AppColors.white,
-      appBar: AppBar(
-        backgroundColor: AppColors.white,
-        elevation: 0,
-        centerTitle: true,
-        leading: IconButton(
-          icon: const Icon(Icons.arrow_back, color: AppColors.black),
-          onPressed: () => Get.back(),
-        ),
-        title: const CustomText(
-          text: 'Schedule Service',
-          fontSize: 18,
-          fontWeight: FontWeight.bold,
-          color: AppColors.black,
-        ),
+      appBar: const CustomRoyelAppbar(
+        titleName: 'Schedule Service',
+        leftIcon: true,
       ),
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.start,

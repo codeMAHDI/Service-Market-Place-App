@@ -3,6 +3,8 @@ import 'package:get/get.dart';
 import 'package:service_market_place_app/core/theme/app_colors.dart';
 import '../../../global_widgets/custom_text/custom_text.dart';
 
+import 'package:service_market_place_app/global_widgets/custom_royel_appbar/custom_royel_appbar.dart';
+
 class LegalPolicyScreen extends StatelessWidget {
   final String title;
 
@@ -15,20 +17,9 @@ class LegalPolicyScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.background,
-      appBar: AppBar(
-        backgroundColor: AppColors.background,
-        elevation: 0,
-        centerTitle: false,
-        leading: IconButton(
-          icon: const Icon(Icons.arrow_back, color: AppColors.black),
-          onPressed: () => Get.back(),
-        ),
-        title: CustomText(
-          text: title,
-          fontSize: 18,
-          fontWeight: FontWeight.bold,
-          color: AppColors.primary,
-        ),
+      appBar: const CustomRoyelAppbar(
+        titleName: 'Privacy Policy',
+        leftIcon: true,
       ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),

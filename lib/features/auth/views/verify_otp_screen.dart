@@ -7,6 +7,8 @@ import '../../../core/app_routes/app_routes.dart';
 import '../view_models/auth_controller.dart';
 import '../../../global_widgets/custom_text/custom_text.dart';
 
+import 'package:service_market_place_app/global_widgets/custom_royel_appbar/custom_royel_appbar.dart';
+
 class VerifyOtpScreen extends StatelessWidget {
   const VerifyOtpScreen({super.key});
 
@@ -16,13 +18,9 @@ class VerifyOtpScreen extends StatelessWidget {
 
     return Scaffold(
       backgroundColor: AppColors.white,
-      appBar: AppBar(
-        backgroundColor: AppColors.white,
-        elevation: 0,
-        leading: IconButton(
-          icon: const Icon(Icons.arrow_back, color: AppColors.black),
-          onPressed: () => Get.back(),
-        ),
+      appBar: const CustomRoyelAppbar(
+        titleName: 'Verification',
+        leftIcon: true,
       ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.symmetric(horizontal: 24.0),

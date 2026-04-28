@@ -6,6 +6,8 @@ import '../../../../global_widgets/custom_text/custom_text.dart';
 
 import '../view_models/work_progress_controller.dart';
 
+import 'package:service_market_place_app/global_widgets/custom_royel_appbar/custom_royel_appbar.dart';
+
 class WorkProgressScreen extends StatelessWidget {
   const WorkProgressScreen({super.key});
 
@@ -15,20 +17,9 @@ class WorkProgressScreen extends StatelessWidget {
 
     return Scaffold(
       backgroundColor: AppColors.background,
-      appBar: AppBar(
-        backgroundColor: AppColors.white,
-        elevation: 0,
-        centerTitle: true,
-        leading: IconButton(
-          icon: const Icon(Icons.arrow_back, color: AppColors.black),
-          onPressed: () => Get.back(),
-        ),
-        title: CustomText(
-          text: 'Work Progress',
-          fontSize: 18.sp,
-          fontWeight: FontWeight.bold,
-          color: AppColors.black,
-        ),
+      appBar: const CustomRoyelAppbar(
+        titleName: 'Work Progress',
+        leftIcon: true,
       ),
       body: SingleChildScrollView(
         child: Column(

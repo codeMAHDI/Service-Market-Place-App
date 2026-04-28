@@ -4,6 +4,7 @@ import 'package:service_market_place_app/core/app_routes/app_routes.dart';
 import 'package:service_market_place_app/core/theme/app_colors.dart';
 import 'package:service_market_place_app/utils/app_images/app_images.dart';
 import '../../../../global_widgets/custom_text/custom_text.dart';
+import 'package:service_market_place_app/global_widgets/custom_royel_appbar/custom_royel_appbar.dart';
 
 class CustomerBookingsScreen extends StatefulWidget {
   const CustomerBookingsScreen({super.key});
@@ -31,16 +32,9 @@ class _CustomerBookingsScreenState extends State<CustomerBookingsScreen> with Si
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.background,
-      appBar: AppBar(
-        backgroundColor: AppColors.white,
-        elevation: 0,
-        centerTitle: false,
-        title: const CustomText(
-          text: 'Service Bookings',
-          fontSize: 20,
-          fontWeight: FontWeight.bold,
-          color: AppColors.black,
-        ),
+      appBar: CustomRoyelAppbar(
+        titleName: 'Service Bookings',
+        leftIcon: false,
         bottom: TabBar(
           controller: _tabController,
           labelColor: AppColors.primary,

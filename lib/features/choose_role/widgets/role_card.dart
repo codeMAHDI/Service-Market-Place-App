@@ -58,14 +58,17 @@ class RoleCard extends StatelessWidget {
                 CustomText(
                   text: title,
                   fontSize: 18,
+                  maxLines: 2,
+                  textAlign: TextAlign.center,
                   fontWeight: FontWeight.bold,
                   color: AppColors.black,
                 ),
                 const SizedBox(height: 8),
                 CustomText(
                   text: subtitle,
-                  textAlign: TextAlign.center,
                   fontSize: 14,
+                  maxLines: 2,
+                  textAlign: TextAlign.center,
                   color: AppColors.greyShade,
                 ),
               ],

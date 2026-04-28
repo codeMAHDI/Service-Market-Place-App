@@ -7,6 +7,8 @@ import '../view_models/choose_role_controller.dart';
 import '../widgets/role_card.dart';
 import '../../../global_widgets/custom_text/custom_text.dart';
 
+import 'package:service_market_place_app/global_widgets/custom_royel_appbar/custom_royel_appbar.dart';
+
 class ChooseRoleScreen extends StatelessWidget {
   const ChooseRoleScreen({super.key});
 
@@ -16,13 +18,8 @@ class ChooseRoleScreen extends StatelessWidget {
 
     return Scaffold(
       backgroundColor: AppColors.white,
-      appBar: AppBar(
-        backgroundColor: AppColors.white,
-        elevation: 0,
-        leading: IconButton(
-          icon: const Icon(Icons.arrow_back, color: AppColors.black),
-          onPressed: () => Get.back(),
-        ),
+      appBar: const CustomRoyelAppbar(
+        leftIcon: true,
       ),
       body: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 24.0),
@@ -32,14 +29,14 @@ class ChooseRoleScreen extends StatelessWidget {
             const SizedBox(height: 16),
             const CustomText(
               text: 'Select Your Role',
-              fontSize: 28,
+              fontSize: 24,
               fontWeight: FontWeight.bold,
               color: AppColors.black,
             ),
             const SizedBox(height: 8),
             const CustomText(
               text: "Choose how you'll use our app",
-              fontSize: 16,
+              fontSize: 18,
               color: AppColors.greyShade,
             ),
             const SizedBox(height: 40),

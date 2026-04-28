@@ -6,6 +6,8 @@ import 'package:service_market_place_app/features/chat/view_models/chat_controll
 import '../../../global_widgets/custom_text/custom_text.dart';
 import '../models/chat_model.dart';
 
+import 'package:service_market_place_app/global_widgets/custom_royel_appbar/custom_royel_appbar.dart';
+
 class ChatDetailsScreen extends StatelessWidget {
   const ChatDetailsScreen({super.key});
 
@@ -16,20 +18,9 @@ class ChatDetailsScreen extends StatelessWidget {
 
     return Scaffold(
       backgroundColor: AppColors.white,
-      appBar: AppBar(
-        backgroundColor: AppColors.white,
-        elevation: 0,
-        centerTitle: true,
-        leading: IconButton(
-          icon: const Icon(Icons.arrow_back, color: AppColors.black),
-          onPressed: () => Get.back(),
-        ),
-        title: CustomText(
-          text: 'Messages',
-          fontSize: 20.sp,
-          fontWeight: FontWeight.bold,
-          color: AppColors.black,
-        ),
+      appBar: const CustomRoyelAppbar(
+        titleName: 'Chat',
+        leftIcon: true,
       ),
       body: Column(
         children: [

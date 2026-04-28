@@ -7,6 +7,8 @@ import 'package:service_market_place_app/global_widgets/custom_dialog/custom_dia
 import '../../../global_widgets/custom_text/custom_text.dart';
 import '../widgets/profile_menu_item.dart';
 
+import 'package:service_market_place_app/global_widgets/custom_royel_appbar/custom_royel_appbar.dart';
+
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});
 
@@ -14,16 +16,8 @@ class ProfileScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.background,
-      appBar: AppBar(
-        backgroundColor: AppColors.background,
-        elevation: 0,
-        centerTitle: true,
-        title: CustomText(
-          text: 'My Profile',
-          fontSize: 20.sp,
-          fontWeight: FontWeight.bold,
-          color: AppColors.primary,
-        ),
+      appBar: const CustomRoyelAppbar(
+        titleName: 'Profile',
       ),
       body: SingleChildScrollView(
         padding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 20.h),

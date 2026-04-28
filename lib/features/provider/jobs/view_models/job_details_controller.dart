@@ -2,6 +2,8 @@ import 'package:get/get.dart';
 import 'package:service_market_place_app/core/app_routes/app_routes.dart';
 import 'package:service_market_place_app/features/chat/view_models/chat_controller.dart';
 
+import '../../../chat/models/chat_model.dart';
+
 class ChecklistItem {
   final String title;
   final bool isCompleted;

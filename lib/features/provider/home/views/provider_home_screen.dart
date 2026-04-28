@@ -13,7 +13,7 @@ class ProviderHomeScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final controller = Get.put(ProviderHomeController());
+    final controller = Get.find<ProviderHomeController>();
 
     return Scaffold(
       backgroundColor: AppColors.background,

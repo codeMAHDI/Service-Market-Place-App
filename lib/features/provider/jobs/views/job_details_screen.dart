@@ -11,7 +11,7 @@ class JobDetailsScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final controller = Get.put(JobDetailsController());
+    final controller = Get.find<JobDetailsController>();
 
     return Scaffold(
       backgroundColor: AppColors.background,

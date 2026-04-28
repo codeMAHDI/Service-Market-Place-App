@@ -4,6 +4,7 @@ import 'package:get/get.dart';
 import 'package:service_market_place_app/core/theme/app_colors.dart';
 import 'package:service_market_place_app/features/chat/view_models/chat_controller.dart';
 import '../../../global_widgets/custom_text/custom_text.dart';
+import '../models/chat_model.dart';
 
 class ChatDetailsScreen extends StatelessWidget {
   const ChatDetailsScreen({super.key});

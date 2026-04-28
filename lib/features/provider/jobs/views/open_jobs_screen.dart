@@ -11,7 +11,7 @@ class OpenJobsScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final controller = Get.put(OpenJobsController());
+    final controller = Get.find<OpenJobsController>();
 
     return Scaffold(
       backgroundColor: AppColors.background,

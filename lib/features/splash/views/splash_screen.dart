@@ -11,7 +11,7 @@ class SplashScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     // Initialize controller
-    Get.put(SplashController());
+    Get.find<SplashController>();
 
     return Scaffold(
       backgroundColor: AppColors.white,

@@ -29,6 +29,20 @@ import 'package:service_market_place_app/features/profile/views/legal_policy_scr
 import 'package:service_market_place_app/features/profile/views/payment_history_screen.dart';
 import 'package:service_market_place_app/features/chat/views/chat_list_screen.dart';
 import 'package:service_market_place_app/features/chat/views/chat_details_screen.dart';
+import 'package:service_market_place_app/features/chat/bindings/chat_binding.dart';
+import 'package:service_market_place_app/features/customer/booking/bindings/booking_binding.dart';
+import 'package:service_market_place_app/features/customer/dashboard/bindings/customer_dashboard_binding.dart';
+import 'package:service_market_place_app/features/customer/home/bindings/customer_home_binding.dart';
+import 'package:service_market_place_app/features/splash/bindings/splash_binding.dart';
+import 'package:service_market_place_app/features/onboarding/bindings/onboarding_binding.dart';
+import 'package:service_market_place_app/features/choose_role/bindings/choose_role_binding.dart';
+import 'package:service_market_place_app/features/auth/bindings/auth_binding.dart';
+import 'package:service_market_place_app/features/provider/earnings/bindings/provider_earnings_binding.dart';
+import 'package:service_market_place_app/features/provider/home/bindings/provider_home_binding.dart';
+import 'package:service_market_place_app/features/provider/jobs/bindings/open_jobs_binding.dart';
+import 'package:service_market_place_app/features/provider/jobs/bindings/job_details_binding.dart';
+import 'package:service_market_place_app/features/provider/jobs/bindings/work_progress_binding.dart';
+import 'package:service_market_place_app/features/provider/profile_setup/bindings/cleaner_profile_setup_binding.dart';
 
 class AppRoutes {
   /// ==================== INITIAL & AUTH ROUTES ====================
@@ -73,13 +87,13 @@ class AppRoutes {
 
   static List<GetPage> routes = [
     /// ==================== INITIAL & AUTH PAGES ====================
-    GetPage(name: splashScreen, page: () => const SplashScreen()),
-    GetPage(name: onboardingScreen, page: () => const OnboardingScreen()),
-    GetPage(name: chooseRoleScreen, page: () => const ChooseRoleScreen()),
-    GetPage(name: authScreen, page: () => const AuthScreen()),
-    GetPage(name: forgotPasswordScreen, page: () => const ForgotPasswordScreen()),
-    GetPage(name: verifyOtpScreen, page: () => const VerifyOtpScreen()),
-    GetPage(name: setNewPasswordScreen, page: () => const SetNewPasswordScreen()),
+    GetPage(name: splashScreen, page: () => const SplashScreen(), binding: SplashBinding()),
+    GetPage(name: onboardingScreen, page: () => const OnboardingScreen(), binding: OnboardingBinding()),
+    GetPage(name: chooseRoleScreen, page: () => const ChooseRoleScreen(), binding: ChooseRoleBinding()),
+    GetPage(name: authScreen, page: () => const AuthScreen(), binding: AuthBinding()),
+    GetPage(name: forgotPasswordScreen, page: () => const ForgotPasswordScreen(), binding: AuthBinding()),
+    GetPage(name: verifyOtpScreen, page: () => const VerifyOtpScreen(), binding: AuthBinding()),
+    GetPage(name: setNewPasswordScreen, page: () => const SetNewPasswordScreen(), binding: AuthBinding()),
 
     /// ==================== SHARED PAGES (Profile & Chat) ====================
     GetPage(name: editProfileScreen, page: () => const EditProfileScreen()),
@@ -89,27 +103,27 @@ class AppRoutes {
     GetPage(name: privacyPolicyScreen, page: () => const LegalPolicyScreen(title: 'Privacy Policy')),
     GetPage(name: aboutUsScreen, page: () => const LegalPolicyScreen(title: 'About us')),
     GetPage(name: paymentHistoryScreen, page: () => const PaymentHistoryScreen()),
-    GetPage(name: chatListScreen, page: () => const ChatListScreen()),
-    GetPage(name: chatDetailsScreen, page: () => const ChatDetailsScreen()),
+    GetPage(name: chatListScreen, page: () => const ChatListScreen(), binding: ChatBinding()),
+    GetPage(name: chatDetailsScreen, page: () => const ChatDetailsScreen(), binding: ChatBinding()),
 
     /// ==================== CUSTOMER PAGES ====================
-    GetPage(name: customerDashboardScreen, page: () => const CustomerDashboardScreen()),
-    GetPage(name: findTrustedServicesScreen, page: () => const FindTrustedServicesScreen()),
-    GetPage(name: bookServiceScreen, page: () => const BookServiceScreen()),
-    GetPage(name: customizeServiceScreen, page: () => const CustomizeServiceScreen()),
-    GetPage(name: scheduleServiceScreen, page: () => const ScheduleServiceScreen()),
-    GetPage(name: reviewServiceScreen, page: () => const ReviewServiceScreen()),
-    GetPage(name: paymentScreen, page: () => const PaymentScreen()),
-    GetPage(name: bookingConfirmedScreen, page: () => const BookingConfirmedScreen()),
+    GetPage(name: customerDashboardScreen, page: () => const CustomerDashboardScreen(), binding: CustomerDashboardBinding()),
+    GetPage(name: findTrustedServicesScreen, page: () => const FindTrustedServicesScreen(), binding: CustomerHomeBinding()),
+    GetPage(name: bookServiceScreen, page: () => const BookServiceScreen(), binding: BookingBinding()),
+    GetPage(name: customizeServiceScreen, page: () => const CustomizeServiceScreen(), binding: BookingBinding()),
+    GetPage(name: scheduleServiceScreen, page: () => const ScheduleServiceScreen(), binding: BookingBinding()),
+    GetPage(name: reviewServiceScreen, page: () => const ReviewServiceScreen(), binding: BookingBinding()),
+    GetPage(name: paymentScreen, page: () => const PaymentScreen(), binding: BookingBinding()),
+    GetPage(name: bookingConfirmedScreen, page: () => const BookingConfirmedScreen(), binding: BookingBinding()),
     GetPage(name: bookingDetailsScreen, page: () => const BookingDetailsScreen()),
     GetPage(name: serviceRatingScreen, page: () => const ServiceRatingScreen()),
 
     /// ==================== CLEANER PAGES ====================
-    GetPage(name: cleanerDashboardScreen, page: () => const ProviderNavBar()),
-    GetPage(name: cleanerProfileSetupScreen, page: () => const CleanerProfileSetupScreen()),
-    GetPage(name: openJobsScreen, page: () => const OpenJobsScreen()),
-    GetPage(name: jobDetailsScreen, page: () => const JobDetailsScreen()),
-    GetPage(name: workProgressScreen, page: () => const WorkProgressScreen()),
-    GetPage(name: jobCompletedScreen, page: () => const JobCompletedScreen()),
+    GetPage(name: cleanerDashboardScreen, page: () => const ProviderNavBar(), binding: ProviderHomeBinding()),
+    GetPage(name: cleanerProfileSetupScreen, page: () => const CleanerProfileSetupScreen(), binding: CleanerProfileSetupBinding()),
+    GetPage(name: openJobsScreen, page: () => const OpenJobsScreen(), binding: OpenJobsBinding()),
+    GetPage(name: jobDetailsScreen, page: () => const JobDetailsScreen(), binding: JobDetailsBinding()),
+    GetPage(name: workProgressScreen, page: () => const WorkProgressScreen(), binding: WorkProgressBinding()),
+    GetPage(name: jobCompletedScreen, page: () => const JobCompletedScreen(), binding: WorkProgressBinding()),
   ];
 }

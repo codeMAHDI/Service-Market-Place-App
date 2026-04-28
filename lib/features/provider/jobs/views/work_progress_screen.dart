@@ -11,7 +11,7 @@ class WorkProgressScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final controller = Get.put(WorkProgressController());
+    final controller = Get.find<WorkProgressController>();
 
     return Scaffold(
       backgroundColor: AppColors.background,

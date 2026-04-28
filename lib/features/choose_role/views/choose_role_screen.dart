@@ -12,7 +12,7 @@ class ChooseRoleScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final controller = Get.put(ChooseRoleController(), permanent: true);
+    final controller = Get.find<ChooseRoleController>();
 
     return Scaffold(
       backgroundColor: AppColors.white,

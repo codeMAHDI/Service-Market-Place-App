@@ -12,7 +12,7 @@ class CleanerProfileSetupScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final controller = Get.put(CleanerProfileSetupController());
+    final controller = Get.find<CleanerProfileSetupController>();
 
     return Scaffold(
       backgroundColor: AppColors.background,

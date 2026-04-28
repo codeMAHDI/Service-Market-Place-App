@@ -11,7 +11,7 @@ class BookServiceScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final controller = Get.put(BookingController());
+    final controller = Get.find<BookingController>();
 
     return Scaffold(
       backgroundColor: AppColors.white,

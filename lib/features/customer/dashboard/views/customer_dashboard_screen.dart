@@ -10,7 +10,7 @@ class CustomerDashboardScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final controller = Get.put(CustomerDashboardController());
+    final controller = Get.find<CustomerDashboardController>();
 
     String role = 'Customer';
     if (Get.isRegistered<ChooseRoleController>()) {

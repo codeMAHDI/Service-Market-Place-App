@@ -9,7 +9,7 @@ class OnboardingScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final controller = Get.put(OnboardingController());
+    final controller = Get.find<OnboardingController>();
 
     return Scaffold(
       backgroundColor: const Color(0xFFF8F9FA), // Slightly off-white matching design

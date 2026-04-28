@@ -13,8 +13,8 @@ class CustomerHomeScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // Initialize controller if needed
-    Get.put(CustomerHomeController());
+    // Controller is initialized via CustomerDashboardBinding or CustomerHomeBinding
+    Get.find<CustomerHomeController>();
 
     return Scaffold(
       backgroundColor: AppColors.white,

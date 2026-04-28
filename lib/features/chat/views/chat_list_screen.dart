@@ -5,13 +5,14 @@ import 'package:service_market_place_app/core/app_routes/app_routes.dart';
 import 'package:service_market_place_app/core/theme/app_colors.dart';
 import 'package:service_market_place_app/features/chat/view_models/chat_controller.dart';
 import '../../../global_widgets/custom_text/custom_text.dart';
+import '../models/chat_model.dart';
 
 class ChatListScreen extends StatelessWidget {
   const ChatListScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final controller = Get.put(ChatController());
+    final controller = Get.find<ChatController>();
 
     return Scaffold(
       backgroundColor: AppColors.white,

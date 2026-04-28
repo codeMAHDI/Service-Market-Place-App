@@ -3,7 +3,7 @@ import 'package:get/get.dart';
 import 'package:service_market_place_app/core/theme/app_colors.dart';
 import 'package:service_market_place_app/utils/app_images/app_images.dart';
 import '../view_models/auth_controller.dart';
-import '../widgets/labeled_text_field.dart';
+import 'package:service_market_place_app/global_widgets/custom_text_field/custom_text_field.dart';
 import '../../../global_widgets/custom_text/custom_text.dart';
 
 import 'package:service_market_place_app/global_widgets/custom_royel_appbar/custom_royel_appbar.dart';
@@ -18,7 +18,6 @@ class SetNewPasswordScreen extends StatelessWidget {
     return Scaffold(
       backgroundColor: AppColors.white,
       appBar: const CustomRoyelAppbar(
-        titleName: 'Set New Password',
         leftIcon: true,
       ),
       body: SingleChildScrollView(
@@ -29,31 +28,55 @@ class SetNewPasswordScreen extends StatelessWidget {
             const SizedBox(height: 20),
             Image.asset(
               AppImages.appLogo,
-              height: 80,
-              width: 80,
+              height: 70,
+              width: 70,
             ),
             const SizedBox(height: 80),
             const CustomText(
               text: 'SET A NEW PASSWORD',
-              fontSize: 20,
+              fontSize: 16,
               fontWeight: FontWeight.bold,
               color: AppColors.black,
             ),
             const SizedBox(height: 40),
-            LabeledTextField(
-              label: 'New Password',
+            const Align(
+              alignment: Alignment.centerLeft,
+              child: CustomText(
+                text: 'New Password',
+                fontSize: 16,
+                fontWeight: FontWeight.w500,
+                color: AppColors.black_04,
+              ),
+            ),
+            const SizedBox(height: 8),
+            CustomTextField(
+              textEditingController: controller.newPasswordController,
               hintText: 'Enter your password',
-              controller: controller.newPasswordController,
+              hintStyle: const TextStyle(fontSize: 14, color: AppColors.gery2),
               isPassword: true,
-              prefixIcon: const Icon(Icons.lock_outline, color: AppColors.gery2),
+              prefixIcon: const Icon(Icons.lock_outline, color: AppColors.gery2, size: 20),
+              fillColor: AppColors.white,
+              fieldBorderColor: AppColors.gery2.withOpacity(0.3),
             ),
             const SizedBox(height: 20),
-            LabeledTextField(
-              label: 'Confirm New Password',
+            const Align(
+              alignment: Alignment.centerLeft,
+              child: CustomText(
+                text: 'Confirm New Password',
+                fontSize: 16,
+                fontWeight: FontWeight.w500,
+                color: AppColors.black_04,
+              ),
+            ),
+            const SizedBox(height: 8),
+            CustomTextField(
+              textEditingController: controller.confirmNewPasswordController,
               hintText: 'Enter your password',
-              controller: controller.confirmNewPasswordController,
+              hintStyle: const TextStyle(fontSize: 14, color: AppColors.gery2),
               isPassword: true,
-              prefixIcon: const Icon(Icons.lock_outline, color: AppColors.gery2),
+              prefixIcon: const Icon(Icons.lock_outline, color: AppColors.gery2, size: 20),
+              fillColor: AppColors.white,
+              fieldBorderColor: AppColors.gery2.withOpacity(0.3),
             ),
             const SizedBox(height: 40),
             SizedBox(

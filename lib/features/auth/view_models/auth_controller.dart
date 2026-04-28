@@ -25,6 +25,7 @@ class AuthController extends GetxController {
   // Controllers for Set New Password
   final newPasswordController = TextEditingController();
   final confirmNewPasswordController = TextEditingController();
+  final otpController = TextEditingController();
 
   // OTP
   var currentOtp = ''.obs;
@@ -79,7 +80,8 @@ class AuthController extends GetxController {
 
   void verifyOtp() {
     // Implement OTP verification logic
-    print("Verifying OTP: ${currentOtp.value}");
+    String otp = otpController.text.isNotEmpty ? otpController.text : currentOtp.value;
+    print("Verifying OTP: $otp");
     Get.toNamed(AppRoutes.setNewPasswordScreen);
   }
 
@@ -101,6 +103,7 @@ class AuthController extends GetxController {
     forgotPasswordEmailController.dispose();
     newPasswordController.dispose();
     confirmNewPasswordController.dispose();
+    otpController.dispose();
     super.onClose();
   }
 }

@@ -7,6 +7,7 @@ import '../../../global_widgets/custom_text/custom_text.dart';
 import '../models/chat_model.dart';
 
 import 'package:service_market_place_app/global_widgets/custom_royel_appbar/custom_royel_appbar.dart';
+import 'package:service_market_place_app/global_widgets/custom_text_field/custom_text_field.dart';
 
 class ChatDetailsScreen extends StatelessWidget {
   const ChatDetailsScreen({super.key});
@@ -174,27 +175,13 @@ class ChatDetailsScreen extends StatelessWidget {
       child: Row(
         children: [
           Expanded(
-            child: Container(
-              padding: EdgeInsets.symmetric(horizontal: 16.w),
-              decoration: BoxDecoration(
-                color: AppColors.white,
-                borderRadius: BorderRadius.circular(12.r),
-                border: Border.all(color: AppColors.black.withOpacity(0.5)),
-              ),
-              child: Row(
-                children: [
-                  Expanded(
-                    child: TextField(
-                      controller: controller.messageController,
-                      decoration: const InputDecoration(
-                        hintText: 'Type something...',
-                        border: InputBorder.none,
-                      ),
-                    ),
-                  ),
-                  Icon(Icons.image_outlined, color: AppColors.black.withOpacity(0.6)),
-                ],
-              ),
+            child: CustomTextField(
+              textEditingController: controller.messageController,
+              hintText: 'Type something...',
+              fillColor: AppColors.white,
+              fieldBorderColor: AppColors.black.withOpacity(0.5),
+              fieldBorderRadius: 12.r,
+              suffixIcon: Icon(Icons.image_outlined, color: AppColors.black.withOpacity(0.6)),
             ),
           ),
           SizedBox(width: 12.w),

@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:service_market_place_app/core/theme/app_colors.dart';
 import '../view_models/auth_controller.dart';
-import 'labeled_text_field.dart';
+import 'package:service_market_place_app/global_widgets/custom_text_field/custom_text_field.dart';
 import '../../../global_widgets/custom_text/custom_text.dart';
 
 class RegisterForm extends StatelessWidget {
@@ -15,41 +15,87 @@ class RegisterForm extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        LabeledTextField(
-          label: 'Full Name',
+        const CustomText(
+          text: 'Full Name',
+          fontSize: 16,
+          fontWeight: FontWeight.w500,
+          color: AppColors.black_04,
+        ),
+        const SizedBox(height: 8),
+        CustomTextField(
+          textEditingController: controller.registerNameController,
           hintText: 'Enter your full name',
-          controller: controller.registerNameController,
+          hintStyle: TextStyle(fontSize: 14, color: AppColors.gery2),
+          prefixIcon: const Icon(Icons.person_outline, color: AppColors.gery2,size: 20,),
+          fillColor: AppColors.white,
+          fieldBorderColor: AppColors.gery2.withOpacity(0.3),
         ),
         const SizedBox(height: 20),
-        LabeledTextField(
-          label: 'Email Address',
+        const CustomText(
+          text: 'Email Address',
+          fontSize: 16,
+          fontWeight: FontWeight.w500,
+          color: AppColors.black_04,
+        ),
+        const SizedBox(height: 8),
+        CustomTextField(
+          textEditingController: controller.registerEmailController,
           hintText: 'Enter your email or phone',
-          controller: controller.registerEmailController,
-          prefixIcon: const Icon(Icons.email_outlined, color: AppColors.gery2),
+          hintStyle: TextStyle(fontSize: 14, color: AppColors.gery2),
+          prefixIcon: const Icon(Icons.email_outlined, color: AppColors.gery2,size: 20,),
           keyboardType: TextInputType.emailAddress,
+          fillColor: AppColors.white,
+          fieldBorderColor: AppColors.gery2.withOpacity(0.3),
         ),
         const SizedBox(height: 20),
-        LabeledTextField(
-          label: 'Location',
+        const CustomText(
+          text: 'Location',
+          fontSize: 16,
+          fontWeight: FontWeight.w500,
+          color: AppColors.black_04,
+        ),
+        const SizedBox(height: 8),
+        CustomTextField(
+          textEditingController: controller.registerLocationController,
           hintText: 'Location',
-          controller: controller.registerLocationController,
-          prefixIcon: const Icon(Icons.location_on_outlined, color: AppColors.gery2),
+          hintStyle: TextStyle(fontSize: 14, color: AppColors.gery2),
+          prefixIcon: const Icon(Icons.location_on_outlined, color: AppColors.gery2,size: 20,),
+          fillColor: AppColors.white,
+          fieldBorderColor: AppColors.gery2.withOpacity(0.3),
         ),
         const SizedBox(height: 20),
-        LabeledTextField(
-          label: 'Password',
+        const CustomText(
+          text: 'Password',
+          fontSize: 16,
+          fontWeight: FontWeight.w500,
+          color: AppColors.black_04,
+        ),
+        const SizedBox(height: 8),
+        CustomTextField(
+          textEditingController: controller.registerPasswordController,
+          hintStyle: TextStyle(fontSize: 14, color: AppColors.gery2),
           hintText: 'Enter your password',
-          controller: controller.registerPasswordController,
           isPassword: true,
-          prefixIcon: const Icon(Icons.lock_outline, color: AppColors.gery2),
+          prefixIcon: const Icon(Icons.lock_outline, color: AppColors.gery2,size: 20,),
+          fillColor: AppColors.white,
+          fieldBorderColor: AppColors.gery2.withOpacity(0.3),
         ),
         const SizedBox(height: 20),
-        LabeledTextField(
-          label: 'Confirm Password',
+        const CustomText(
+          text: 'Confirm Password',
+          fontSize: 16,
+          fontWeight: FontWeight.w500,
+          color: AppColors.black_04,
+        ),
+        const SizedBox(height: 8),
+        CustomTextField(
+          textEditingController: controller.registerConfirmPasswordController,
           hintText: 'Enter your password',
-          controller: controller.registerConfirmPasswordController,
           isPassword: true,
-          prefixIcon: const Icon(Icons.lock_outline, color: AppColors.gery2),
+          hintStyle: TextStyle(fontSize: 14, color: AppColors.gery2),
+          prefixIcon: const Icon(Icons.lock_outline, color: AppColors.gery2,size: 20,),
+          fillColor: AppColors.white,
+          fieldBorderColor: AppColors.gery2.withOpacity(0.3),
         ),
         const SizedBox(height: 30),
         SizedBox(
@@ -71,20 +117,6 @@ class RegisterForm extends StatelessWidget {
               color: AppColors.white,
             ),
           ),
-        ),
-        const SizedBox(height: 30),
-        Row(
-          children: [
-            Expanded(child: Divider(color: AppColors.gery2.withOpacity(0.3))),
-            const Padding(
-              padding: EdgeInsets.symmetric(horizontal: 16),
-              child: CustomText(
-                text: 'Sing up with',
-                color: AppColors.greyShade,
-              ),
-            ),
-            Expanded(child: Divider(color: AppColors.gery2.withOpacity(0.3))),
-          ],
         ),
         const SizedBox(height: 40),
       ],

@@ -28,8 +28,8 @@ class AuthScreen extends StatelessWidget {
               // App Logo
               Image.asset(
                 AppImages.appLogo,
-                height: 80,
-                width: 80,
+                height: 70,
+                width: 70,
               ),
               const SizedBox(height: 16),
               
@@ -39,6 +39,7 @@ class AuthScreen extends StatelessWidget {
                 ? const CustomText(
                     text: 'Get started with easy cleaning services',
                     fontSize: 16,
+                    fontWeight: FontWeight.w500,
                     color: AppColors.greyShade,
                   )
                 : const SizedBox.shrink()),

@@ -3,7 +3,7 @@ import 'package:get/get.dart';
 import 'package:service_market_place_app/core/theme/app_colors.dart';
 import 'package:service_market_place_app/utils/app_images/app_images.dart';
 import '../view_models/auth_controller.dart';
-import '../widgets/labeled_text_field.dart';
+import 'package:service_market_place_app/global_widgets/custom_text_field/custom_text_field.dart';
 import '../../../global_widgets/custom_text/custom_text.dart';
 
 import 'package:service_market_place_app/global_widgets/custom_royel_appbar/custom_royel_appbar.dart';
@@ -18,7 +18,6 @@ class ForgotPasswordScreen extends StatelessWidget {
     return Scaffold(
       backgroundColor: AppColors.white,
       appBar: const CustomRoyelAppbar(
-        titleName: 'Forgot Password',
         leftIcon: true,
       ),
       body: SingleChildScrollView(
@@ -29,32 +28,45 @@ class ForgotPasswordScreen extends StatelessWidget {
             const SizedBox(height: 20),
             Image.asset(
               AppImages.appLogo,
-              height: 80,
-              width: 80,
+              height: 70,
+              width: 70,
             ),
             const SizedBox(height: 60),
             const CustomText(
               text: 'FORGOT PASSWORD',
-              fontSize: 20,
+              fontSize: 16,
               fontWeight: FontWeight.bold,
               color: AppColors.black,
             ),
             const SizedBox(height: 16),
             const CustomText(
-              text: "Enter your registered email or phone\nnumber and we'll send you a link to reset\nyour password.",
+              text: "Enter your registered email  we'll send you a OTP to reset your password.",
               textAlign: TextAlign.center,
-              fontSize: 16,
+              maxLines: 4,
+              fontSize: 14,
               color: AppColors.greyShade,
             ),
             const SizedBox(height: 40),
-            LabeledTextField(
-              label: 'Email Address /Phone Number',
-              hintText: 'Enter your email or phone',
-              controller: controller.forgotPasswordEmailController,
-              prefixIcon: const Icon(Icons.email_outlined, color: AppColors.gery2),
-              keyboardType: TextInputType.emailAddress,
+            const Align(
+              alignment: Alignment.centerLeft,
+              child: CustomText(
+                text: 'Email Address',
+                fontSize: 16,
+                fontWeight: FontWeight.w500,
+                color: AppColors.black_04,
+              ),
             ),
-            const SizedBox(height: 40),
+            const SizedBox(height: 8),
+            CustomTextField(
+              textEditingController: controller.forgotPasswordEmailController,
+              hintText: 'Enter your email',
+              hintStyle: const TextStyle(fontSize: 14, color: AppColors.gery2),
+              prefixIcon: const Icon(Icons.email_outlined, color: AppColors.gery2, size: 20),
+              keyboardType: TextInputType.emailAddress,
+              fillColor: AppColors.white,
+              fieldBorderColor: AppColors.gery2.withOpacity(0.3),
+            ),
+            const SizedBox(height: 25),
             SizedBox(
               width: double.infinity,
               height: 56,
@@ -75,7 +87,7 @@ class ForgotPasswordScreen extends StatelessWidget {
                 ),
               ),
             ),
-            const SizedBox(height: 30),
+            const SizedBox(height: 10),
             TextButton(
               onPressed: () => Get.back(),
               child: const CustomText(

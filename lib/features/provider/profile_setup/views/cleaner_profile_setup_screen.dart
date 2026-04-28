@@ -8,6 +8,7 @@ import '../../../../global_widgets/custom_text/custom_text.dart';
 import '../view_models/cleaner_profile_setup_controller.dart';
 
 import 'package:service_market_place_app/global_widgets/custom_royel_appbar/custom_royel_appbar.dart';
+import 'package:service_market_place_app/global_widgets/custom_text_field/custom_text_field.dart';
 
 class CleanerProfileSetupScreen extends StatelessWidget {
   const CleanerProfileSetupScreen({super.key});
@@ -159,20 +160,11 @@ class CleanerProfileSetupScreen extends StatelessWidget {
                     color: AppColors.black,
                   ),
                   SizedBox(height: 8.h),
-                  Container(
-                    decoration: BoxDecoration(
-                      color: AppColors.background,
-                      borderRadius: BorderRadius.circular(8.r),
-                    ),
-                    child: TextField(
-                      controller: controller.experienceController,
-                      decoration: InputDecoration(
-                        hintText: 'Experience',
-                        hintStyle: TextStyle(color: AppColors.gery2, fontSize: 14.sp),
-                        border: InputBorder.none,
-                        contentPadding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
-                      ),
-                    ),
+                  CustomTextField(
+                    textEditingController: controller.experienceController,
+                    hintText: 'Experience',
+                    fillColor: AppColors.background,
+                    fieldBorderColor: Colors.transparent,
                   ),
                 ],
               ),

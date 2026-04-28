@@ -6,6 +6,7 @@ import 'package:service_market_place_app/utils/app_images/app_images.dart';
 import '../../../core/app_routes/app_routes.dart';
 import '../view_models/auth_controller.dart';
 import '../../../global_widgets/custom_text/custom_text.dart';
+import 'package:service_market_place_app/global_widgets/custom_pin_code/custom_pin_code.dart';
 
 import 'package:service_market_place_app/global_widgets/custom_royel_appbar/custom_royel_appbar.dart';
 
@@ -19,7 +20,6 @@ class VerifyOtpScreen extends StatelessWidget {
     return Scaffold(
       backgroundColor: AppColors.white,
       appBar: const CustomRoyelAppbar(
-        titleName: 'Verification',
         leftIcon: true,
       ),
       body: SingleChildScrollView(
@@ -30,61 +30,37 @@ class VerifyOtpScreen extends StatelessWidget {
             const SizedBox(height: 20),
             Image.asset(
               AppImages.appLogo,
-              height: 80,
-              width: 80,
+              height: 70,
+              width: 70,
             ),
             const SizedBox(height: 80),
             const CustomText(
               text: 'VERIFY OTP',
-              fontSize: 20,
+              fontSize: 16,
               fontWeight: FontWeight.bold,
               color: AppColors.black,
             ),
             const SizedBox(height: 16),
             const CustomText(
-              text: "Enter the 4-digit code sent to your email or\nphone number.",
+              text: "Enter the 6-digit code sent to your email address.",
               textAlign: TextAlign.center,
-              fontSize: 16,
+              fontSize: 14,
+              maxLines: 4,
               color: AppColors.greyShade,
             ),
             const SizedBox(height: 40),
-            
+
             // OTP Fields
             Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 20),
-              child: PinCodeTextField(
-                appContext: context,
-                length: 4,
-                obscureText: false,
-                animationType: AnimationType.fade,
-                keyboardType: TextInputType.number,
-                pinTheme: PinTheme(
-                  shape: PinCodeFieldShape.box,
-                  borderRadius: BorderRadius.circular(12),
-                  fieldHeight: 60,
-                  fieldWidth: 60,
-                  activeFillColor: AppColors.white,
-                  inactiveFillColor: AppColors.white,
-                  selectedFillColor: AppColors.white,
-                  activeColor: AppColors.primary,
-                  inactiveColor: AppColors.gery2.withOpacity(0.5),
-                  selectedColor: AppColors.primary,
-                ),
-                animationDuration: const Duration(milliseconds: 300),
-                enableActiveFill: true,
-                onCompleted: (v) {
-                  controller.currentOtp.value = v;
-                },
-                onChanged: (value) {
-                  controller.currentOtp.value = value;
-                },
-                beforeTextPaste: (text) {
-                  return true;
-                },
+              padding: const EdgeInsets.symmetric(horizontal: 10),
+              child: CustomPinCode(
+                controller: controller.otpController,
+                length: 6,
+                activeColor: AppColors.primary,
               ),
             ),
-            
-            const SizedBox(height: 40),
+
+            const SizedBox(height: 25),
             SizedBox(
               width: double.infinity,
               height: 56,
@@ -105,7 +81,7 @@ class VerifyOtpScreen extends StatelessWidget {
                 ),
               ),
             ),
-            const SizedBox(height: 30),
+            const SizedBox(height: 10),
             TextButton(
               onPressed: () => Get.offAllNamed(AppRoutes.authScreen),
               child: const CustomText(

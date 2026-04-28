@@ -4,6 +4,7 @@ import 'package:service_market_place_app/core/theme/app_colors.dart';
 import 'package:service_market_place_app/utils/app_images/app_images.dart';
 import '../../../../global_widgets/custom_text/custom_text.dart';
 import 'package:service_market_place_app/global_widgets/custom_royel_appbar/custom_royel_appbar.dart';
+import 'package:service_market_place_app/global_widgets/custom_text_field/custom_text_field.dart';
 
 class ServiceRatingScreen extends StatefulWidget {
   const ServiceRatingScreen({super.key});
@@ -233,22 +234,11 @@ class _ServiceRatingScreenState extends State<ServiceRatingScreen> {
               ),
             ),
             const SizedBox(height: 16),
-            Container(
-              decoration: BoxDecoration(
-                color: const Color(0xFFF8F9FA),
-                borderRadius: BorderRadius.circular(16),
-              ),
-              child: TextField(
-                maxLines: 4,
-                decoration: InputDecoration(
-                  hintText: 'Share your experience with Sarah...',
-                  hintStyle: TextStyle(
-                    color: AppColors.black.withOpacity(0.4),
-                  ),
-                  border: InputBorder.none,
-                  contentPadding: const EdgeInsets.all(16),
-                ),
-              ),
+            CustomTextField(
+              maxLines: 4,
+              hintText: 'Share your experience with Sarah...',
+              fillColor: const Color(0xFFF8F9FA),
+              fieldBorderColor: Colors.transparent,
             ),
             const SizedBox(height: 40),
 

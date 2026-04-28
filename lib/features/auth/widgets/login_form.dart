@@ -1,10 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:service_market_place_app/core/theme/app_colors.dart';
-import 'package:service_market_place_app/utils/app_icons/app_icons.dart';
 import '../view_models/auth_controller.dart';
-import 'labeled_text_field.dart';
-import 'social_auth_button.dart';
+import 'package:service_market_place_app/global_widgets/custom_text_field/custom_text_field.dart';
 import '../../../global_widgets/custom_text/custom_text.dart';
 
 class LoginForm extends StatelessWidget {
@@ -17,20 +15,38 @@ class LoginForm extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        LabeledTextField(
-          label: 'Email Address',
+        const CustomText(
+          text: 'Email Address',
+          fontSize: 16,
+          fontWeight: FontWeight.w500,
+          color: AppColors.black_04,
+        ),
+        const SizedBox(height: 8),
+        CustomTextField(
+          textEditingController: controller.loginEmailController,
           hintText: 'Enter your email',
-          controller: controller.loginEmailController,
-          prefixIcon: const Icon(Icons.email_outlined, color: AppColors.gery2),
+          hintStyle: TextStyle(fontSize: 14, color: AppColors.gery2),
+          prefixIcon: const Icon(Icons.email_outlined, color: AppColors.gery2,size: 20,),
           keyboardType: TextInputType.emailAddress,
+          fillColor: AppColors.white,
+          fieldBorderColor: AppColors.gery2.withOpacity(0.3),
         ),
         const SizedBox(height: 20),
-        LabeledTextField(
-          label: 'Password',
+        const CustomText(
+          text: 'Password',
+          fontSize: 16,
+          fontWeight: FontWeight.w500,
+          color: AppColors.black_04,
+        ),
+        const SizedBox(height: 8),
+        CustomTextField(
+          textEditingController: controller.loginPasswordController,
           hintText: 'Enter your password',
-          controller: controller.loginPasswordController,
           isPassword: true,
+          hintStyle: TextStyle(fontSize: 14, color: AppColors.gery2),
           prefixIcon: const Icon(Icons.lock_outline, color: AppColors.gery2),
+          fillColor: AppColors.white,
+          fieldBorderColor: AppColors.gery2.withOpacity(0.3),
         ),
         const SizedBox(height: 12),
         Align(
@@ -41,6 +57,7 @@ class LoginForm extends StatelessWidget {
               text: 'Forgot Password?',
               color: AppColors.primary,
               fontWeight: FontWeight.w500,
+              fontSize: 14,
             ),
           ),
         ),
@@ -66,46 +83,6 @@ class LoginForm extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 30),
-        Row(
-          children: [
-            Expanded(child: Divider(color: AppColors.gery2.withOpacity(0.3))),
-            const Padding(
-              padding: EdgeInsets.symmetric(horizontal: 16),
-              child: CustomText(
-                text: 'or continue with',
-                color: AppColors.greyShade,
-              ),
-            ),
-            Expanded(child: Divider(color: AppColors.gery2.withOpacity(0.3))),
-          ],
-        ),
-        const SizedBox(height: 24),
-        Row(
-          children: [
-            SocialAuthButton(
-              iconPath: AppIcons.googleIcon,
-              onTap: () {},
-            ),
-            const SizedBox(width: 16),
-            SocialAuthButton(
-              iconPath: AppIcons.appleIcon,
-              onTap: () {},
-            ),
-          ],
-        ),
-        const SizedBox(height: 30),
-        Center(
-          child: TextButton(
-            onPressed: controller.loginWithPhone,
-            child: const CustomText(
-              text: 'Login with phone (OTP)',
-              color: AppColors.primary,
-              fontWeight: FontWeight.w500,
-              fontSize: 16,
-            ),
-          ),
-        ),
-        const SizedBox(height: 20),
         Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [

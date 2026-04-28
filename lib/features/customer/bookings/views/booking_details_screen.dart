@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 import 'package:service_market_place_app/core/app_routes/app_routes.dart';
 import 'package:service_market_place_app/core/theme/app_colors.dart';
 import 'package:service_market_place_app/utils/app_images/app_images.dart';
+import '../../../../global_widgets/custom_text/custom_text.dart';
 
 class BookingDetailsScreen extends StatelessWidget {
   const BookingDetailsScreen({super.key});
@@ -23,13 +24,11 @@ class BookingDetailsScreen extends StatelessWidget {
           icon: const Icon(Icons.arrow_back, color: AppColors.black),
           onPressed: () => Get.back(),
         ),
-        title: const Text(
-          'Service Details',
-          style: TextStyle(
-            fontSize: 18,
-            fontWeight: FontWeight.bold,
-            color: AppColors.black,
-          ),
+        title: const CustomText(
+          text: 'Service Details',
+          fontSize: 18,
+          fontWeight: FontWeight.bold,
+          color: AppColors.black,
         ),
       ),
       body: SingleChildScrollView(
@@ -51,13 +50,11 @@ class BookingDetailsScreen extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(height: 16),
-                  const Text(
-                    "John's Cleaning Service",
-                    style: TextStyle(
-                      fontSize: 22,
-                      fontWeight: FontWeight.bold,
-                      color: AppColors.black,
-                    ),
+                  const CustomText(
+                    text: "John's Cleaning Service",
+                    fontSize: 22,
+                    fontWeight: FontWeight.bold,
+                    color: AppColors.black,
                   ),
                   const SizedBox(height: 8),
                   Container(
@@ -66,13 +63,11 @@ class BookingDetailsScreen extends StatelessWidget {
                       color: AppColors.primary.withOpacity(0.1),
                       borderRadius: BorderRadius.circular(16),
                     ),
-                    child: const Text(
-                      'Verified Provider',
-                      style: TextStyle(
-                        fontSize: 12,
-                        fontWeight: FontWeight.bold,
-                        color: AppColors.primary,
-                      ),
+                    child: const CustomText(
+                      text: 'Verified Provider',
+                      fontSize: 12,
+                      fontWeight: FontWeight.bold,
+                      color: AppColors.primary,
                     ),
                   ),
                   const SizedBox(height: 12),
@@ -85,21 +80,17 @@ class BookingDetailsScreen extends StatelessWidget {
                       const Icon(Icons.star, color: Colors.amber, size: 20),
                       const Icon(Icons.star, color: Colors.amber, size: 20),
                       const SizedBox(width: 8),
-                      const Text(
-                        '4.8',
-                        style: TextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.bold,
-                          color: AppColors.black,
-                        ),
+                      const CustomText(
+                        text: '4.8',
+                        fontSize: 16,
+                        fontWeight: FontWeight.bold,
+                        color: AppColors.black,
                       ),
                       const SizedBox(width: 4),
-                      Text(
-                        '(120 reviews)',
-                        style: TextStyle(
-                          fontSize: 14,
-                          color: AppColors.black.withOpacity(0.5),
-                        ),
+                      CustomText(
+                        text: '(120 reviews)',
+                        fontSize: 14,
+                        color: AppColors.black.withOpacity(0.5),
                       ),
                     ],
                   ),
@@ -110,20 +101,16 @@ class BookingDetailsScreen extends StatelessWidget {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                const Text(
-                  'Location',
-                  style: TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.bold,
-                    color: AppColors.black,
-                  ),
+                const CustomText(
+                  text: 'Location',
+                  fontSize: 16,
+                  fontWeight: FontWeight.bold,
+                  color: AppColors.black,
                 ),
-                Text(
-                  'Dhaka',
-                  style: TextStyle(
-                    fontSize: 14,
-                    color: AppColors.black.withOpacity(0.6),
-                  ),
+                CustomText(
+                  text: 'Dhaka',
+                  fontSize: 14,
+                  color: AppColors.black.withOpacity(0.6),
                 ),
               ],
             ),
@@ -142,35 +129,33 @@ class BookingDetailsScreen extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Text(
-                    'Overview',
-                    style: TextStyle(
-                      fontSize: 16,
-                      fontWeight: FontWeight.bold,
-                      color: AppColors.black,
-                    ),
+                  const CustomText(
+                    text: 'Overview',
+                    fontSize: 16,
+                    fontWeight: FontWeight.bold,
+                    color: AppColors.black,
                   ),
                   const SizedBox(height: 12),
-                  Text(
-                    'Professional cleaning for short-term rentals with 5 years of experience.',
-                    style: TextStyle(
-                      fontSize: 14,
-                      color: AppColors.black.withOpacity(0.7),
-                      height: 1.5,
-                    ),
+                  CustomText(
+                    text: 'Professional cleaning for short-term rentals with 5 years of experience.',
+                    fontSize: 14,
+                    color: AppColors.black.withOpacity(0.7),
+                    textAlign: TextAlign.start,
                   ),
                   const SizedBox(height: 16),
                   Row(
                     children: [
                       const Icon(Icons.cleaning_services_outlined, color: AppColors.primary, size: 20),
                       const SizedBox(width: 8),
-                      const Text(
-                        'Service Type: ',
-                        style: TextStyle(fontWeight: FontWeight.bold, fontSize: 14),
+                      const CustomText(
+                        text: 'Service Type: ',
+                        fontWeight: FontWeight.bold,
+                        fontSize: 14,
                       ),
-                      Text(
-                        'Deep Cleaning',
-                        style: TextStyle(fontSize: 14, color: AppColors.black.withOpacity(0.7)),
+                      CustomText(
+                        text: 'Deep Cleaning',
+                        fontSize: 14,
+                        color: AppColors.black.withOpacity(0.7),
                       ),
                     ],
                   ),
@@ -179,13 +164,15 @@ class BookingDetailsScreen extends StatelessWidget {
                     children: [
                       const Icon(Icons.access_time, color: AppColors.primary, size: 20),
                       const SizedBox(width: 8),
-                      const Text(
-                        'Experience: ',
-                        style: TextStyle(fontWeight: FontWeight.bold, fontSize: 14),
+                      const CustomText(
+                        text: 'Experience: ',
+                        fontWeight: FontWeight.bold,
+                        fontSize: 14,
                       ),
-                      Text(
-                        '5 Years',
-                        style: TextStyle(fontSize: 14, color: AppColors.black.withOpacity(0.7)),
+                      CustomText(
+                        text: '5 Years',
+                        fontSize: 14,
+                        color: AppColors.black.withOpacity(0.7),
                       ),
                     ],
                   ),
@@ -223,32 +210,25 @@ class BookingDetailsScreen extends StatelessWidget {
                   Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(
-                        'SCHEDULED FOR',
-                        style: TextStyle(
-                          fontSize: 10,
-                          fontWeight: FontWeight.bold,
-                          color: AppColors.black.withOpacity(0.5),
-                          letterSpacing: 1,
-                        ),
+                      CustomText(
+                        text: 'SCHEDULED FOR',
+                        fontSize: 10,
+                        fontWeight: FontWeight.bold,
+                        color: AppColors.black.withOpacity(0.5),
                       ),
                       const SizedBox(height: 4),
                       Row(
                         children: const [
-                          Text(
-                            'Monday, Nov 12 ',
-                            style: TextStyle(
-                              fontSize: 16,
-                              fontWeight: FontWeight.bold,
-                              color: AppColors.black,
-                            ),
+                          CustomText(
+                            text: 'Monday, Nov 12 ',
+                            fontSize: 16,
+                            fontWeight: FontWeight.bold,
+                            color: AppColors.black,
                           ),
-                          Text(
-                            '01:00 PM',
-                            style: TextStyle(
-                              fontSize: 16,
-                              color: AppColors.primary,
-                            ),
+                          CustomText(
+                            text: '01:00 PM',
+                            fontSize: 16,
+                            color: AppColors.primary,
                           ),
                         ],
                       ),
@@ -290,30 +270,23 @@ class BookingDetailsScreen extends StatelessWidget {
                       Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text(
-                            'SERVICE ADDRESS',
-                            style: TextStyle(
-                              fontSize: 10,
-                              fontWeight: FontWeight.bold,
-                              color: AppColors.black.withOpacity(0.5),
-                              letterSpacing: 1,
-                            ),
+                          CustomText(
+                            text: 'SERVICE ADDRESS',
+                            fontSize: 10,
+                            fontWeight: FontWeight.bold,
+                            color: AppColors.black.withOpacity(0.5),
                           ),
                           const SizedBox(height: 4),
-                          const Text(
-                            'Home',
-                            style: TextStyle(
-                              fontSize: 16,
-                              fontWeight: FontWeight.bold,
-                              color: AppColors.black,
-                            ),
+                          const CustomText(
+                            text: 'Home',
+                            fontSize: 16,
+                            fontWeight: FontWeight.bold,
+                            color: AppColors.black,
                           ),
-                          Text(
-                            '221B Baker St, London',
-                            style: TextStyle(
-                              fontSize: 14,
-                              color: AppColors.black.withOpacity(0.6),
-                            ),
+                          CustomText(
+                            text: '221B Baker St, London',
+                            fontSize: 14,
+                            color: AppColors.black.withOpacity(0.6),
                           ),
                         ],
                       ),
@@ -344,14 +317,11 @@ class BookingDetailsScreen extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
-                    'PAYMENT SUMMARY',
-                    style: TextStyle(
-                      fontSize: 10,
-                      fontWeight: FontWeight.bold,
-                      color: AppColors.black.withOpacity(0.5),
-                      letterSpacing: 1,
-                    ),
+                  CustomText(
+                    text: 'PAYMENT SUMMARY',
+                    fontSize: 10,
+                    fontWeight: FontWeight.bold,
+                    color: AppColors.black.withOpacity(0.5),
                   ),
                   const SizedBox(height: 16),
                   _buildPriceRow('Base Service', '\$89.00'),
@@ -366,21 +336,17 @@ class BookingDetailsScreen extends StatelessWidget {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: const [
-                      Text(
-                        'Total',
-                        style: TextStyle(
-                          fontSize: 18,
-                          fontWeight: FontWeight.bold,
-                          color: AppColors.black,
-                        ),
+                      CustomText(
+                        text: 'Total',
+                        fontSize: 18,
+                        fontWeight: FontWeight.bold,
+                        color: AppColors.black,
                       ),
-                      Text(
-                        '\$119.00',
-                        style: TextStyle(
-                          fontSize: 24,
-                          fontWeight: FontWeight.bold,
-                          color: AppColors.primary,
-                        ),
+                      CustomText(
+                        text: '\$119.00',
+                        fontSize: 24,
+                        fontWeight: FontWeight.bold,
+                        color: AppColors.primary,
                       ),
                     ],
                   ),
@@ -390,21 +356,17 @@ class BookingDetailsScreen extends StatelessWidget {
             
             if (isNeedAccept) ...[
               const SizedBox(height: 32),
-              const Text(
-                'Start & End Proof',
-                style: TextStyle(
-                  fontSize: 18,
-                  fontWeight: FontWeight.bold,
-                  color: AppColors.black,
-                ),
+              const CustomText(
+                text: 'Start & End Proof',
+                fontSize: 18,
+                fontWeight: FontWeight.bold,
+                color: AppColors.black,
               ),
               const SizedBox(height: 4),
-              Text(
-                'Uploaded by provider',
-                style: TextStyle(
-                  fontSize: 14,
-                  color: AppColors.black.withOpacity(0.6),
-                ),
+              CustomText(
+                text: 'Uploaded by provider',
+                fontSize: 14,
+                color: AppColors.black.withOpacity(0.6),
               ),
               const SizedBox(height: 24),
               _buildPhotoSection('Before Photos'),
@@ -425,13 +387,11 @@ class BookingDetailsScreen extends StatelessWidget {
                       borderRadius: BorderRadius.circular(12),
                     ),
                   ),
-                  child: const Text(
-                    'Mark as Completed',
-                    style: TextStyle(
-                      fontSize: 16,
-                      fontWeight: FontWeight.bold,
-                      color: AppColors.white,
-                    ),
+                  child: const CustomText(
+                    text: 'Mark as Completed',
+                    fontSize: 16,
+                    fontWeight: FontWeight.bold,
+                    color: AppColors.white,
                   ),
                 ),
               ),
@@ -451,13 +411,11 @@ class BookingDetailsScreen extends StatelessWidget {
                     borderRadius: BorderRadius.circular(12),
                   ),
                 ),
-                child: const Text(
-                  'Message',
-                  style: TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.bold,
-                    color: AppColors.primary,
-                  ),
+                child: const CustomText(
+                  text: 'Message',
+                  fontSize: 16,
+                  fontWeight: FontWeight.bold,
+                  color: AppColors.primary,
                 ),
               ),
             ),
@@ -472,13 +430,16 @@ class BookingDetailsScreen extends StatelessWidget {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        Text(
-          label,
-          style: TextStyle(fontSize: 14, color: AppColors.black.withOpacity(0.6)),
+        CustomText(
+          text: label,
+          fontSize: 14,
+          color: AppColors.black.withOpacity(0.6),
         ),
-        Text(
-          value,
-          style: const TextStyle(fontSize: 14, fontWeight: FontWeight.bold, color: AppColors.black),
+        CustomText(
+          text: value,
+          fontSize: 14,
+          fontWeight: FontWeight.bold,
+          color: AppColors.black,
         ),
       ],
     );
@@ -491,13 +452,11 @@ class BookingDetailsScreen extends StatelessWidget {
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            Text(
-              title,
-              style: const TextStyle(
-                fontSize: 16,
-                fontWeight: FontWeight.bold,
-                color: AppColors.black,
-              ),
+            CustomText(
+              text: title,
+              fontSize: 16,
+              fontWeight: FontWeight.bold,
+              color: AppColors.black,
             ),
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
@@ -505,13 +464,11 @@ class BookingDetailsScreen extends StatelessWidget {
                 color: AppColors.primary,
                 borderRadius: BorderRadius.circular(12),
               ),
-              child: const Text(
-                'REQUIRED',
-                style: TextStyle(
-                  fontSize: 10,
-                  fontWeight: FontWeight.bold,
-                  color: AppColors.white,
-                ),
+              child: const CustomText(
+                text: 'REQUIRED',
+                fontSize: 10,
+                fontWeight: FontWeight.bold,
+                color: AppColors.white,
               ),
             ),
           ],
@@ -548,13 +505,11 @@ class BookingDetailsScreen extends StatelessWidget {
                 children: [
                   Icon(Icons.camera_alt_outlined, color: AppColors.black.withOpacity(0.4), size: 32),
                   const SizedBox(height: 8),
-                  Text(
-                    'ADD PHOTO',
-                    style: TextStyle(
-                      fontSize: 10,
-                      fontWeight: FontWeight.bold,
-                      color: AppColors.black.withOpacity(0.4),
-                    ),
+                  CustomText(
+                    text: 'ADD PHOTO',
+                    fontSize: 10,
+                    fontWeight: FontWeight.bold,
+                    color: AppColors.black.withOpacity(0.4),
                   ),
                 ],
               ),

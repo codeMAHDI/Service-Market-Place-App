@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 import 'package:service_market_place_app/core/theme/app_colors.dart';
 import '../view_models/auth_controller.dart';
 import 'labeled_text_field.dart';
+import '../../../global_widgets/custom_text/custom_text.dart';
 
 class RegisterForm extends StatelessWidget {
   const RegisterForm({super.key});
@@ -63,13 +64,11 @@ class RegisterForm extends StatelessWidget {
               ),
               elevation: 0,
             ),
-            child: const Text(
-              'Sign Up',
-              style: TextStyle(
-                fontSize: 18,
-                fontWeight: FontWeight.bold,
-                color: AppColors.white,
-              ),
+            child: const CustomText(
+              text: 'Sign Up',
+              fontSize: 18,
+              fontWeight: FontWeight.bold,
+              color: AppColors.white,
             ),
           ),
         ),
@@ -79,9 +78,9 @@ class RegisterForm extends StatelessWidget {
             Expanded(child: Divider(color: AppColors.gery2.withOpacity(0.3))),
             const Padding(
               padding: EdgeInsets.symmetric(horizontal: 16),
-              child: Text(
-                'Sing up with',
-                style: TextStyle(color: AppColors.greyShade),
+              child: CustomText(
+                text: 'Sing up with',
+                color: AppColors.greyShade,
               ),
             ),
             Expanded(child: Divider(color: AppColors.gery2.withOpacity(0.3))),

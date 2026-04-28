@@ -4,6 +4,7 @@ import 'package:service_market_place_app/core/theme/app_colors.dart';
 import 'package:service_market_place_app/utils/app_images/app_images.dart';
 import '../view_models/auth_controller.dart';
 import '../widgets/labeled_text_field.dart';
+import '../../../global_widgets/custom_text/custom_text.dart';
 
 class ForgotPasswordScreen extends StatelessWidget {
   const ForgotPasswordScreen({super.key});
@@ -34,23 +35,18 @@ class ForgotPasswordScreen extends StatelessWidget {
               width: 80,
             ),
             const SizedBox(height: 60),
-            const Text(
-              'FORGOT PASSWORD',
-              style: TextStyle(
-                fontSize: 20,
-                fontWeight: FontWeight.bold,
-                color: AppColors.black,
-              ),
+            const CustomText(
+              text: 'FORGOT PASSWORD',
+              fontSize: 20,
+              fontWeight: FontWeight.bold,
+              color: AppColors.black,
             ),
             const SizedBox(height: 16),
-            const Text(
-              "Enter your registered email or phone\nnumber and we'll send you a link to reset\nyour password.",
+            const CustomText(
+              text: "Enter your registered email or phone\nnumber and we'll send you a link to reset\nyour password.",
               textAlign: TextAlign.center,
-              style: TextStyle(
-                fontSize: 16,
-                color: AppColors.greyShade,
-                height: 1.5,
-              ),
+              fontSize: 16,
+              color: AppColors.greyShade,
             ),
             const SizedBox(height: 40),
             LabeledTextField(
@@ -73,26 +69,22 @@ class ForgotPasswordScreen extends StatelessWidget {
                   ),
                   elevation: 0,
                 ),
-                child: const Text(
-                  'Send',
-                  style: TextStyle(
-                    fontSize: 18,
-                    fontWeight: FontWeight.bold,
-                    color: AppColors.white,
-                  ),
+                child: const CustomText(
+                  text: 'Send',
+                  fontSize: 18,
+                  fontWeight: FontWeight.bold,
+                  color: AppColors.white,
                 ),
               ),
             ),
             const SizedBox(height: 30),
             TextButton(
               onPressed: () => Get.back(),
-              child: const Text(
-                'Back to Log in',
-                style: TextStyle(
-                  fontSize: 16,
-                  color: AppColors.primary,
-                  fontWeight: FontWeight.w500,
-                ),
+              child: const CustomText(
+                text: 'Back to Log in',
+                fontSize: 16,
+                color: AppColors.primary,
+                fontWeight: FontWeight.w500,
               ),
             ),
           ],

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import '../custom_text/custom_text.dart';
 
 class CustomTabBar extends StatelessWidget {
   final List<String> tabs;
@@ -59,19 +60,17 @@ class CustomTabBar extends StatelessWidget {
                   ),
                 ),
               ),
-              child: Text(
-                tabs[index],
-                style: GoogleFonts.inter(
-                  color: selectedIndex == index
-                      ? (activeTextColor ?? selectedColor)
-                      : isTextColorActive!
-                          ? (textColor ?? unselectedColor)
-                          : unselectedColor,
-                  fontSize: textSize ?? 16,
-                  fontWeight: selectedIndex == index
-                      ? FontWeight.w600
-                      : FontWeight.w500,
-                ),
+              child: CustomText(
+                text: tabs[index],
+                color: selectedIndex == index
+                    ? (activeTextColor ?? selectedColor)
+                    : isTextColorActive!
+                        ? (textColor ?? unselectedColor)
+                        : unselectedColor,
+                fontSize: textSize ?? 16,
+                fontWeight: selectedIndex == index
+                    ? FontWeight.w600
+                    : FontWeight.w500,
               ),
             ),
           );

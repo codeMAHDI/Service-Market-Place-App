@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 import 'package:service_market_place_app/core/theme/app_colors.dart';
+import '../../../../global_widgets/custom_text/custom_text.dart';
 import '../view_models/booking_controller.dart';
 
 class ScheduleServiceScreen extends StatelessWidget {
@@ -33,13 +34,11 @@ class ScheduleServiceScreen extends StatelessWidget {
           icon: const Icon(Icons.arrow_back, color: AppColors.black),
           onPressed: () => Get.back(),
         ),
-        title: const Text(
-          'Schedule Service',
-          style: TextStyle(
-            fontSize: 18,
-            fontWeight: FontWeight.bold,
-            color: AppColors.black,
-          ),
+        title: const CustomText(
+          text: 'Schedule Service',
+          fontSize: 18,
+          fontWeight: FontWeight.bold,
+          color: AppColors.black,
         ),
       ),
       body: Column(
@@ -47,13 +46,11 @@ class ScheduleServiceScreen extends StatelessWidget {
         children: [
           const Padding(
             padding: EdgeInsets.fromLTRB(24, 24, 24, 16),
-            child: Text(
-              'Select Date',
-              style: TextStyle(
-                fontSize: 18,
-                fontWeight: FontWeight.bold,
-                color: AppColors.black,
-              ),
+            child: CustomText(
+              text: 'Select Date',
+              fontSize: 18,
+              fontWeight: FontWeight.bold,
+              color: AppColors.black,
             ),
           ),
           SizedBox(
@@ -82,29 +79,23 @@ class ScheduleServiceScreen extends StatelessWidget {
                       child: Column(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          Text(
-                            DateFormat('MMM').format(date),
-                            style: TextStyle(
-                              fontSize: 12,
-                              color: isSelected ? AppColors.white : AppColors.greyShade,
-                            ),
+                          CustomText(
+                            text: DateFormat('MMM').format(date),
+                            fontSize: 12,
+                            color: isSelected ? AppColors.white : AppColors.greyShade,
                           ),
                           const SizedBox(height: 4),
-                          Text(
-                            DateFormat('dd').format(date),
-                            style: TextStyle(
-                              fontSize: 20,
-                              fontWeight: FontWeight.bold,
-                              color: isSelected ? AppColors.white : AppColors.black,
-                            ),
+                          CustomText(
+                            text: DateFormat('dd').format(date),
+                            fontSize: 20,
+                            fontWeight: FontWeight.bold,
+                            color: isSelected ? AppColors.white : AppColors.black,
                           ),
                           const SizedBox(height: 4),
-                          Text(
-                            DateFormat('EEE').format(date),
-                            style: TextStyle(
-                              fontSize: 12,
-                              color: isSelected ? AppColors.white : AppColors.greyShade,
-                            ),
+                          CustomText(
+                            text: DateFormat('EEE').format(date),
+                            fontSize: 12,
+                            color: isSelected ? AppColors.white : AppColors.greyShade,
                           ),
                         ],
                       ),
@@ -116,13 +107,11 @@ class ScheduleServiceScreen extends StatelessWidget {
           ),
           const Padding(
             padding: EdgeInsets.fromLTRB(24, 32, 24, 16),
-            child: Text(
-              'Select Time',
-              style: TextStyle(
-                fontSize: 18,
-                fontWeight: FontWeight.bold,
-                color: AppColors.black,
-              ),
+            child: CustomText(
+              text: 'Select Time',
+              fontSize: 18,
+              fontWeight: FontWeight.bold,
+              color: AppColors.black,
             ),
           ),
           Expanded(
@@ -150,13 +139,11 @@ class ScheduleServiceScreen extends StatelessWidget {
                           color: isSelected ? AppColors.primary : AppColors.gery2.withOpacity(0.3),
                         ),
                       ),
-                      child: Text(
-                        time,
-                        style: TextStyle(
-                          fontSize: 14,
-                          fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
-                          color: isSelected ? AppColors.white : AppColors.black,
-                        ),
+                      child: CustomText(
+                        text: time,
+                        fontSize: 14,
+                        fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
+                        color: isSelected ? AppColors.white : AppColors.black,
                       ),
                     ),
                   );
@@ -178,13 +165,11 @@ class ScheduleServiceScreen extends StatelessWidget {
                     borderRadius: BorderRadius.circular(16),
                   ),
                 ),
-                child: const Text(
-                  'Continue to Review',
-                  style: TextStyle(
-                    fontSize: 18,
-                    fontWeight: FontWeight.bold,
-                    color: AppColors.white,
-                  ),
+                child: const CustomText(
+                  text: 'Continue to Review',
+                  fontSize: 18,
+                  fontWeight: FontWeight.bold,
+                  color: AppColors.white,
                 ),
               ),
             ),

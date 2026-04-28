@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:service_market_place_app/core/theme/app_colors.dart';
+import '../../../global_widgets/custom_text/custom_text.dart';
 
 class AuthToggleBar extends StatelessWidget {
   final bool isLogin;
@@ -60,13 +61,11 @@ class AuthToggleBar extends StatelessWidget {
                 : [],
           ),
           child: Center(
-            child: Text(
-              title,
-              style: TextStyle(
-                fontSize: 16,
-                fontWeight: FontWeight.w600,
-                color: isActive ? AppColors.primary : AppColors.greyShade,
-              ),
+            child: CustomText(
+              text: title,
+              fontSize: 16,
+              fontWeight: FontWeight.w600,
+              color: isActive ? AppColors.primary : AppColors.greyShade,
             ),
           ),
         ),

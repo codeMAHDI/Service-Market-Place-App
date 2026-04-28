@@ -4,8 +4,8 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:service_market_place_app/core/theme/app_colors.dart';
 import 'package:service_market_place_app/global_widgets/custom_nav_bar/provider_nav_controller.dart';
+import '../../../../global_widgets/custom_text/custom_text.dart';
 import 'package:service_market_place_app/core/app_routes/app_routes.dart';
-
 import '../view_models/provider_home_controller.dart';
 
 class ProviderHomeScreen extends StatelessWidget {
@@ -32,22 +32,18 @@ class ProviderHomeScreen extends StatelessWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(
-                          'Good Evening, Mr.\nAlex 👋',
-                          style: TextStyle(
-                            fontSize: 24.sp,
-                            fontWeight: FontWeight.bold,
-                            color: AppColors.black,
-                            height: 1.2,
-                          ),
+                        CustomText(
+                          text: 'Good Evening, Mr.\nAlex 👋',
+                          fontSize: 24.sp,
+                          fontWeight: FontWeight.bold,
+                          color: AppColors.black,
+                          textAlign: TextAlign.start,
                         ),
                         SizedBox(height: 8.h),
-                        Text(
-                          'Ready to make spaces shine today?',
-                          style: TextStyle(
-                            fontSize: 14.sp,
-                            color: AppColors.greyShade,
-                          ),
+                        CustomText(
+                          text: 'Ready to make spaces shine today?',
+                          fontSize: 14.sp,
+                          color: AppColors.greyShade,
                         ),
                       ],
                     ),
@@ -69,13 +65,11 @@ class ProviderHomeScreen extends StatelessWidget {
                     ),
                     child: Row(
                       children: [
-                        Text(
-                          'Available',
-                          style: TextStyle(
-                            fontSize: 14.sp,
-                            fontWeight: FontWeight.bold,
-                            color: AppColors.primary,
-                          ),
+                        CustomText(
+                          text: 'Available',
+                          fontSize: 14.sp,
+                          fontWeight: FontWeight.bold,
+                          color: AppColors.primary,
                         ),
                         SizedBox(width: 8.w),
                         Obx(
@@ -124,24 +118,20 @@ class ProviderHomeScreen extends StatelessWidget {
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
                               Icon(Icons.cleaning_services_outlined, color: AppColors.primary, size: 24.sp),
-                              Text(
-                                '42',
-                                style: TextStyle(
-                                  fontSize: 20.sp,
-                                  fontWeight: FontWeight.bold,
-                                  color: AppColors.black,
-                                ),
+                              CustomText(
+                                text: '42',
+                                fontSize: 20.sp,
+                                fontWeight: FontWeight.bold,
+                                color: AppColors.black,
                               ),
                             ],
                           ),
                           SizedBox(height: 12.h),
-                          Text(
-                            'Jobs Done',
-                            style: TextStyle(
-                              fontSize: 14.sp,
-                              fontWeight: FontWeight.bold,
-                              color: AppColors.black,
-                            ),
+                          CustomText(
+                            text: 'Jobs Done',
+                            fontSize: 14.sp,
+                            fontWeight: FontWeight.bold,
+                            color: AppColors.black,
                           ),
                         ],
                       ),
@@ -175,32 +165,26 @@ class ProviderHomeScreen extends StatelessWidget {
                           Row(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
-                              Text(
-                                '\$',
-                                style: TextStyle(
-                                  fontSize: 24.sp,
-                                  fontWeight: FontWeight.bold,
-                                  color: Colors.green, // Adjust color as needed based on design
-                                ),
+                              const CustomText(
+                                text: '\$',
+                                fontSize: 24,
+                                fontWeight: FontWeight.bold,
+                                color: Colors.green, // Adjust color as needed based on design
                               ),
-                              Text(
-                                '\$1200',
-                                style: TextStyle(
-                                  fontSize: 20.sp,
-                                  fontWeight: FontWeight.bold,
-                                  color: AppColors.black,
-                                ),
+                              CustomText(
+                                text: '\$1200',
+                                fontSize: 20.sp,
+                                fontWeight: FontWeight.bold,
+                                color: AppColors.black,
                               ),
                             ],
                           ),
                           SizedBox(height: 12.h),
-                          Text(
-                            'My Earnings',
-                            style: TextStyle(
-                              fontSize: 14.sp,
-                              fontWeight: FontWeight.bold,
-                              color: AppColors.black,
-                            ),
+                          CustomText(
+                            text: 'My Earnings',
+                            fontSize: 14.sp,
+                            fontWeight: FontWeight.bold,
+                            color: AppColors.black,
                           ),
                         ],
                       ),
@@ -229,13 +213,11 @@ class ProviderHomeScreen extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
-                      "Today's Schedule",
-                      style: TextStyle(
-                        fontSize: 18.sp,
-                        fontWeight: FontWeight.bold,
-                        color: AppColors.black,
-                      ),
+                    CustomText(
+                      text: "Today's Schedule",
+                      fontSize: 18.sp,
+                      fontWeight: FontWeight.bold,
+                      color: AppColors.black,
                     ),
                     SizedBox(height: 20.h),
                     
@@ -254,20 +236,16 @@ class ProviderHomeScreen extends StatelessWidget {
                           Column(
                             crossAxisAlignment: CrossAxisAlignment.center,
                             children: [
-                              Text(
-                                '09:00',
-                                style: TextStyle(
-                                  fontSize: 14.sp,
-                                  fontWeight: FontWeight.bold,
-                                  color: AppColors.black,
-                                ),
+                              CustomText(
+                                text: '09:00',
+                                fontSize: 14.sp,
+                                fontWeight: FontWeight.bold,
+                                color: AppColors.black,
                               ),
-                              Text(
-                                'AM',
-                                style: TextStyle(
-                                  fontSize: 10.sp,
-                                  color: AppColors.greyShade,
-                                ),
+                              CustomText(
+                                text: 'AM',
+                                fontSize: 10.sp,
+                                color: AppColors.greyShade,
                               ),
                             ],
                           ),
@@ -276,21 +254,17 @@ class ProviderHomeScreen extends StatelessWidget {
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                Text(
-                                  'The Penthouse Suite',
-                                  style: TextStyle(
-                                    fontSize: 14.sp,
-                                    fontWeight: FontWeight.bold,
-                                    color: AppColors.black,
-                                  ),
+                                CustomText(
+                                  text: 'The Penthouse Suite',
+                                  fontSize: 14.sp,
+                                  fontWeight: FontWeight.bold,
+                                  color: AppColors.black,
                                 ),
                                 SizedBox(height: 4.h),
-                                Text(
-                                  'Deep Cleaning • 3.5 Hours',
-                                  style: TextStyle(
-                                    fontSize: 12.sp,
-                                    color: AppColors.greyShade,
-                                  ),
+                                CustomText(
+                                  text: 'Deep Cleaning • 3.5 Hours',
+                                  fontSize: 12.sp,
+                                  color: AppColors.greyShade,
                                 ),
                               ],
                             ),
@@ -314,20 +288,16 @@ class ProviderHomeScreen extends StatelessWidget {
                           Column(
                             crossAxisAlignment: CrossAxisAlignment.center,
                             children: [
-                              Text(
-                                '02:30',
-                                style: TextStyle(
-                                  fontSize: 14.sp,
-                                  fontWeight: FontWeight.bold,
-                                  color: AppColors.greyShade,
-                                ),
+                              CustomText(
+                                text: '02:30',
+                                fontSize: 14.sp,
+                                fontWeight: FontWeight.bold,
+                                color: AppColors.greyShade,
                               ),
-                              Text(
-                                'PM',
-                                style: TextStyle(
-                                  fontSize: 10.sp,
-                                  color: AppColors.greyShade,
-                                ),
+                              CustomText(
+                                text: 'PM',
+                                fontSize: 10.sp,
+                                color: AppColors.greyShade,
                               ),
                             ],
                           ),
@@ -336,21 +306,17 @@ class ProviderHomeScreen extends StatelessWidget {
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                Text(
-                                  'Residence 402',
-                                  style: TextStyle(
-                                    fontSize: 14.sp,
-                                    fontWeight: FontWeight.bold,
-                                    color: AppColors.greyShade,
-                                  ),
+                                CustomText(
+                                  text: 'Residence 402',
+                                  fontSize: 14.sp,
+                                  fontWeight: FontWeight.bold,
+                                  color: AppColors.greyShade,
                                 ),
                                 SizedBox(height: 4.h),
-                                Text(
-                                  'Standard Maintenance • 2 Hours',
-                                  style: TextStyle(
-                                    fontSize: 12.sp,
-                                    color: AppColors.greyShade,
-                                  ),
+                                CustomText(
+                                  text: 'Standard Maintenance • 2 Hours',
+                                  fontSize: 12.sp,
+                                  color: AppColors.greyShade,
                                 ),
                               ],
                             ),
@@ -387,22 +353,19 @@ class ProviderHomeScreen extends StatelessWidget {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text(
-                            'Expand Your\nSchedule',
-                            style: TextStyle(
-                              fontSize: 18.sp,
-                              fontWeight: FontWeight.bold,
-                              color: AppColors.white,
-                              height: 1.2,
-                            ),
+                          CustomText(
+                            text: 'Expand Your\nSchedule',
+                            fontSize: 18.sp,
+                            fontWeight: FontWeight.bold,
+                            color: AppColors.white,
+                            textAlign: TextAlign.start,
                           ),
                           SizedBox(height: 8.h),
-                          Text(
-                            '8 new cleaning jobs available in your current area.',
-                            style: TextStyle(
-                              fontSize: 13.sp,
-                              color: AppColors.white.withOpacity(0.9),
-                            ),
+                          CustomText(
+                            text: '8 new cleaning jobs available in your current area.',
+                            fontSize: 13.sp,
+                            color: AppColors.white.withOpacity(0.9),
+                            textAlign: TextAlign.start,
                           ),
                           SizedBox(height: 16.h),
                           Container(
@@ -419,13 +382,11 @@ class ProviderHomeScreen extends StatelessWidget {
                                 borderRadius: BorderRadius.circular(25.r),
                               ),
                               padding: EdgeInsets.symmetric(vertical: 12.h),
-                              child: Text(
-                                'View Available Jobs',
-                                style: TextStyle(
-                                  fontSize: 14.sp,
-                                  fontWeight: FontWeight.bold,
-                                  color: AppColors.white,
-                                ),
+                              child: CustomText(
+                                text: 'View Available Jobs',
+                                fontSize: 14.sp,
+                                fontWeight: FontWeight.bold,
+                                color: AppColors.white,
                               ),
                             ),
                           ),

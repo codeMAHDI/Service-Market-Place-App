@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:service_market_place_app/core/theme/app_colors.dart';
+import '../../../../global_widgets/custom_text/custom_text.dart';
 import 'package:service_market_place_app/utils/app_images/app_images.dart';
 
 class ProviderInfoCard extends StatelessWidget {
@@ -37,21 +38,17 @@ class ProviderInfoCard extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text(
-                  'NewUser',
-                  style: TextStyle(
-                    fontSize: 20,
-                    fontWeight: FontWeight.bold,
-                    color: AppColors.black,
-                  ),
+                const CustomText(
+                  text: 'NewUser',
+                  fontSize: 20,
+                  fontWeight: FontWeight.bold,
+                  color: AppColors.black,
                 ),
                 const SizedBox(height: 4),
-                Text(
-                  'Premium House Clean',
-                  style: TextStyle(
-                    fontSize: 14,
-                    color: AppColors.greyShade,
-                  ),
+                const CustomText(
+                  text: 'Premium House Clean',
+                  fontSize: 14,
+                  color: AppColors.greyShade,
                 ),
                 const SizedBox(height: 8),
                 Row(
@@ -62,17 +59,16 @@ class ProviderInfoCard extends StatelessWidget {
                     const Icon(Icons.star, color: AppColors.orange, size: 14),
                     const Icon(Icons.star_border, color: AppColors.orange, size: 14),
                     const SizedBox(width: 4),
-                    const Text(
-                      '3.4',
-                      style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold),
+                    const CustomText(
+                      text: '3.4',
+                      fontSize: 12,
+                      fontWeight: FontWeight.bold,
                     ),
                     const SizedBox(width: 4),
-                    Text(
-                      '(4 reviews)',
-                      style: TextStyle(
-                        fontSize: 12,
-                        color: AppColors.greyShade,
-                      ),
+                    const CustomText(
+                      text: '(4 reviews)',
+                      fontSize: 12,
+                      color: AppColors.greyShade,
                     ),
                   ],
                 ),

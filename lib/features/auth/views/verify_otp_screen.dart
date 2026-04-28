@@ -5,6 +5,7 @@ import 'package:service_market_place_app/core/theme/app_colors.dart';
 import 'package:service_market_place_app/utils/app_images/app_images.dart';
 import '../../../core/app_routes/app_routes.dart';
 import '../view_models/auth_controller.dart';
+import '../../../global_widgets/custom_text/custom_text.dart';
 
 class VerifyOtpScreen extends StatelessWidget {
   const VerifyOtpScreen({super.key});
@@ -35,23 +36,18 @@ class VerifyOtpScreen extends StatelessWidget {
               width: 80,
             ),
             const SizedBox(height: 80),
-            const Text(
-              'VERIFY OTP',
-              style: TextStyle(
-                fontSize: 20,
-                fontWeight: FontWeight.bold,
-                color: AppColors.black,
-              ),
+            const CustomText(
+              text: 'VERIFY OTP',
+              fontSize: 20,
+              fontWeight: FontWeight.bold,
+              color: AppColors.black,
             ),
             const SizedBox(height: 16),
-            const Text(
-              "Enter the 4-digit code sent to your email or\nphone number.",
+            const CustomText(
+              text: "Enter the 4-digit code sent to your email or\nphone number.",
               textAlign: TextAlign.center,
-              style: TextStyle(
-                fontSize: 16,
-                color: AppColors.greyShade,
-                height: 1.5,
-              ),
+              fontSize: 16,
+              color: AppColors.greyShade,
             ),
             const SizedBox(height: 40),
             
@@ -103,26 +99,22 @@ class VerifyOtpScreen extends StatelessWidget {
                   ),
                   elevation: 0,
                 ),
-                child: const Text(
-                  'Verify',
-                  style: TextStyle(
-                    fontSize: 18,
-                    fontWeight: FontWeight.bold,
-                    color: AppColors.white,
-                  ),
+                child: const CustomText(
+                  text: 'Verify',
+                  fontSize: 18,
+                  fontWeight: FontWeight.bold,
+                  color: AppColors.white,
                 ),
               ),
             ),
             const SizedBox(height: 30),
             TextButton(
               onPressed: () => Get.offAllNamed(AppRoutes.authScreen),
-              child: const Text(
-                'Back to Log in',
-                style: TextStyle(
-                  fontSize: 16,
-                  color: AppColors.primary,
-                  fontWeight: FontWeight.w500,
-                ),
+              child: const CustomText(
+                text: 'Back to Log in',
+                fontSize: 16,
+                color: AppColors.primary,
+                fontWeight: FontWeight.w500,
               ),
             ),
           ],

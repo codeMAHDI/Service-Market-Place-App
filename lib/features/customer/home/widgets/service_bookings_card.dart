@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:service_market_place_app/core/theme/app_colors.dart';
 import 'package:service_market_place_app/features/customer/dashboard/view_models/customer_dashboard_controller.dart';
+import '../../../../global_widgets/custom_text/custom_text.dart';
 
 class ServiceBookingsCard extends StatelessWidget {
   const ServiceBookingsCard({super.key});
@@ -45,33 +46,27 @@ class ServiceBookingsCard extends StatelessWidget {
                   color: AppColors.primary,
                   shape: BoxShape.circle,
                 ),
-                child: const Text(
-                  '2',
-                  style: TextStyle(
-                    color: AppColors.white,
-                    fontSize: 12,
-                    fontWeight: FontWeight.bold,
-                  ),
+                child: const CustomText(
+                  text: '2',
+                  color: AppColors.white,
+                  fontSize: 12,
+                  fontWeight: FontWeight.bold,
                 ),
               ),
             ],
           ),
           const SizedBox(height: 12),
-          const Text(
-            'Service Bookings',
-            style: TextStyle(
-              fontSize: 16,
-              fontWeight: FontWeight.bold,
-              color: AppColors.black,
-            ),
+          const CustomText(
+            text: 'Service Bookings',
+            fontSize: 16,
+            fontWeight: FontWeight.bold,
+            color: AppColors.black,
           ),
           const SizedBox(height: 4),
-          Text(
-            'Ongoing',
-            style: TextStyle(
-              fontSize: 14,
-              color: AppColors.black.withOpacity(0.6),
-            ),
+          CustomText(
+            text: 'Ongoing',
+            fontSize: 14,
+            color: AppColors.black.withOpacity(0.6),
           ),
         ],
       ),

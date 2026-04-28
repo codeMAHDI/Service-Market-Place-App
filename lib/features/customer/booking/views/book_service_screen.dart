@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:service_market_place_app/core/theme/app_colors.dart';
+import '../../../../global_widgets/custom_text/custom_text.dart';
 import '../view_models/booking_controller.dart';
 import '../widgets/provider_info_card.dart';
 import '../widgets/service_type_item.dart';
@@ -22,13 +23,11 @@ class BookServiceScreen extends StatelessWidget {
           icon: const Icon(Icons.arrow_back, color: AppColors.black),
           onPressed: () => Get.back(),
         ),
-        title: const Text(
-          'Book Service',
-          style: TextStyle(
-            fontSize: 18,
-            fontWeight: FontWeight.bold,
-            color: AppColors.black,
-          ),
+        title: const CustomText(
+          text: 'Book Service',
+          fontSize: 18,
+          fontWeight: FontWeight.bold,
+          color: AppColors.black,
         ),
       ),
       body: SingleChildScrollView(
@@ -37,12 +36,10 @@ class BookServiceScreen extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Center(
-              child: Text(
-                'Schedule a service for your property',
-                style: TextStyle(
-                  fontSize: 16,
-                  color: AppColors.greyShade,
-                ),
+              child: CustomText(
+                text: 'Schedule a service for your property',
+                fontSize: 16,
+                color: AppColors.greyShade,
               ),
             ),
             const SizedBox(height: 24),
@@ -50,13 +47,11 @@ class BookServiceScreen extends StatelessWidget {
             const ProviderInfoCard(),
             
             const SizedBox(height: 32),
-            const Text(
-              'Select Service Type',
-              style: TextStyle(
-                fontSize: 16,
-                fontWeight: FontWeight.bold,
-                color: AppColors.black,
-              ),
+            const CustomText(
+              text: 'Select Service Type',
+              fontSize: 16,
+              fontWeight: FontWeight.bold,
+              color: AppColors.black,
             ),
             const SizedBox(height: 16),
             
@@ -83,13 +78,11 @@ class BookServiceScreen extends StatelessWidget {
                   children: const [
                     Icon(Icons.add, color: AppColors.primary),
                     SizedBox(width: 8),
-                    Text(
-                      'Offer new service',
-                      style: TextStyle(
-                        fontSize: 16,
-                        fontWeight: FontWeight.bold,
-                        color: AppColors.primary,
-                      ),
+                    CustomText(
+                      text: 'Offer new service',
+                      fontSize: 16,
+                      fontWeight: FontWeight.bold,
+                      color: AppColors.primary,
                     ),
                   ],
                 ),
@@ -110,13 +103,11 @@ class BookServiceScreen extends StatelessWidget {
                     borderRadius: BorderRadius.circular(16),
                   ),
                 ),
-                child: const Text(
-                  'Select Add-ons',
-                  style: TextStyle(
-                    fontSize: 18,
-                    fontWeight: FontWeight.bold,
-                    color: AppColors.white,
-                  ),
+                child: const CustomText(
+                  text: 'Select Add-ons',
+                  fontSize: 18,
+                  fontWeight: FontWeight.bold,
+                  color: AppColors.white,
                 ),
               ),
             ),

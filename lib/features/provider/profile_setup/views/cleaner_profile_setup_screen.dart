@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:dotted_border/dotted_border.dart';
 import 'package:service_market_place_app/core/theme/app_colors.dart';
+import '../../../../global_widgets/custom_text/custom_text.dart';
 
 import '../view_models/cleaner_profile_setup_controller.dart';
 
@@ -23,13 +24,11 @@ class CleanerProfileSetupScreen extends StatelessWidget {
           icon: const Icon(Icons.arrow_back, color: AppColors.black),
           onPressed: () => Get.back(),
         ),
-        title: Text(
-          'Build your profile',
-          style: TextStyle(
-            fontSize: 18.sp,
-            fontWeight: FontWeight.bold,
-            color: AppColors.black,
-          ),
+        title: CustomText(
+          text: 'Build your profile',
+          fontSize: 18.sp,
+          fontWeight: FontWeight.bold,
+          color: AppColors.black,
         ),
       ),
       body: SingleChildScrollView(
@@ -38,13 +37,11 @@ class CleanerProfileSetupScreen extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Center(
-              child: Text(
-                'Let customers know your expertise and\narea',
+              child: CustomText(
+                text: 'Let customers know your expertise and\narea',
                 textAlign: TextAlign.center,
-                style: TextStyle(
-                  fontSize: 14.sp,
-                  color: AppColors.greyShade,
-                ),
+                fontSize: 14.sp,
+                color: AppColors.greyShade,
               ),
             ),
             SizedBox(height: 30.h),
@@ -71,14 +68,12 @@ class CleanerProfileSetupScreen extends StatelessWidget {
                         children: [
                           Icon(Icons.camera_alt_outlined, color: AppColors.primary, size: 28.sp),
                           SizedBox(height: 4.h),
-                          Text(
-                            'UPLOAD\nPHOTO',
+                          CustomText(
+                            text: 'UPLOAD\nPHOTO',
                             textAlign: TextAlign.center,
-                            style: TextStyle(
-                              fontSize: 9.sp,
-                              color: AppColors.greyShade,
-                              fontWeight: FontWeight.w600,
-                            ),
+                            fontSize: 9.sp,
+                            fontWeight: FontWeight.w600,
+                            color: AppColors.greyShade,
                           ),
                         ],
                       ),
@@ -116,20 +111,20 @@ class CleanerProfileSetupScreen extends StatelessWidget {
                     children: [
                       Icon(Icons.assignment_ind_outlined, color: AppColors.primary, size: 20.sp),
                       SizedBox(width: 8.w),
-                      Text(
-                        'Identification & Experience',
-                        style: TextStyle(
-                          fontSize: 16.sp,
-                          fontWeight: FontWeight.bold,
-                          color: AppColors.black,
-                        ),
+                      CustomText(
+                        text: 'Identification & Experience',
+                        fontSize: 16.sp,
+                        fontWeight: FontWeight.bold,
+                        color: AppColors.black,
                       ),
                     ],
                   ),
                   SizedBox(height: 16.h),
-                  Text(
-                    'National ID (NID) Upload',
-                    style: TextStyle(fontWeight: FontWeight.w600, fontSize: 13.sp, color: AppColors.black),
+                  CustomText(
+                    text: 'National ID (NID) Upload',
+                    fontSize: 13.sp,
+                    fontWeight: FontWeight.w600,
+                    color: AppColors.black,
                   ),
                   SizedBox(height: 8.h),
                   DottedBorder(
@@ -149,23 +144,28 @@ class CleanerProfileSetupScreen extends StatelessWidget {
                         children: [
                           Icon(Icons.cloud_upload_outlined, color: AppColors.black_04, size: 30.sp),
                           SizedBox(height: 8.h),
-                          Text(
-                            'Click to upload or drag NID copy',
-                            style: TextStyle(fontWeight: FontWeight.w600, fontSize: 14.sp, color: AppColors.black_04),
+                          CustomText(
+                            text: 'Click to upload or drag NID copy',
+                            fontSize: 14.sp,
+                            fontWeight: FontWeight.w600,
+                            color: AppColors.black_04,
                           ),
                           SizedBox(height: 4.h),
-                          Text(
-                            'PDF, PNG OR JPG (MAX 5MB)',
-                            style: TextStyle(fontSize: 10.sp, color: AppColors.gery2),
+                          CustomText(
+                            text: 'PDF, PNG OR JPG (MAX 5MB)',
+                            fontSize: 10.sp,
+                            color: AppColors.gery2,
                           ),
                         ],
                       ),
                     ),
                   ),
                   SizedBox(height: 16.h),
-                  Text(
-                    'Cleaning Experience',
-                    style: TextStyle(fontWeight: FontWeight.w600, fontSize: 13.sp, color: AppColors.black),
+                  CustomText(
+                    text: 'Cleaning Experience',
+                    fontSize: 13.sp,
+                    fontWeight: FontWeight.w600,
+                    color: AppColors.black,
                   ),
                   SizedBox(height: 8.h),
                   Container(
@@ -202,20 +202,19 @@ class CleanerProfileSetupScreen extends StatelessWidget {
                     children: [
                       Icon(Icons.cleaning_services_outlined, color: AppColors.primary, size: 20.sp),
                       SizedBox(width: 8.w),
-                      Text(
-                        'Select Your Skills',
-                        style: TextStyle(
-                          fontSize: 16.sp,
-                          fontWeight: FontWeight.bold,
-                          color: AppColors.black,
-                        ),
+                      CustomText(
+                        text: 'Select Your Skills',
+                        fontSize: 16.sp,
+                        fontWeight: FontWeight.bold,
+                        color: AppColors.black,
                       ),
                     ],
                   ),
                   SizedBox(height: 8.h),
-                  Text(
-                    'Choose types of cleaning services you provide.',
-                    style: TextStyle(fontSize: 13.sp, color: AppColors.black_04),
+                  CustomText(
+                    text: 'Choose types of cleaning services you provide.',
+                    fontSize: 13.sp,
+                    color: AppColors.black_04,
                   ),
                   SizedBox(height: 16.h),
                   Wrap(
@@ -239,13 +238,11 @@ class CleanerProfileSetupScreen extends StatelessWidget {
                                   Icon(Icons.check_circle, color: AppColors.white, size: 16.sp),
                                   SizedBox(width: 6.w),
                                 ],
-                                Text(
-                                  skill,
-                                  style: TextStyle(
-                                    color: isSelected ? AppColors.white : AppColors.primary,
-                                    fontWeight: FontWeight.w600,
-                                    fontSize: 13.sp,
-                                  ),
+                                CustomText(
+                                  text: skill,
+                                  fontSize: 13.sp,
+                                  fontWeight: FontWeight.w600,
+                                  color: isSelected ? AppColors.white : AppColors.primary,
                                 ),
                               ],
                             ),
@@ -277,9 +274,11 @@ class CleanerProfileSetupScreen extends StatelessWidget {
                 ),
                 SizedBox(width: 12.w),
                 Expanded(
-                  child: Text(
-                    "I confirm that the information provided is accurate. I understand that my profile will be visible to potential clients after verification of the submitted documents.",
-                    style: TextStyle(fontSize: 12.sp, color: AppColors.black_04, height: 1.4),
+                  child: CustomText(
+                    text: "I confirm that the information provided is accurate. I understand that my profile will be visible to potential clients after verification of the submitted documents.",
+                    fontSize: 12.sp,
+                    color: AppColors.black_04,
+                    textAlign: TextAlign.start,
                   ),
                 ),
               ],
@@ -300,9 +299,11 @@ class CleanerProfileSetupScreen extends StatelessWidget {
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    Text(
-                      'Complete Setup',
-                      style: TextStyle(color: AppColors.white, fontSize: 16.sp, fontWeight: FontWeight.bold),
+                    CustomText(
+                      text: 'Complete Setup',
+                      fontSize: 16.sp,
+                      fontWeight: FontWeight.bold,
+                      color: AppColors.white,
                     ),
                     SizedBox(width: 8.w),
                     Icon(Icons.arrow_forward, color: AppColors.white, size: 20.sp),

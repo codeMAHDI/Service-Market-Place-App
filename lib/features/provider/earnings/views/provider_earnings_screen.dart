@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:service_market_place_app/core/theme/app_colors.dart';
+import '../../../../global_widgets/custom_text/custom_text.dart';
 
 import '../view_models/provider_earnings_controller.dart';
 
@@ -19,13 +20,11 @@ class ProviderEarningsScreen extends StatelessWidget {
         elevation: 0,
         centerTitle: true,
         automaticallyImplyLeading: false,
-        title: Text(
-          'Earnings',
-          style: TextStyle(
-            fontSize: 18.sp,
-            fontWeight: FontWeight.bold,
-            color: AppColors.black,
-          ),
+        title: CustomText(
+          text: 'Earnings',
+          fontSize: 18.sp,
+          fontWeight: FontWeight.bold,
+          color: AppColors.black,
         ),
       ),
       body: SingleChildScrollView(
@@ -44,22 +43,17 @@ class ProviderEarningsScreen extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
-                    'AVAILABLE BALANCE',
-                    style: TextStyle(
-                      color: AppColors.white.withOpacity(0.8),
-                      fontSize: 12.sp,
-                      letterSpacing: 1.2,
-                    ),
+                  CustomText(
+                    text: 'AVAILABLE BALANCE',
+                    fontSize: 12.sp,
+                    color: AppColors.white.withOpacity(0.8),
                   ),
                   SizedBox(height: 8.h),
-                  Text(
-                    '\$1,240.00',
-                    style: TextStyle(
-                      color: AppColors.white,
-                      fontSize: 40.sp,
-                      fontWeight: FontWeight.bold,
-                    ),
+                  CustomText(
+                    text: '\$1,240.00',
+                    fontSize: 40.sp,
+                    fontWeight: FontWeight.bold,
+                    color: AppColors.white,
                   ),
                   SizedBox(height: 24.h),
                   Row(
@@ -75,9 +69,11 @@ class ProviderEarningsScreen extends StatelessWidget {
                           children: [
                             Icon(Icons.trending_up, color: AppColors.white, size: 14.sp),
                             SizedBox(width: 4.w),
-                            Text(
-                              '+12.5%',
-                              style: TextStyle(color: AppColors.white, fontSize: 12.sp, fontWeight: FontWeight.w600),
+                            CustomText(
+                              text: '+12.5%',
+                              fontSize: 12.sp,
+                              fontWeight: FontWeight.w600,
+                              color: AppColors.white,
                             ),
                           ],
                         ),
@@ -90,13 +86,11 @@ class ProviderEarningsScreen extends StatelessWidget {
                         ),
                         elevation: 0,
                         padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 10.h),
-                        child: Text(
-                          'Withdraw Funds',
-                          style: TextStyle(
-                            color: AppColors.black,
-                            fontWeight: FontWeight.bold,
-                            fontSize: 14.sp,
-                          ),
+                        child: CustomText(
+                          text: 'Withdraw Funds',
+                          fontSize: 14.sp,
+                          fontWeight: FontWeight.bold,
+                          color: AppColors.black,
                         ),
                       ),
                     ],
@@ -120,13 +114,11 @@ class ProviderEarningsScreen extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
-                    'This Week',
-                    style: TextStyle(
-                      fontSize: 16.sp,
-                      fontWeight: FontWeight.bold,
-                      color: AppColors.black,
-                    ),
+                  CustomText(
+                    text: 'This Week',
+                    fontSize: 16.sp,
+                    fontWeight: FontWeight.bold,
+                    color: AppColors.black,
                   ),
                   SizedBox(height: 20.h),
                   _buildCustomChart(controller),
@@ -139,23 +131,19 @@ class ProviderEarningsScreen extends StatelessWidget {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Text(
-                  'Recent Earnings',
-                  style: TextStyle(
-                    fontSize: 18.sp,
-                    fontWeight: FontWeight.bold,
-                    color: AppColors.black,
-                  ),
+                CustomText(
+                  text: 'Recent Earnings',
+                  fontSize: 18.sp,
+                  fontWeight: FontWeight.bold,
+                  color: AppColors.black,
                 ),
                 GestureDetector(
                   onTap: controller.viewAllHistory,
-                  child: Text(
-                    'View All History',
-                    style: TextStyle(
-                      fontSize: 14.sp,
-                      fontWeight: FontWeight.bold,
-                      color: AppColors.primary,
-                    ),
+                  child: CustomText(
+                    text: 'View All History',
+                    fontSize: 14.sp,
+                    fontWeight: FontWeight.bold,
+                    color: AppColors.primary,
                   ),
                 ),
               ],
@@ -189,21 +177,17 @@ class ProviderEarningsScreen extends StatelessWidget {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text(
-                            earning.title,
-                            style: TextStyle(
-                              fontSize: 14.sp,
-                              fontWeight: FontWeight.bold,
-                              color: AppColors.black,
-                            ),
+                          CustomText(
+                            text: earning.title,
+                            fontSize: 14.sp,
+                            fontWeight: FontWeight.bold,
+                            color: AppColors.black,
                           ),
                           SizedBox(height: 4.h),
-                          Text(
-                            earning.subtitle,
-                            style: TextStyle(
-                              fontSize: 12.sp,
-                              color: AppColors.greyShade,
-                            ),
+                          CustomText(
+                            text: earning.subtitle,
+                            fontSize: 12.sp,
+                            color: AppColors.greyShade,
                           ),
                         ],
                       ),
@@ -211,13 +195,11 @@ class ProviderEarningsScreen extends StatelessWidget {
                     Column(
                       crossAxisAlignment: CrossAxisAlignment.end,
                       children: [
-                        Text(
-                          earning.amount,
-                          style: TextStyle(
-                            fontSize: 16.sp,
-                            fontWeight: FontWeight.bold,
-                            color: AppColors.black,
-                          ),
+                        CustomText(
+                          text: earning.amount,
+                          fontSize: 16.sp,
+                          fontWeight: FontWeight.bold,
+                          color: AppColors.black,
                         ),
                         SizedBox(height: 6.h),
                         Container(
@@ -226,14 +208,11 @@ class ProviderEarningsScreen extends StatelessWidget {
                             color: AppColors.primary,
                             borderRadius: BorderRadius.circular(4.r),
                           ),
-                          child: Text(
-                            earning.status,
-                            style: TextStyle(
-                              fontSize: 9.sp,
-                              fontWeight: FontWeight.bold,
-                              color: AppColors.white,
-                              letterSpacing: 0.5,
-                            ),
+                          child: CustomText(
+                            text: earning.status,
+                            fontSize: 9.sp,
+                            fontWeight: FontWeight.bold,
+                            color: AppColors.white,
                           ),
                         ),
                       ],
@@ -293,12 +272,10 @@ class ProviderEarningsScreen extends StatelessWidget {
                         ),
                       ),
                       SizedBox(height: 8.h), // space between bar and label
-                      Text(
-                        data.day,
-                        style: TextStyle(
-                          fontSize: 10.sp,
-                          color: AppColors.black,
-                        ),
+                      CustomText(
+                        text: data.day,
+                        fontSize: 10.sp,
+                        color: AppColors.black,
                       ),
                     ],
                   );
@@ -316,9 +293,10 @@ class ProviderEarningsScreen extends StatelessWidget {
       children: [
         SizedBox(
           width: 20.w,
-          child: Text(
-            label,
-            style: TextStyle(fontSize: 10.sp, color: AppColors.black),
+          child: CustomText(
+            text: label,
+            fontSize: 10.sp,
+            color: AppColors.black,
           ),
         ),
         SizedBox(width: 8.w),

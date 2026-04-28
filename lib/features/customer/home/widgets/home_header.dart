@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:service_market_place_app/core/theme/app_colors.dart';
 import 'package:service_market_place_app/utils/app_icons/app_icons.dart';
+import '../../../../global_widgets/custom_text/custom_text.dart';
 
 class HomeHeader extends StatelessWidget {
   const HomeHeader({super.key});
@@ -15,14 +16,12 @@ class HomeHeader extends StatelessWidget {
         Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Text(
-              'Good Evening, Mr.\nRahman 👋',
-              style: TextStyle(
-                fontSize: 24,
-                fontWeight: FontWeight.bold,
-                color: AppColors.black,
-                height: 1.2,
-              ),
+            const CustomText(
+              text: 'Good Evening, Mr.\nRahman 👋',
+              fontSize: 24,
+              fontWeight: FontWeight.bold,
+              color: AppColors.black,
+              textAlign: TextAlign.start,
             ),
             const SizedBox(height: 8),
             Row(
@@ -33,12 +32,10 @@ class HomeHeader extends StatelessWidget {
                   size: 16,
                 ),
                 const SizedBox(width: 4),
-                Text(
-                  'New York, NY',
-                  style: TextStyle(
-                    fontSize: 14,
-                    color: AppColors.black.withOpacity(0.6),
-                  ),
+                CustomText(
+                  text: 'New York, NY',
+                  fontSize: 14,
+                  color: AppColors.black.withOpacity(0.6),
                 ),
               ],
             ),

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:service_market_place_app/core/theme/app_colors.dart';
+import '../../../../global_widgets/custom_text/custom_text.dart';
 
 import '../view_models/work_progress_controller.dart';
 
@@ -22,13 +23,11 @@ class WorkProgressScreen extends StatelessWidget {
           icon: const Icon(Icons.arrow_back, color: AppColors.black),
           onPressed: () => Get.back(),
         ),
-        title: Text(
-          'Work Progress',
-          style: TextStyle(
-            fontSize: 18.sp,
-            fontWeight: FontWeight.bold,
-            color: AppColors.black,
-          ),
+        title: CustomText(
+          text: 'Work Progress',
+          fontSize: 18.sp,
+          fontWeight: FontWeight.bold,
+          color: AppColors.black,
         ),
       ),
       body: SingleChildScrollView(
@@ -49,33 +48,26 @@ class WorkProgressScreen extends StatelessWidget {
                       color: AppColors.primary,
                       borderRadius: BorderRadius.circular(20.r),
                     ),
-                    child: Text(
-                      'IN PROGRESS',
-                      style: TextStyle(
-                        fontSize: 10.sp,
-                        fontWeight: FontWeight.bold,
-                        color: AppColors.white,
-                        letterSpacing: 0.5,
-                      ),
+                    child: CustomText(
+                      text: 'IN PROGRESS',
+                      fontSize: 10.sp,
+                      fontWeight: FontWeight.bold,
+                      color: AppColors.white,
                     ),
                   ),
                   SizedBox(height: 12.h),
-                  Text(
-                    'Work Progress',
-                    style: TextStyle(
-                      fontSize: 28.sp,
-                      fontWeight: FontWeight.w900,
-                      color: AppColors.black,
-                    ),
+                  CustomText(
+                    text: 'Work Progress',
+                    fontSize: 28.sp,
+                    fontWeight: FontWeight.w900,
+                    color: AppColors.black,
                   ),
                   SizedBox(height: 8.h),
-                  Text(
-                    'Document your meticulous work. Upload high-quality photos to ensure 100% service satisfaction.',
-                    style: TextStyle(
-                      fontSize: 14.sp,
-                      color: AppColors.greyShade,
-                      height: 1.5,
-                    ),
+                  CustomText(
+                    text: 'Document your meticulous work. Upload high-quality photos to ensure 100% service satisfaction.',
+                    fontSize: 14.sp,
+                    color: AppColors.greyShade,
+                    textAlign: TextAlign.start,
                   ),
                 ],
               ),
@@ -149,13 +141,11 @@ class WorkProgressScreen extends StatelessWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(
-                          'Task Checklist',
-                          style: TextStyle(
-                            fontSize: 16.sp,
-                            fontWeight: FontWeight.bold,
-                            color: AppColors.black,
-                          ),
+                        CustomText(
+                          text: 'Task Checklist',
+                          fontSize: 16.sp,
+                          fontWeight: FontWeight.bold,
+                          color: AppColors.black,
                         ),
                         SizedBox(height: 16.h),
                         Obx(
@@ -182,13 +172,11 @@ class WorkProgressScreen extends StatelessWidget {
                                         ),
                                         SizedBox(width: 12.w),
                                         Expanded(
-                                          child: Text(
-                                            task.title,
-                                            style: TextStyle(
-                                              fontSize: 14.sp,
-                                              color: AppColors.black.withOpacity(0.8),
-                                              height: 1.4,
-                                            ),
+                                          child: CustomText(
+                                            text: task.title,
+                                            fontSize: 14.sp,
+                                            color: AppColors.black.withOpacity(0.8),
+                                            textAlign: TextAlign.start,
                                           ),
                                         ),
                                       ],
@@ -215,13 +203,11 @@ class WorkProgressScreen extends StatelessWidget {
                         borderRadius: BorderRadius.circular(25.r),
                       ),
                       padding: EdgeInsets.symmetric(vertical: 16.h),
-                      child: Text(
-                        'Mark as Completed',
-                        style: TextStyle(
-                          fontSize: 16.sp,
-                          fontWeight: FontWeight.bold,
-                          color: AppColors.white,
-                        ),
+                      child: CustomText(
+                        text: 'Mark as Completed',
+                        fontSize: 16.sp,
+                        fontWeight: FontWeight.bold,
+                        color: AppColors.white,
                       ),
                     ),
                   ),
@@ -239,13 +225,11 @@ class WorkProgressScreen extends StatelessWidget {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        Text(
-          title,
-          style: TextStyle(
-            fontSize: 18.sp,
-            fontWeight: FontWeight.bold,
-            color: AppColors.black,
-          ),
+        CustomText(
+          text: title,
+          fontSize: 18.sp,
+          fontWeight: FontWeight.bold,
+          color: AppColors.black,
         ),
         if (isRequired)
           Container(
@@ -254,14 +238,11 @@ class WorkProgressScreen extends StatelessWidget {
               color: AppColors.primary,
               borderRadius: BorderRadius.circular(12.r),
             ),
-            child: Text(
-              'REQUIRED',
-              style: TextStyle(
-                fontSize: 10.sp,
-                fontWeight: FontWeight.bold,
-                color: AppColors.white,
-                letterSpacing: 0.5,
-              ),
+            child: CustomText(
+              text: 'REQUIRED',
+              fontSize: 10.sp,
+              fontWeight: FontWeight.bold,
+              color: AppColors.white,
             ),
           ),
       ],
@@ -281,14 +262,11 @@ class WorkProgressScreen extends StatelessWidget {
           children: [
             Icon(Icons.camera_alt_outlined, color: AppColors.greyShade, size: 24.sp),
             SizedBox(height: 8.h),
-            Text(
-              'ADD PHOTO',
-              style: TextStyle(
-                fontSize: 10.sp,
-                fontWeight: FontWeight.bold,
-                color: AppColors.greyShade,
-                letterSpacing: 1.2,
-              ),
+            CustomText(
+              text: 'ADD PHOTO',
+              fontSize: 10.sp,
+              fontWeight: FontWeight.bold,
+              color: AppColors.greyShade,
             ),
           ],
         ),

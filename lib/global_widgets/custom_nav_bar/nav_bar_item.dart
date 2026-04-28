@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:service_market_place_app/core/theme/app_colors.dart';
+import '../custom_text/custom_text.dart';
 
 class NavBarItem extends StatelessWidget {
   final String iconPath;
@@ -43,13 +44,11 @@ class NavBarItem extends StatelessWidget {
               ),
             ),
             SizedBox(height: 4.h),
-            Text(
-              label,
-              style: TextStyle(
-                fontSize: 12.sp,
-                fontWeight: isSelected ? FontWeight.w600 : FontWeight.w500,
-                color: isSelected ? AppColors.white : AppColors.gery2,
-              ),
+            CustomText(
+              text: label,
+              fontSize: 12.sp,
+              fontWeight: isSelected ? FontWeight.w600 : FontWeight.w500,
+              color: isSelected ? AppColors.white : AppColors.gery2,
             ),
           ],
         ),

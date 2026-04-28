@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:service_market_place_app/core/theme/app_colors.dart';
 import 'package:service_market_place_app/global_widgets/custom_text_field/custom_text_field.dart';
+import '../../../global_widgets/custom_text/custom_text.dart';
 
 class ChangePasswordScreen extends StatelessWidget {
   const ChangePasswordScreen({super.key});
@@ -18,13 +19,11 @@ class ChangePasswordScreen extends StatelessWidget {
           icon: const Icon(Icons.arrow_back, color: AppColors.black),
           onPressed: () => Get.back(),
         ),
-        title: const Text(
-          'Change Password',
-          style: TextStyle(
-            fontSize: 18,
-            fontWeight: FontWeight.bold,
-            color: AppColors.primary,
-          ),
+        title: const CustomText(
+          text: 'Change Password',
+          fontSize: 18,
+          fontWeight: FontWeight.bold,
+          color: AppColors.primary,
         ),
       ),
       body: SingleChildScrollView(
@@ -49,13 +48,11 @@ class ChangePasswordScreen extends StatelessWidget {
                     borderRadius: BorderRadius.circular(16),
                   ),
                 ),
-                child: const Text(
-                  'Update Password',
-                  style: TextStyle(
-                    fontSize: 18,
-                    fontWeight: FontWeight.bold,
-                    color: AppColors.white,
-                  ),
+                child: const CustomText(
+                  text: 'Update Password',
+                  fontSize: 18,
+                  fontWeight: FontWeight.bold,
+                  color: AppColors.white,
                 ),
               ),
             ),
@@ -69,13 +66,11 @@ class ChangePasswordScreen extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-          label,
-          style: const TextStyle(
-            fontSize: 16,
-            fontWeight: FontWeight.w600,
-            color: AppColors.black,
-          ),
+        CustomText(
+          text: label,
+          fontSize: 16,
+          fontWeight: FontWeight.w600,
+          color: AppColors.black,
         ),
         const SizedBox(height: 8),
         CustomTextField(

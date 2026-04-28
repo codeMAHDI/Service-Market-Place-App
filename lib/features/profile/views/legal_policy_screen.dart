@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:service_market_place_app/core/theme/app_colors.dart';
+import '../../../global_widgets/custom_text/custom_text.dart';
 
 class LegalPolicyScreen extends StatelessWidget {
   final String title;
@@ -22,13 +23,11 @@ class LegalPolicyScreen extends StatelessWidget {
           icon: const Icon(Icons.arrow_back, color: AppColors.black),
           onPressed: () => Get.back(),
         ),
-        title: Text(
-          title,
-          style: const TextStyle(
-            fontSize: 18,
-            fontWeight: FontWeight.bold,
-            color: AppColors.primary,
-          ),
+        title: CustomText(
+          text: title,
+          fontSize: 18,
+          fontWeight: FontWeight.bold,
+          color: AppColors.primary,
         ),
       ),
       body: SingleChildScrollView(
@@ -52,22 +51,16 @@ class LegalPolicyScreen extends StatelessWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
-            '$index. ',
-            style: const TextStyle(
-              fontSize: 14,
-              color: AppColors.black,
-              height: 1.5,
-            ),
+          CustomText(
+            text: '$index. ',
+            fontSize: 14,
+            color: AppColors.black,
           ),
           Expanded(
-            child: Text(
-              'Lorem ipsum dolor sit amet consectetur. Imperdiet iaculis convallis bibendum massa id elementum consectetur neque mauris.',
-              style: const TextStyle(
-                fontSize: 14,
-                color: AppColors.black,
-                height: 1.5,
-              ),
+            child: CustomText(
+              text: 'Lorem ipsum dolor sit amet consectetur. Imperdiet iaculis convallis bibendum massa id elementum consectetur neque mauris.',
+              fontSize: 14,
+              color: AppColors.black,
             ),
           ),
         ],

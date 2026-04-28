@@ -4,6 +4,7 @@ import 'package:get/get.dart';
 import 'package:service_market_place_app/core/app_routes/app_routes.dart';
 import 'package:service_market_place_app/core/theme/app_colors.dart';
 import 'package:service_market_place_app/features/chat/view_models/chat_controller.dart';
+import '../../../global_widgets/custom_text/custom_text.dart';
 
 class ChatListScreen extends StatelessWidget {
   const ChatListScreen({super.key});
@@ -22,13 +23,11 @@ class ChatListScreen extends StatelessWidget {
           icon: const Icon(Icons.arrow_back, color: AppColors.black),
           onPressed: () => Get.back(),
         ),
-        title: Text(
-          'Messages',
-          style: TextStyle(
-            fontSize: 20.sp,
-            fontWeight: FontWeight.bold,
-            color: AppColors.black,
-          ),
+        title: CustomText(
+          text: 'Messages',
+          fontSize: 20.sp,
+          fontWeight: FontWeight.bold,
+          color: AppColors.black,
         ),
       ),
       body: Obx(() {
@@ -89,20 +88,16 @@ class ChatListScreen extends StatelessWidget {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      Text(
-                        conversation.name,
-                        style: TextStyle(
-                          fontSize: 16.sp,
-                          fontWeight: FontWeight.bold,
-                          color: conversation.isUnread ? AppColors.white : AppColors.black,
-                        ),
+                      CustomText(
+                        text: conversation.name,
+                        fontSize: 16.sp,
+                        fontWeight: FontWeight.bold,
+                        color: conversation.isUnread ? AppColors.white : AppColors.black,
                       ),
-                      Text(
-                        conversation.time,
-                        style: TextStyle(
-                          fontSize: 12.sp,
-                          color: conversation.isUnread ? AppColors.white.withOpacity(0.8) : AppColors.greyShade,
-                        ),
+                      CustomText(
+                        text: conversation.time,
+                        fontSize: 12.sp,
+                        color: conversation.isUnread ? AppColors.white.withOpacity(0.8) : AppColors.greyShade,
                       ),
                     ],
                   ),
@@ -111,14 +106,12 @@ class ChatListScreen extends StatelessWidget {
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Expanded(
-                        child: Text(
-                          conversation.lastMessage,
+                        child: CustomText(
+                          text: conversation.lastMessage,
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
-                          style: TextStyle(
-                            fontSize: 14.sp,
-                            color: conversation.isUnread ? AppColors.white.withOpacity(0.9) : AppColors.greyShade,
-                          ),
+                          fontSize: 14.sp,
+                          color: conversation.isUnread ? AppColors.white.withOpacity(0.9) : AppColors.greyShade,
                         ),
                       ),
                       Icon(

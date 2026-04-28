@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:service_market_place_app/core/theme/app_colors.dart';
+import '../../../../global_widgets/custom_text/custom_text.dart';
 
 class BookAgainCard extends StatelessWidget {
   const BookAgainCard({super.key});
@@ -39,22 +40,17 @@ class BookAgainCard extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text(
-                  'Book Again?',
-                  style: TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.bold,
-                    color: AppColors.black,
-                  ),
+                const CustomText(
+                  text: 'Book Again?',
+                  fontSize: 16,
+                  fontWeight: FontWeight.bold,
+                  color: AppColors.black,
                 ),
                 const SizedBox(height: 4),
-                Text(
-                  'Regular Home Cleaning,\nFeb 12',
-                  style: TextStyle(
-                    fontSize: 12,
-                    color: AppColors.black.withOpacity(0.6),
-                    height: 1.3,
-                  ),
+                CustomText(
+                  text: 'Regular Home Cleaning,\nFeb 12',
+                  fontSize: 12,
+                  color: AppColors.black.withOpacity(0.6),
                 ),
               ],
             ),
@@ -70,12 +66,11 @@ class BookAgainCard extends StatelessWidget {
               ),
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
             ),
-            child: const Text(
-              'Rebook',
-              style: TextStyle(
-                fontWeight: FontWeight.bold,
-                fontSize: 12,
-              ),
+            child: const CustomText(
+              text: 'Rebook',
+              fontWeight: FontWeight.bold,
+              fontSize: 12,
+              color: AppColors.black,
             ),
           ),
         ],

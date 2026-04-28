@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:service_market_place_app/core/theme/app_colors.dart';
 import '../view_models/onboarding_controller.dart';
+import '../../../global_widgets/custom_text/custom_text.dart';
 
 class OnboardingScreen extends StatelessWidget {
   const OnboardingScreen({super.key});
@@ -25,13 +26,11 @@ class OnboardingScreen extends StatelessWidget {
                   style: TextButton.styleFrom(
                     foregroundColor: AppColors.greyShade,
                   ),
-                  child: const Text(
-                    'Skip',
-                    style: TextStyle(
-                      fontSize: 16,
-                      fontWeight: FontWeight.w600,
-                      color: AppColors.greyShade,
-                    ),
+                  child: const CustomText(
+                    text: 'Skip',
+                    fontSize: 16,
+                    fontWeight: FontWeight.w600,
+                    color: AppColors.greyShade,
                   ),
                 ),
               ),
@@ -89,14 +88,11 @@ class OnboardingScreen extends StatelessWidget {
                               const SizedBox(height: 16),
                               
                               // Subtitle
-                              Text(
-                                page.subtitle,
+                              CustomText(
+                                text: page.subtitle,
                                 textAlign: TextAlign.center,
-                                style: const TextStyle(
-                                  fontSize: 16,
-                                  color: AppColors.greyShade,
-                                  height: 1.5,
-                                ),
+                                fontSize: 16,
+                                color: AppColors.greyShade,
                               ),
                             ],
                           ),
@@ -153,13 +149,11 @@ class OnboardingScreen extends StatelessWidget {
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
-                            Text(
-                              isLastPage ? 'Get Started' : 'Next',
-                              style: const TextStyle(
-                                fontSize: 18,
-                                fontWeight: FontWeight.w600,
-                                color: AppColors.white,
-                              ),
+                            CustomText(
+                              text: isLastPage ? 'Get Started' : 'Next',
+                              fontSize: 18,
+                              fontWeight: FontWeight.w600,
+                              color: AppColors.white,
                             ),
                             const SizedBox(width: 8),
                             const Icon(

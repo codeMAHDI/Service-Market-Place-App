@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:service_market_place_app/core/theme/app_colors.dart';
+import '../../../../global_widgets/custom_text/custom_text.dart';
 
 class ServiceTypeItem extends StatelessWidget {
   final String name;
@@ -38,23 +39,19 @@ class ServiceTypeItem extends StatelessWidget {
                 ),
               ),
               const SizedBox(width: 16),
-              Text(
-                name,
-                style: const TextStyle(
-                  fontSize: 16,
-                  fontWeight: FontWeight.w600,
-                  color: AppColors.black,
-                ),
+              CustomText(
+                text: name,
+                fontSize: 16,
+                fontWeight: FontWeight.w600,
+                color: AppColors.black,
               ),
             ],
           ),
-          Text(
-            price,
-            style: const TextStyle(
-              fontSize: 16,
-              fontWeight: FontWeight.bold,
-              color: AppColors.primary,
-            ),
+          CustomText(
+            text: price,
+            fontSize: 16,
+            fontWeight: FontWeight.bold,
+            color: AppColors.primary,
           ),
         ],
       ),

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:service_market_place_app/core/theme/app_colors.dart';
+import '../../../../global_widgets/custom_text/custom_text.dart';
 
 class AddOnItemCard extends StatelessWidget {
   final String title;
@@ -58,22 +59,18 @@ class AddOnItemCard extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
-                    title,
-                    style: const TextStyle(
-                      fontSize: 16,
-                      fontWeight: FontWeight.bold,
-                      color: AppColors.black,
-                    ),
+                   CustomText(
+                    text: title,
+                    fontSize: 16,
+                    fontWeight: FontWeight.bold,
+                    color: AppColors.black,
                   ),
                   const SizedBox(height: 4),
-                  Text(
-                    '\$${price.toStringAsFixed(0)}',
-                    style: const TextStyle(
-                      fontSize: 14,
-                      fontWeight: FontWeight.bold,
-                      color: AppColors.orange,
-                    ),
+                   CustomText(
+                    text: '\$${price.toStringAsFixed(0)}',
+                    fontSize: 14,
+                    fontWeight: FontWeight.bold,
+                    color: AppColors.orange,
                   ),
                 ],
               ),

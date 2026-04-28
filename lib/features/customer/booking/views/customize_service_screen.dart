@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:service_market_place_app/core/theme/app_colors.dart';
+import '../../../../global_widgets/custom_text/custom_text.dart';
 import '../view_models/booking_controller.dart';
 import '../widgets/add_on_item_card.dart';
 
@@ -21,13 +22,11 @@ class CustomizeServiceScreen extends StatelessWidget {
           icon: const Icon(Icons.arrow_back, color: AppColors.black),
           onPressed: () => Get.back(),
         ),
-        title: const Text(
-          'Customize Service',
-          style: TextStyle(
-            fontSize: 18,
-            fontWeight: FontWeight.bold,
-            color: AppColors.black,
-          ),
+        title: const CustomText(
+          text: 'Customize Service',
+          fontSize: 18,
+          fontWeight: FontWeight.bold,
+          color: AppColors.black,
         ),
       ),
       body: Stack(
@@ -37,32 +36,25 @@ class CustomizeServiceScreen extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text(
-                  'Select Add-ons',
-                  style: TextStyle(
-                    fontSize: 28,
-                    fontWeight: FontWeight.bold,
-                    color: AppColors.black,
-                  ),
+                const CustomText(
+                  text: 'Select Add-ons',
+                  fontSize: 28,
+                  fontWeight: FontWeight.bold,
+                  color: AppColors.black,
                 ),
                 const SizedBox(height: 8),
-                Text(
-                  'Personalize your clean with specialized\ncare for the areas that need it most.',
-                  style: TextStyle(
-                    fontSize: 16,
-                    color: AppColors.black.withOpacity(0.6),
-                    height: 1.4,
-                  ),
+                CustomText(
+                  text: 'Personalize your clean with specialized\ncare for the areas that need it most.',
+                  fontSize: 16,
+                  color: AppColors.black.withOpacity(0.6),
                 ),
                 const SizedBox(height: 32),
                 
-                const Text(
-                  'Home Cleaning',
-                  style: TextStyle(
-                    fontSize: 24,
-                    fontWeight: FontWeight.bold,
-                    color: AppColors.black,
-                  ),
+                const CustomText(
+                  text: 'Home Cleaning',
+                  fontSize: 24,
+                  fontWeight: FontWeight.bold,
+                  color: AppColors.black,
                 ),
                 const SizedBox(height: 16),
                 
@@ -78,9 +70,10 @@ class CustomizeServiceScreen extends StatelessWidget {
                         children: const [
                           Icon(Icons.access_time, color: AppColors.primary, size: 16),
                           SizedBox(width: 8),
-                          Text(
-                            '2-3 hours',
-                            style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
+                          const CustomText(
+                            text: '2-3 hours',
+                            fontSize: 14,
+                            fontWeight: FontWeight.w600,
                           ),
                         ],
                       ),
@@ -96,9 +89,10 @@ class CustomizeServiceScreen extends StatelessWidget {
                         children: const [
                           Icon(Icons.monetization_on_outlined, color: AppColors.primary, size: 16),
                           SizedBox(width: 8),
-                          Text(
-                            '\$49',
-                            style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
+                          const CustomText(
+                            text: '\$49',
+                            fontSize: 14,
+                            fontWeight: FontWeight.w600,
                           ),
                         ],
                       ),
@@ -157,20 +151,16 @@ class CustomizeServiceScreen extends StatelessWidget {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      Text(
-                        'Base Service',
-                        style: TextStyle(
-                          fontSize: 14,
-                          color: AppColors.black.withOpacity(0.6),
-                        ),
+                      CustomText(
+                        text: 'Base Service',
+                        fontSize: 14,
+                        color: AppColors.black.withOpacity(0.6),
                       ),
-                      Text(
-                        '\$${controller.basePrice.toStringAsFixed(2)}',
-                        style: const TextStyle(
-                          fontSize: 14,
-                          fontWeight: FontWeight.bold,
-                          color: AppColors.black,
-                        ),
+                      CustomText(
+                        text: '\$${controller.basePrice.toStringAsFixed(2)}',
+                        fontSize: 14,
+                        fontWeight: FontWeight.bold,
+                        color: AppColors.black,
                       ),
                     ],
                   ),
@@ -178,20 +168,16 @@ class CustomizeServiceScreen extends StatelessWidget {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      Text(
-                        'Add-ons Total',
-                        style: TextStyle(
-                          fontSize: 14,
-                          color: AppColors.black.withOpacity(0.6),
-                        ),
+                      CustomText(
+                        text: 'Add-ons Total',
+                        fontSize: 14,
+                        color: AppColors.black.withOpacity(0.6),
                       ),
-                      Obx(() => Text(
-                            '\$${controller.addOnsTotal.toStringAsFixed(2)}',
-                            style: const TextStyle(
-                              fontSize: 14,
-                              fontWeight: FontWeight.bold,
-                              color: AppColors.primary,
-                            ),
+                      Obx(() => CustomText(
+                            text: '\$${controller.addOnsTotal.toStringAsFixed(2)}',
+                            fontSize: 14,
+                            fontWeight: FontWeight.bold,
+                            color: AppColors.primary,
                           )),
                     ],
                   ),
@@ -199,21 +185,17 @@ class CustomizeServiceScreen extends StatelessWidget {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      const Text(
-                        'Final Total',
-                        style: TextStyle(
-                          fontSize: 18,
-                          fontWeight: FontWeight.bold,
-                          color: AppColors.black,
-                        ),
+                      const CustomText(
+                        text: 'Final Total',
+                        fontSize: 18,
+                        fontWeight: FontWeight.bold,
+                        color: AppColors.black,
                       ),
-                      Obx(() => Text(
-                            '\$${controller.finalTotal.toStringAsFixed(2)}',
-                            style: const TextStyle(
-                              fontSize: 24,
-                              fontWeight: FontWeight.bold,
-                              color: AppColors.black,
-                            ),
+                      Obx(() => CustomText(
+                            text: '\$${controller.finalTotal.toStringAsFixed(2)}',
+                            fontSize: 24,
+                            fontWeight: FontWeight.bold,
+                            color: AppColors.black,
                           )),
                     ],
                   ),
@@ -230,13 +212,11 @@ class CustomizeServiceScreen extends StatelessWidget {
                           borderRadius: BorderRadius.circular(16),
                         ),
                       ),
-                      child: const Text(
-                        'Continue to Schedule',
-                        style: TextStyle(
-                          fontSize: 18,
-                          fontWeight: FontWeight.bold,
-                          color: AppColors.white,
-                        ),
+                      child: const CustomText(
+                        text: 'Continue to Schedule',
+                        fontSize: 18,
+                        fontWeight: FontWeight.bold,
+                        color: AppColors.white,
                       ),
                     ),
                   ),

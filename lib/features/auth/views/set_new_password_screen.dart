@@ -4,6 +4,7 @@ import 'package:service_market_place_app/core/theme/app_colors.dart';
 import 'package:service_market_place_app/utils/app_images/app_images.dart';
 import '../view_models/auth_controller.dart';
 import '../widgets/labeled_text_field.dart';
+import '../../../global_widgets/custom_text/custom_text.dart';
 
 class SetNewPasswordScreen extends StatelessWidget {
   const SetNewPasswordScreen({super.key});
@@ -34,13 +35,11 @@ class SetNewPasswordScreen extends StatelessWidget {
               width: 80,
             ),
             const SizedBox(height: 80),
-            const Text(
-              'SET A NEW PASSWORD',
-              style: TextStyle(
-                fontSize: 20,
-                fontWeight: FontWeight.bold,
-                color: AppColors.black,
-              ),
+            const CustomText(
+              text: 'SET A NEW PASSWORD',
+              fontSize: 20,
+              fontWeight: FontWeight.bold,
+              color: AppColors.black,
             ),
             const SizedBox(height: 40),
             LabeledTextField(
@@ -71,13 +70,11 @@ class SetNewPasswordScreen extends StatelessWidget {
                   ),
                   elevation: 0,
                 ),
-                child: const Text(
-                  'Update Password',
-                  style: TextStyle(
-                    fontSize: 18,
-                    fontWeight: FontWeight.bold,
-                    color: AppColors.white,
-                  ),
+                child: const CustomText(
+                  text: 'Update Password',
+                  fontSize: 18,
+                  fontWeight: FontWeight.bold,
+                  color: AppColors.white,
                 ),
               ),
             ),

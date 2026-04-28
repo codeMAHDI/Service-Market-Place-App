@@ -5,6 +5,7 @@ import 'package:service_market_place_app/utils/app_icons/app_icons.dart';
 import '../view_models/auth_controller.dart';
 import 'labeled_text_field.dart';
 import 'social_auth_button.dart';
+import '../../../global_widgets/custom_text/custom_text.dart';
 
 class LoginForm extends StatelessWidget {
   const LoginForm({super.key});
@@ -36,12 +37,10 @@ class LoginForm extends StatelessWidget {
           alignment: Alignment.centerRight,
           child: TextButton(
             onPressed: controller.forgotPassword,
-            child: const Text(
-              'Forgot Password?',
-              style: TextStyle(
-                color: AppColors.primary,
-                fontWeight: FontWeight.w500,
-              ),
+            child: const CustomText(
+              text: 'Forgot Password?',
+              color: AppColors.primary,
+              fontWeight: FontWeight.w500,
             ),
           ),
         ),
@@ -58,13 +57,11 @@ class LoginForm extends StatelessWidget {
               ),
               elevation: 0,
             ),
-            child: const Text(
-              'Login',
-              style: TextStyle(
-                fontSize: 18,
-                fontWeight: FontWeight.bold,
-                color: AppColors.white,
-              ),
+            child: const CustomText(
+              text: 'Login',
+              fontSize: 18,
+              fontWeight: FontWeight.bold,
+              color: AppColors.white,
             ),
           ),
         ),
@@ -74,9 +71,9 @@ class LoginForm extends StatelessWidget {
             Expanded(child: Divider(color: AppColors.gery2.withOpacity(0.3))),
             const Padding(
               padding: EdgeInsets.symmetric(horizontal: 16),
-              child: Text(
-                'or continue with',
-                style: TextStyle(color: AppColors.greyShade),
+              child: CustomText(
+                text: 'or continue with',
+                color: AppColors.greyShade,
               ),
             ),
             Expanded(child: Divider(color: AppColors.gery2.withOpacity(0.3))),
@@ -100,13 +97,11 @@ class LoginForm extends StatelessWidget {
         Center(
           child: TextButton(
             onPressed: controller.loginWithPhone,
-            child: const Text(
-              'Login with phone (OTP)',
-              style: TextStyle(
-                color: AppColors.primary,
-                fontWeight: FontWeight.w500,
-                fontSize: 16,
-              ),
+            child: const CustomText(
+              text: 'Login with phone (OTP)',
+              color: AppColors.primary,
+              fontWeight: FontWeight.w500,
+              fontSize: 16,
             ),
           ),
         ),
@@ -114,19 +109,18 @@ class LoginForm extends StatelessWidget {
         Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            const Text(
-              "Don't have an account? ",
-              style: TextStyle(color: AppColors.greyShade, fontSize: 16),
+            const CustomText(
+              text: "Don't have an account? ",
+              color: AppColors.greyShade,
+              fontSize: 16,
             ),
             GestureDetector(
               onTap: () => controller.toggleAuthView(false),
-              child: const Text(
-                'Register',
-                style: TextStyle(
-                  color: AppColors.primary,
-                  fontWeight: FontWeight.bold,
-                  fontSize: 16,
-                ),
+              child: const CustomText(
+                text: 'Register',
+                color: AppColors.primary,
+                fontWeight: FontWeight.bold,
+                fontSize: 16,
               ),
             ),
           ],

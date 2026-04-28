@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 import 'package:service_market_place_app/core/app_routes/app_routes.dart';
 import 'package:service_market_place_app/core/theme/app_colors.dart';
 import 'package:service_market_place_app/utils/app_images/app_images.dart';
+import '../../../../global_widgets/custom_text/custom_text.dart';
 
 class CustomerBookingsScreen extends StatefulWidget {
   const CustomerBookingsScreen({super.key});
@@ -34,13 +35,11 @@ class _CustomerBookingsScreenState extends State<CustomerBookingsScreen> with Si
         backgroundColor: AppColors.white,
         elevation: 0,
         centerTitle: false,
-        title: const Text(
-          'Service Bookings',
-          style: TextStyle(
-            fontSize: 20,
-            fontWeight: FontWeight.bold,
-            color: AppColors.black,
-          ),
+        title: const CustomText(
+          text: 'Service Bookings',
+          fontSize: 20,
+          fontWeight: FontWeight.bold,
+          color: AppColors.black,
         ),
         bottom: TabBar(
           controller: _tabController,
@@ -154,13 +153,11 @@ class _CustomerBookingsScreenState extends State<CustomerBookingsScreen> with Si
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         Expanded(
-                          child: const Text(
-                            'Premium House Clean',
-                            style: TextStyle(
-                              fontSize: 16,
-                              fontWeight: FontWeight.bold,
-                              color: AppColors.black,
-                            ),
+                          child: const CustomText(
+                            text: 'Premium House Clean',
+                            fontSize: 16,
+                            fontWeight: FontWeight.bold,
+                            color: AppColors.black,
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                           ),
@@ -172,13 +169,11 @@ class _CustomerBookingsScreenState extends State<CustomerBookingsScreen> with Si
                             color: statusColor.withOpacity(0.1),
                             borderRadius: BorderRadius.circular(8),
                           ),
-                          child: Text(
-                            status,
-                            style: TextStyle(
-                              fontSize: 10,
-                              fontWeight: FontWeight.bold,
-                              color: statusColor,
-                            ),
+                          child: CustomText(
+                            text: status,
+                            fontSize: 10,
+                            fontWeight: FontWeight.bold,
+                            color: statusColor,
                           ),
                         ),
                       ],
@@ -188,16 +183,18 @@ class _CustomerBookingsScreenState extends State<CustomerBookingsScreen> with Si
                       children: [
                         Icon(Icons.calendar_today_outlined, size: 14, color: AppColors.black.withOpacity(0.6)),
                         const SizedBox(width: 4),
-                        Text(
-                          'Nov 12, 2025',
-                          style: TextStyle(fontSize: 12, color: AppColors.black.withOpacity(0.6)),
+                        CustomText(
+                          text: 'Nov 12, 2025',
+                          fontSize: 12,
+                          color: AppColors.black.withOpacity(0.6),
                         ),
                         const SizedBox(width: 12),
                         Icon(Icons.access_time_outlined, size: 14, color: AppColors.black.withOpacity(0.6)),
                         const SizedBox(width: 4),
-                        Text(
-                          '09:30 AM',
-                          style: TextStyle(fontSize: 12, color: AppColors.black.withOpacity(0.6)),
+                        CustomText(
+                          text: '09:30 AM',
+                          fontSize: 12,
+                          color: AppColors.black.withOpacity(0.6),
                         ),
                       ],
                     ),
@@ -206,9 +203,10 @@ class _CustomerBookingsScreenState extends State<CustomerBookingsScreen> with Si
                       children: [
                         Icon(Icons.person_outline, size: 14, color: AppColors.black.withOpacity(0.6)),
                         const SizedBox(width: 4),
-                        Text(
-                          'John Smith',
-                          style: TextStyle(fontSize: 12, color: AppColors.black.withOpacity(0.6)),
+                        CustomText(
+                          text: 'John Smith',
+                          fontSize: 12,
+                          color: AppColors.black.withOpacity(0.6),
                         ),
                       ],
                     ),
@@ -224,13 +222,11 @@ class _CustomerBookingsScreenState extends State<CustomerBookingsScreen> with Si
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              const Text(
-                '\$125.00',
-                style: TextStyle(
-                  fontSize: 18,
-                  fontWeight: FontWeight.bold,
-                  color: AppColors.primary,
-                ),
+              const CustomText(
+                text: '\$125.00',
+                fontSize: 18,
+                fontWeight: FontWeight.bold,
+                color: AppColors.primary,
               ),
               OutlinedButton(
                 onPressed: onViewDetails,
@@ -241,13 +237,11 @@ class _CustomerBookingsScreenState extends State<CustomerBookingsScreen> with Si
                   ),
                   padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 10),
                 ),
-                child: const Text(
-                  'View Details',
-                  style: TextStyle(
-                    fontSize: 14,
-                    fontWeight: FontWeight.bold,
-                    color: AppColors.primary,
-                  ),
+                child: const CustomText(
+                  text: 'View Details',
+                  fontSize: 14,
+                  fontWeight: FontWeight.bold,
+                  color: AppColors.primary,
                 ),
               ),
             ],

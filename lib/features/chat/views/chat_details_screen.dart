@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:service_market_place_app/core/theme/app_colors.dart';
 import 'package:service_market_place_app/features/chat/view_models/chat_controller.dart';
+import '../../../global_widgets/custom_text/custom_text.dart';
 
 class ChatDetailsScreen extends StatelessWidget {
   const ChatDetailsScreen({super.key});
@@ -22,13 +23,11 @@ class ChatDetailsScreen extends StatelessWidget {
           icon: const Icon(Icons.arrow_back, color: AppColors.black),
           onPressed: () => Get.back(),
         ),
-        title: Text(
-          'Messages',
-          style: TextStyle(
-            fontSize: 20.sp,
-            fontWeight: FontWeight.bold,
-            color: AppColors.black,
-          ),
+        title: CustomText(
+          text: 'Messages',
+          fontSize: 20.sp,
+          fontWeight: FontWeight.bold,
+          color: AppColors.black,
         ),
       ),
       body: Column(
@@ -69,20 +68,16 @@ class ChatDetailsScreen extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(
-                        '${conversation.name}, House Keeper',
-                        style: TextStyle(
-                          fontSize: 16.sp,
-                          fontWeight: FontWeight.bold,
-                          color: AppColors.black,
-                        ),
+                      CustomText(
+                        text: '${conversation.name}, House Keeper',
+                        fontSize: 16.sp,
+                        fontWeight: FontWeight.bold,
+                        color: AppColors.black,
                       ),
-                      Text(
-                        'Active Now',
-                        style: TextStyle(
-                          fontSize: 12.sp,
-                          color: AppColors.greyShade,
-                        ),
+                      CustomText(
+                        text: 'Active Now',
+                        fontSize: 12.sp,
+                        color: AppColors.greyShade,
                       ),
                     ],
                   ),
@@ -131,12 +126,10 @@ class ChatDetailsScreen extends StatelessWidget {
             color: AppColors.primary,
           ),
           SizedBox(height: 16.h),
-          Text(
-            'Start your message',
-            style: TextStyle(
-              fontSize: 18.sp,
-              color: AppColors.greyShade,
-            ),
+          CustomText(
+            text: 'Start your message',
+            fontSize: 18.sp,
+            color: AppColors.greyShade,
           ),
         ],
       ),
@@ -157,20 +150,16 @@ class ChatDetailsScreen extends StatelessWidget {
               color: message.isMe ? AppColors.primary : AppColors.gery2.withOpacity(0.3),
               borderRadius: BorderRadius.circular(12.r),
             ),
-            child: Text(
-              message.text,
-              style: TextStyle(
-                fontSize: 14.sp,
-                color: message.isMe ? AppColors.white : AppColors.black.withOpacity(0.8),
-              ),
+            child: CustomText(
+              text: message.text,
+              fontSize: 14.sp,
+              color: message.isMe ? AppColors.white : AppColors.black.withOpacity(0.8),
             ),
           ),
-          Text(
-            message.time,
-            style: TextStyle(
-              fontSize: 10.sp,
-              color: AppColors.greyShade,
-            ),
+          CustomText(
+            text: message.time,
+            fontSize: 10.sp,
+            color: AppColors.greyShade,
           ),
         ],
       ),

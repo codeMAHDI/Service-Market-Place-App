@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:service_market_place_app/core/theme/app_colors.dart';
 import 'package:service_market_place_app/utils/app_images/app_images.dart';
+import '../../../../global_widgets/custom_text/custom_text.dart';
 
 class SpecializedCareSection extends StatelessWidget {
   const SpecializedCareSection({super.key});
@@ -10,13 +11,11 @@ class SpecializedCareSection extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Text(
-          'Specialized Care',
-          style: TextStyle(
-            fontSize: 18,
-            fontWeight: FontWeight.bold,
-            color: AppColors.black,
-          ),
+        const CustomText(
+          text: 'Specialized Care',
+          fontSize: 18,
+          fontWeight: FontWeight.bold,
+          color: AppColors.black,
         ),
         const SizedBox(height: 16),
         SizedBox(
@@ -92,13 +91,11 @@ class SpecializedCareSection extends StatelessWidget {
                     children: [
                       const Icon(Icons.star, color: Color(0xFF2A9D5C), size: 10),
                       const SizedBox(width: 2),
-                      Text(
-                        rating,
-                        style: const TextStyle(
-                          fontSize: 10,
-                          fontWeight: FontWeight.bold,
-                          color: Color(0xFF2A9D5C),
-                        ),
+                      CustomText(
+                        text: rating,
+                        fontSize: 10,
+                        fontWeight: FontWeight.bold,
+                        color: const Color(0xFF2A9D5C),
                       ),
                     ],
                   ),
@@ -116,24 +113,20 @@ class SpecializedCareSection extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(
-                        title,
-                        style: const TextStyle(
-                          fontSize: 12,
-                          fontWeight: FontWeight.bold,
-                          color: AppColors.black,
-                        ),
+                      CustomText(
+                        text: title,
+                        fontSize: 12,
+                        fontWeight: FontWeight.bold,
+                        color: AppColors.black,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                       ),
                       const SizedBox(height: 4),
-                      Text(
-                        price,
-                        style: const TextStyle(
-                          fontSize: 12,
-                          fontWeight: FontWeight.bold,
-                          color: AppColors.primary,
-                        ),
+                      CustomText(
+                        text: price,
+                        fontSize: 12,
+                        fontWeight: FontWeight.bold,
+                        color: AppColors.primary,
                       ),
                     ],
                   ),

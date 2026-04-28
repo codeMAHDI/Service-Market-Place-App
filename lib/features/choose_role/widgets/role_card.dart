@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:service_market_place_app/core/theme/app_colors.dart';
 import '../view_models/choose_role_controller.dart';
+import '../../../global_widgets/custom_text/custom_text.dart';
 
 class RoleCard extends StatelessWidget {
   final String title;
@@ -54,23 +55,18 @@ class RoleCard extends StatelessWidget {
               children: [
                 iconWidget,
                 const SizedBox(height: 16),
-                Text(
-                  title,
-                  style: const TextStyle(
-                    fontSize: 18,
-                    fontWeight: FontWeight.bold,
-                    color: AppColors.black,
-                  ),
+                CustomText(
+                  text: title,
+                  fontSize: 18,
+                  fontWeight: FontWeight.bold,
+                  color: AppColors.black,
                 ),
                 const SizedBox(height: 8),
-                Text(
-                  subtitle,
+                CustomText(
+                  text: subtitle,
                   textAlign: TextAlign.center,
-                  style: const TextStyle(
-                    fontSize: 14,
-                    color: AppColors.greyShade,
-                    height: 1.4,
-                  ),
+                  fontSize: 14,
+                  color: AppColors.greyShade,
                 ),
               ],
             ),

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:service_market_place_app/core/theme/app_colors.dart';
+import '../../../../global_widgets/custom_text/custom_text.dart';
 
 import '../view_models/open_jobs_controller.dart';
 
@@ -22,13 +23,11 @@ class OpenJobsScreen extends StatelessWidget {
           icon: const Icon(Icons.arrow_back, color: AppColors.black),
           onPressed: () => Get.back(),
         ),
-        title: Text(
-          'Job List',
-          style: TextStyle(
-            fontSize: 18.sp,
-            fontWeight: FontWeight.bold,
-            color: AppColors.black,
-          ),
+        title: CustomText(
+          text: 'Job List',
+          fontSize: 18.sp,
+          fontWeight: FontWeight.bold,
+          color: AppColors.black,
         ),
       ),
       body: SingleChildScrollView(
@@ -37,23 +36,18 @@ class OpenJobsScreen extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             // Page Header
-            Text(
-              'AVAILABLE NOW',
-              style: TextStyle(
-                fontSize: 12.sp,
-                fontWeight: FontWeight.bold,
-                color: AppColors.greyShade,
-                letterSpacing: 1.2,
-              ),
+            CustomText(
+              text: 'AVAILABLE NOW',
+              fontSize: 12.sp,
+              fontWeight: FontWeight.bold,
+              color: AppColors.greyShade,
             ),
             SizedBox(height: 4.h),
-            Text(
-              'Open Jobs',
-              style: TextStyle(
-                fontSize: 28.sp,
-                fontWeight: FontWeight.w900,
-                color: AppColors.black,
-              ),
+            CustomText(
+              text: 'Open Jobs',
+              fontSize: 28.sp,
+              fontWeight: FontWeight.w900,
+              color: AppColors.black,
             ),
             SizedBox(height: 24.h),
 
@@ -98,32 +92,25 @@ class OpenJobsScreen extends StatelessWidget {
                                 color: AppColors.primary,
                                 borderRadius: BorderRadius.circular(20.r),
                               ),
-                              child: Text(
-                                'NEW REQUEST',
-                                style: TextStyle(
-                                  fontSize: 10.sp,
-                                  fontWeight: FontWeight.bold,
-                                  color: AppColors.white,
-                                  letterSpacing: 0.5,
-                                ),
+                              child: CustomText(
+                                text: 'NEW REQUEST',
+                                fontSize: 10.sp,
+                                fontWeight: FontWeight.bold,
+                                color: AppColors.white,
                               ),
                             ),
                             SizedBox(height: 8.h),
-                            Text(
-                              job.price,
-                              style: TextStyle(
-                                fontSize: 24.sp,
-                                fontWeight: FontWeight.bold,
-                                color: AppColors.black,
-                              ),
-                            ),
+                             CustomText(
+                               text: job.price,
+                               fontSize: 24.sp,
+                               fontWeight: FontWeight.bold,
+                               color: AppColors.black,
+                             ),
                             SizedBox(height: 4.h),
-                            Text(
-                              job.estHours,
-                              style: TextStyle(
-                                fontSize: 12.sp,
-                                color: AppColors.greyShade,
-                              ),
+                            CustomText(
+                              text: job.estHours,
+                              fontSize: 12.sp,
+                              color: AppColors.greyShade,
                             ),
                           ],
                         ),
@@ -132,25 +119,21 @@ class OpenJobsScreen extends StatelessWidget {
                     SizedBox(height: 16.h),
 
                     // Job Details
-                    Text(
-                      job.title,
-                      style: TextStyle(
-                        fontSize: 16.sp,
-                        fontWeight: FontWeight.bold,
-                        color: AppColors.black,
-                      ),
+                    CustomText(
+                      text: job.title,
+                      fontSize: 16.sp,
+                      fontWeight: FontWeight.bold,
+                      color: AppColors.black,
                     ),
                     SizedBox(height: 8.h),
                     Row(
                       children: [
                         Icon(Icons.location_on_outlined, color: AppColors.primary, size: 14.sp),
                         SizedBox(width: 4.w),
-                        Text(
-                          job.location,
-                          style: TextStyle(
-                            fontSize: 12.sp,
-                            color: AppColors.greyShade,
-                          ),
+                        CustomText(
+                          text: job.location,
+                          fontSize: 12.sp,
+                          color: AppColors.greyShade,
                         ),
                       ],
                     ),
@@ -169,13 +152,11 @@ class OpenJobsScreen extends StatelessWidget {
                             children: [
                               Icon(Icons.calendar_today_outlined, color: AppColors.black, size: 14.sp),
                               SizedBox(width: 6.w),
-                              Text(
-                                job.date,
-                                style: TextStyle(
-                                  fontSize: 12.sp,
-                                  fontWeight: FontWeight.w600,
-                                  color: AppColors.black,
-                                ),
+                              CustomText(
+                                text: job.date,
+                                fontSize: 12.sp,
+                                fontWeight: FontWeight.w600,
+                                color: AppColors.black,
                               ),
                             ],
                           ),
@@ -191,13 +172,11 @@ class OpenJobsScreen extends StatelessWidget {
                             children: [
                               Icon(Icons.access_time_outlined, color: AppColors.black, size: 14.sp),
                               SizedBox(width: 6.w),
-                              Text(
-                                job.time,
-                                style: TextStyle(
-                                  fontSize: 12.sp,
-                                  fontWeight: FontWeight.w600,
-                                  color: AppColors.black,
-                                ),
+                              CustomText(
+                                text: job.time,
+                                fontSize: 12.sp,
+                                fontWeight: FontWeight.w600,
+                                color: AppColors.black,
                               ),
                             ],
                           ),
@@ -218,13 +197,11 @@ class OpenJobsScreen extends StatelessWidget {
                               borderRadius: BorderRadius.circular(25.r),
                             ),
                             padding: EdgeInsets.symmetric(vertical: 14.h),
-                            child: Text(
-                              'Decline',
-                              style: TextStyle(
-                                fontSize: 14.sp,
-                                fontWeight: FontWeight.bold,
-                                color: AppColors.black,
-                              ),
+                            child: CustomText(
+                              text: 'Decline',
+                              fontSize: 14.sp,
+                              fontWeight: FontWeight.bold,
+                              color: AppColors.black,
                             ),
                           ),
                         ),
@@ -238,13 +215,11 @@ class OpenJobsScreen extends StatelessWidget {
                               borderRadius: BorderRadius.circular(25.r),
                             ),
                             padding: EdgeInsets.symmetric(vertical: 14.h),
-                            child: Text(
-                              'Accept',
-                              style: TextStyle(
-                                fontSize: 14.sp,
-                                fontWeight: FontWeight.bold,
-                                color: AppColors.white,
-                              ),
+                            child: CustomText(
+                              text: 'Accept',
+                              fontSize: 14.sp,
+                              fontWeight: FontWeight.bold,
+                              color: AppColors.white,
                             ),
                           ),
                         ),

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:service_market_place_app/core/theme/app_colors.dart';
+import '../../../global_widgets/custom_text/custom_text.dart';
 
 class PaymentHistoryScreen extends StatelessWidget {
   const PaymentHistoryScreen({super.key});
@@ -17,13 +18,11 @@ class PaymentHistoryScreen extends StatelessWidget {
           icon: const Icon(Icons.arrow_back, color: AppColors.black),
           onPressed: () => Get.back(),
         ),
-        title: const Text(
-          'Payment History',
-          style: TextStyle(
-            fontSize: 18,
-            fontWeight: FontWeight.bold,
-            color: AppColors.black,
-          ),
+        title: const CustomText(
+          text: 'Payment History',
+          fontSize: 18,
+          fontWeight: FontWeight.bold,
+          color: AppColors.black,
         ),
       ),
       body: SingleChildScrollView(
@@ -31,14 +30,11 @@ class PaymentHistoryScreen extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Text(
-              'FINANCIAL OVERVIEW',
-              style: TextStyle(
-                fontSize: 18,
-                fontWeight: FontWeight.bold,
-                color: AppColors.primary,
-                letterSpacing: 0.5,
-              ),
+            const CustomText(
+              text: 'FINANCIAL OVERVIEW',
+              fontSize: 18,
+              fontWeight: FontWeight.bold,
+              color: AppColors.primary,
             ),
             const SizedBox(height: 16),
             Container(
@@ -51,34 +47,28 @@ class PaymentHistoryScreen extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: const [
-                  Text(
-                    'Last Payment',
-                    style: TextStyle(
-                      fontSize: 14,
-                      color: Colors.white70,
-                      fontWeight: FontWeight.w500,
-                    ),
+                  CustomText(
+                    text: 'Last Payment',
+                    fontSize: 14,
+                    color: Colors.white70,
+                    fontWeight: FontWeight.w500,
                   ),
                   SizedBox(height: 8),
-                  Text(
-                    '\$125.00',
-                    style: TextStyle(
-                      fontSize: 36,
-                      fontWeight: FontWeight.bold,
-                      color: AppColors.white,
-                    ),
+                  CustomText(
+                    text: '\$125.00',
+                    fontSize: 36,
+                    fontWeight: FontWeight.bold,
+                    color: AppColors.white,
                   ),
                 ],
               ),
             ),
             const SizedBox(height: 32),
-            const Text(
-              'Recent Activity',
-              style: TextStyle(
-                fontSize: 20,
-                fontWeight: FontWeight.bold,
-                color: AppColors.black,
-              ),
+            const CustomText(
+              text: 'Recent Activity',
+              fontSize: 20,
+              fontWeight: FontWeight.bold,
+              color: AppColors.black,
             ),
             const SizedBox(height: 16),
             
@@ -125,13 +115,11 @@ class PaymentHistoryScreen extends StatelessWidget {
                     borderRadius: BorderRadius.circular(16),
                   ),
                 ),
-                child: const Text(
-                  'View Older Transactions',
-                  style: TextStyle(
-                    fontSize: 14,
-                    fontWeight: FontWeight.bold,
-                    color: AppColors.black,
-                  ),
+                child: const CustomText(
+                  text: 'View Older Transactions',
+                  fontSize: 14,
+                  fontWeight: FontWeight.bold,
+                  color: AppColors.black,
                 ),
               ),
             ),
@@ -175,21 +163,17 @@ class PaymentHistoryScreen extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  title,
-                  style: const TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.bold,
-                    color: AppColors.black,
-                  ),
+                CustomText(
+                  text: title,
+                  fontSize: 16,
+                  fontWeight: FontWeight.bold,
+                  color: AppColors.black,
                 ),
                 const SizedBox(height: 4),
-                Text(
-                  date,
-                  style: TextStyle(
-                    fontSize: 12,
-                    color: AppColors.black.withOpacity(0.6),
-                  ),
+                CustomText(
+                  text: date,
+                  fontSize: 12,
+                  color: AppColors.black.withOpacity(0.6),
                 ),
               ],
             ),
@@ -197,13 +181,11 @@ class PaymentHistoryScreen extends StatelessWidget {
           Column(
             crossAxisAlignment: CrossAxisAlignment.end,
             children: [
-              Text(
-                price,
-                style: const TextStyle(
-                  fontSize: 18,
-                  fontWeight: FontWeight.bold,
-                  color: AppColors.primary,
-                ),
+              CustomText(
+                text: price,
+                fontSize: 18,
+                fontWeight: FontWeight.bold,
+                color: AppColors.primary,
               ),
               const SizedBox(height: 4),
               Container(
@@ -212,13 +194,11 @@ class PaymentHistoryScreen extends StatelessWidget {
                   color: AppColors.primary,
                   borderRadius: BorderRadius.circular(12),
                 ),
-                child: Text(
-                  status,
-                  style: const TextStyle(
-                    fontSize: 10,
-                    fontWeight: FontWeight.bold,
-                    color: AppColors.white,
-                  ),
+                child: CustomText(
+                  text: status,
+                  fontSize: 10,
+                  fontWeight: FontWeight.bold,
+                  color: AppColors.white,
                 ),
               ),
             ],

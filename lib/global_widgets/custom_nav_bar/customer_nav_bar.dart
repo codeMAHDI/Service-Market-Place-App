@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:service_market_place_app/core/theme/app_colors.dart';
+import '../custom_text/custom_text.dart';
 
 import 'customer_nav_controller.dart';
 import 'custom_nav_bar.dart';
@@ -15,8 +16,8 @@ class CustomerNavBar extends StatelessWidget {
     final controller = Get.put(CustomerNavController());
 
     final List<Widget> screens = [
-      const Center(child: Text("Home Screen")),
-      const Center(child: Text("Bookings Screen")),
+      const Center(child: CustomText(text: "Home Screen")),
+      const Center(child: CustomText(text: "Bookings Screen")),
       const ChatListScreen(),
       const ProfileScreen(),
     ];

@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 import 'package:service_market_place_app/core/app_routes/app_routes.dart';
 import 'package:service_market_place_app/core/theme/app_colors.dart';
 import 'package:service_market_place_app/global_widgets/custom_dialog/custom_dialog.dart';
+import '../../../global_widgets/custom_text/custom_text.dart';
 
 class AccountSettingsScreen extends StatelessWidget {
   const AccountSettingsScreen({super.key});
@@ -19,13 +20,11 @@ class AccountSettingsScreen extends StatelessWidget {
           icon: const Icon(Icons.arrow_back, color: AppColors.black),
           onPressed: () => Get.back(),
         ),
-        title: const Text(
-          'Account Settings',
-          style: TextStyle(
-            fontSize: 18,
-            fontWeight: FontWeight.bold,
-            color: AppColors.primary,
-          ),
+        title: const CustomText(
+          text: 'Account Settings',
+          fontSize: 18,
+          fontWeight: FontWeight.bold,
+          color: AppColors.primary,
         ),
       ),
       body: SingleChildScrollView(
@@ -83,13 +82,11 @@ class AccountSettingsScreen extends StatelessWidget {
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            Text(
-              title,
-              style: TextStyle(
-                fontSize: 16,
-                fontWeight: FontWeight.w500,
-                color: isDestructive ? Colors.red : AppColors.black,
-              ),
+            CustomText(
+              text: title,
+              fontSize: 16,
+              fontWeight: FontWeight.w500,
+              color: isDestructive ? Colors.red : AppColors.black,
             ),
             if (!isDestructive)
               const Icon(

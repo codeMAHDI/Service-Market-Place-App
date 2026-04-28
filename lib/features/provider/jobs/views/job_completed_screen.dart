@@ -4,6 +4,7 @@ import 'package:get/get.dart';
 import 'package:service_market_place_app/core/app_routes/app_routes.dart';
 import 'package:service_market_place_app/core/theme/app_colors.dart';
 import 'package:service_market_place_app/global_widgets/custom_nav_bar/provider_nav_controller.dart';
+import '../../../../global_widgets/custom_text/custom_text.dart';
 
 class JobCompletedScreen extends StatelessWidget {
   const JobCompletedScreen({super.key});
@@ -35,13 +36,11 @@ class JobCompletedScreen extends StatelessWidget {
               SizedBox(height: 40.h),
 
               // Title
-              Text(
-                'Job Completed!',
-                style: TextStyle(
-                  fontSize: 32.sp,
-                  fontWeight: FontWeight.w900,
-                  color: AppColors.black,
-                ),
+              CustomText(
+                text: 'Job Completed!',
+                fontSize: 32.sp,
+                fontWeight: FontWeight.w900,
+                color: AppColors.black,
               ),
               SizedBox(height: 12.h),
 
@@ -84,14 +83,11 @@ class JobCompletedScreen extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
-                      'EARNINGS ESTIMATE',
-                      style: TextStyle(
-                        fontSize: 10.sp,
-                        fontWeight: FontWeight.bold,
-                        color: AppColors.greyShade,
-                        letterSpacing: 1.2,
-                      ),
+                    CustomText(
+                      text: 'EARNINGS ESTIMATE',
+                      fontSize: 10.sp,
+                      fontWeight: FontWeight.bold,
+                      color: AppColors.greyShade,
                     ),
                     SizedBox(height: 20.h),
                     _buildEarningsRow('Base Rate', '\$89.00'),
@@ -105,21 +101,17 @@ class JobCompletedScreen extends StatelessWidget {
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        Text(
-                          'Total',
-                          style: TextStyle(
-                            fontSize: 18.sp,
-                            fontWeight: FontWeight.bold,
-                            color: AppColors.black,
-                          ),
+                        CustomText(
+                          text: 'Total',
+                          fontSize: 18.sp,
+                          fontWeight: FontWeight.bold,
+                          color: AppColors.black,
                         ),
-                        Text(
-                          '\$119.00',
-                          style: TextStyle(
-                            fontSize: 24.sp,
-                            fontWeight: FontWeight.bold,
-                            color: AppColors.primary,
-                          ),
+                        CustomText(
+                          text: '\$119.00',
+                          fontSize: 24.sp,
+                          fontWeight: FontWeight.bold,
+                          color: AppColors.primary,
                         ),
                       ],
                     ),
@@ -141,13 +133,11 @@ class JobCompletedScreen extends StatelessWidget {
                     borderRadius: BorderRadius.circular(25.r),
                   ),
                   padding: EdgeInsets.symmetric(vertical: 16.h),
-                  child: Text(
-                    'Back to Dashboard',
-                    style: TextStyle(
-                      fontSize: 16.sp,
-                      fontWeight: FontWeight.bold,
-                      color: AppColors.white,
-                    ),
+                  child: CustomText(
+                    text: 'Back to Dashboard',
+                    fontSize: 16.sp,
+                    fontWeight: FontWeight.bold,
+                    color: AppColors.white,
                   ),
                 ),
               ),
@@ -167,13 +157,11 @@ class JobCompletedScreen extends StatelessWidget {
                     ),
                     padding: EdgeInsets.symmetric(vertical: 16.h),
                   ),
-                  child: Text(
-                    'view Earning Details',
-                    style: TextStyle(
-                      fontSize: 16.sp,
-                      fontWeight: FontWeight.bold,
-                      color: AppColors.primary,
-                    ),
+                  child: CustomText(
+                    text: 'view Earning Details',
+                    fontSize: 16.sp,
+                    fontWeight: FontWeight.bold,
+                    color: AppColors.primary,
                   ),
                 ),
               ),
@@ -188,20 +176,16 @@ class JobCompletedScreen extends StatelessWidget {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        Text(
-          label,
-          style: TextStyle(
-            fontSize: 14.sp,
-            color: AppColors.black.withOpacity(0.7),
-          ),
+        CustomText(
+          text: label,
+          fontSize: 14.sp,
+          color: AppColors.black.withOpacity(0.7),
         ),
-        Text(
-          amount,
-          style: TextStyle(
-            fontSize: 14.sp,
-            fontWeight: FontWeight.bold,
-            color: AppColors.black,
-          ),
+        CustomText(
+          text: amount,
+          fontSize: 14.sp,
+          fontWeight: FontWeight.bold,
+          color: AppColors.black,
         ),
       ],
     );

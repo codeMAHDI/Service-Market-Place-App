@@ -1,19 +1,20 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
+import '../../core/theme/app_colors.dart';
 
 class CustomText extends StatelessWidget {
   const CustomText({
     super.key,
     this.maxLines,
-    this.textAlign = TextAlign.center,
+    this.textAlign,
     this.left = 0,
     this.right = 0,
     this.top = 0,
     this.bottom = 0,
-    this.fontSize = 12,
-    this.fontWeight = FontWeight.w300,
-    this.color = Colors.white,
+    this.fontSize = 14,
+    this.fontWeight = FontWeight.normal,
+    this.color = AppColors.black,
     required this.text,
     this.overflow = TextOverflow.ellipsis,
     this.decoration,
@@ -29,7 +30,7 @@ class CustomText extends StatelessWidget {
   final FontWeight fontWeight;
   final Color color;
   final String text;
-  final TextAlign textAlign;
+  final TextAlign? textAlign;
   final int? maxLines;
   final TextOverflow overflow;
   final TextDecoration? decoration;

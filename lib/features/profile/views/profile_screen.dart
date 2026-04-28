@@ -4,6 +4,7 @@ import 'package:get/get.dart';
 import 'package:service_market_place_app/core/app_routes/app_routes.dart';
 import 'package:service_market_place_app/core/theme/app_colors.dart';
 import 'package:service_market_place_app/global_widgets/custom_dialog/custom_dialog.dart';
+import '../../../global_widgets/custom_text/custom_text.dart';
 import '../widgets/profile_menu_item.dart';
 
 class ProfileScreen extends StatelessWidget {
@@ -17,13 +18,11 @@ class ProfileScreen extends StatelessWidget {
         backgroundColor: AppColors.background,
         elevation: 0,
         centerTitle: true,
-        title: Text(
-          'My Profile',
-          style: TextStyle(
-            fontSize: 20.sp,
-            fontWeight: FontWeight.bold,
-            color: AppColors.primary,
-          ),
+        title: CustomText(
+          text: 'My Profile',
+          fontSize: 20.sp,
+          fontWeight: FontWeight.bold,
+          color: AppColors.primary,
         ),
       ),
       body: SingleChildScrollView(
@@ -64,22 +63,18 @@ class ProfileScreen extends StatelessWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(
-                          'John Smith',
-                          style: TextStyle(
-                            fontSize: 22.sp,
-                            fontWeight: FontWeight.bold,
-                            color: AppColors.black,
-                          ),
+                        CustomText(
+                          text: 'John Smith',
+                          fontSize: 22.sp,
+                          fontWeight: FontWeight.bold,
+                          color: AppColors.black,
                         ),
                         SizedBox(height: 4.h),
-                        Text(
-                          'Professional Service Provider',
-                          style: TextStyle(
-                            fontSize: 14.sp,
-                            color: AppColors.greyShade,
-                            fontWeight: FontWeight.w500,
-                          ),
+                        CustomText(
+                          text: 'Professional Service Provider',
+                          fontSize: 14.sp,
+                          color: AppColors.greyShade,
+                          fontWeight: FontWeight.w500,
                         ),
                       ],
                     ),
@@ -90,13 +85,11 @@ class ProfileScreen extends StatelessWidget {
             ),
             SizedBox(height: 32.h),
 
-            Text(
-              'Profile information',
-              style: TextStyle(
-                fontSize: 18.sp,
-                fontWeight: FontWeight.bold,
-                color: AppColors.black,
-              ),
+            CustomText(
+              text: 'Profile information',
+              fontSize: 18.sp,
+              fontWeight: FontWeight.bold,
+              color: AppColors.black,
             ),
             SizedBox(height: 20.h),
 
@@ -182,13 +175,11 @@ class ProfileScreen extends StatelessWidget {
           size: 20.sp,
         ),
       ),
-      title: Text(
-        title,
-        style: TextStyle(
-          fontSize: 16.sp,
-          fontWeight: FontWeight.w500,
-          color: isLogout ? Colors.red : AppColors.black,
-        ),
+      title: CustomText(
+        text: title,
+        fontSize: 16.sp,
+        fontWeight: FontWeight.w500,
+        color: isLogout ? Colors.red : AppColors.black,
       ),
       trailing: const Icon(Icons.chevron_right, color: AppColors.greyShade),
       onTap: onTap,

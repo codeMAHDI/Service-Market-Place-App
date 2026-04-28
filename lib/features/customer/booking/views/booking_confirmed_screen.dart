@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:service_market_place_app/core/theme/app_colors.dart';
+import '../../../../global_widgets/custom_text/custom_text.dart';
 import '../view_models/booking_controller.dart';
 
 class BookingConfirmedScreen extends StatelessWidget {
@@ -34,23 +35,18 @@ class BookingConfirmedScreen extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 32),
-              const Text(
-                'Booking Confirmed!',
-                style: TextStyle(
-                  fontSize: 24,
-                  fontWeight: FontWeight.bold,
-                  color: AppColors.black,
-                ),
+               const CustomText(
+                text: 'Booking Confirmed!',
+                fontSize: 24,
+                fontWeight: FontWeight.bold,
+                color: AppColors.black,
                 textAlign: TextAlign.center,
               ),
               const SizedBox(height: 16),
-              Text(
-                'Your booking has been successfully\nconfirmed. You can view the details in\nyour bookings tab.',
-                style: TextStyle(
-                  fontSize: 16,
-                  color: AppColors.black.withOpacity(0.6),
-                  height: 1.5,
-                ),
+               CustomText(
+                text: 'Your booking has been successfully\nconfirmed. You can view the details in\nyour bookings tab.',
+                fontSize: 16,
+                color: AppColors.black.withOpacity(0.6),
                 textAlign: TextAlign.center,
               ),
               const Spacer(),
@@ -66,13 +62,11 @@ class BookingConfirmedScreen extends StatelessWidget {
                       borderRadius: BorderRadius.circular(16),
                     ),
                   ),
-                  child: const Text(
-                    'Back to Home',
-                    style: TextStyle(
-                      fontSize: 18,
-                      fontWeight: FontWeight.bold,
-                      color: AppColors.white,
-                    ),
+                   child: const CustomText(
+                    text: 'Back to Home',
+                    fontSize: 18,
+                    fontWeight: FontWeight.bold,
+                    color: AppColors.white,
                   ),
                 ),
               ),

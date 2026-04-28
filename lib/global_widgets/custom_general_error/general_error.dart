@@ -4,6 +4,7 @@ import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_navigation/get_navigation.dart';
 
 import '../../core/theme/app_colors.dart';
+import '../custom_text/custom_text.dart';
 
 class GeneralErrorScreen extends StatelessWidget {
   const GeneralErrorScreen({super.key, required this.onTap});
@@ -20,12 +21,11 @@ class GeneralErrorScreen extends StatelessWidget {
             SizedBox(
               height: 20.h,
             ),
-            Text(
-              "Something wrong",
-              style: TextStyle(
-                  fontWeight: FontWeight.w500,
-                  fontSize: 24.sp,
-                  color: Colors.white),
+            CustomText(
+              text: "Something wrong",
+              fontSize: 24.sp,
+              fontWeight: FontWeight.w500,
+              color: Colors.white,
             ),
             SizedBox(
               height: 20.h,
@@ -40,12 +40,11 @@ class GeneralErrorScreen extends StatelessWidget {
                     topRight: Radius.circular(32.r),
                     bottomLeft: Radius.circular(32.r),
                   ))),
-              child: const Text(
-                "Try Again",
-                style: TextStyle(
-                    fontSize: 18,
-                    fontWeight: FontWeight.w500,
-                    color: Colors.white),
+              child: const CustomText(
+                text: "Try Again",
+                fontSize: 18,
+                fontWeight: FontWeight.w500,
+                color: Colors.white,
               ),
             )
           ],

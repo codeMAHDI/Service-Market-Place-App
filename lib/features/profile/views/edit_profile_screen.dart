@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 import 'package:service_market_place_app/core/theme/app_colors.dart';
 import 'package:service_market_place_app/utils/app_images/app_images.dart';
 import 'package:service_market_place_app/global_widgets/custom_text_field/custom_text_field.dart';
+import '../../../global_widgets/custom_text/custom_text.dart';
 
 class EditProfileScreen extends StatelessWidget {
   const EditProfileScreen({super.key});
@@ -19,13 +20,11 @@ class EditProfileScreen extends StatelessWidget {
           icon: const Icon(Icons.arrow_back, color: AppColors.black),
           onPressed: () => Get.back(),
         ),
-        title: const Text(
-          'Edit Profile',
-          style: TextStyle(
-            fontSize: 18,
-            fontWeight: FontWeight.bold,
-            color: AppColors.primary,
-          ),
+        title: const CustomText(
+          text: 'Edit Profile',
+          fontSize: 18,
+          fontWeight: FontWeight.bold,
+          color: AppColors.primary,
         ),
       ),
       body: SingleChildScrollView(
@@ -66,12 +65,10 @@ class EditProfileScreen extends StatelessWidget {
                     ],
                   ),
                   const SizedBox(height: 16),
-                  Text(
-                    'Tap to change photo',
-                    style: TextStyle(
-                      fontSize: 14,
-                      color: AppColors.black.withOpacity(0.6),
-                    ),
+                  CustomText(
+                    text: 'Tap to change photo',
+                    fontSize: 14,
+                    color: AppColors.black.withOpacity(0.6),
                   ),
                 ],
               ),
@@ -97,13 +94,11 @@ class EditProfileScreen extends StatelessWidget {
                     borderRadius: BorderRadius.circular(16),
                   ),
                 ),
-                child: const Text(
-                  'Save',
-                  style: TextStyle(
-                    fontSize: 18,
-                    fontWeight: FontWeight.bold,
-                    color: AppColors.white,
-                  ),
+                child: const CustomText(
+                  text: 'Save',
+                  fontSize: 18,
+                  fontWeight: FontWeight.bold,
+                  color: AppColors.white,
                 ),
               ),
             ),
@@ -117,13 +112,11 @@ class EditProfileScreen extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-          label,
-          style: const TextStyle(
-            fontSize: 16,
-            fontWeight: FontWeight.w600,
-            color: AppColors.black,
-          ),
+        CustomText(
+          text: label,
+          fontSize: 16,
+          fontWeight: FontWeight.w600,
+          color: AppColors.black,
         ),
         const SizedBox(height: 8),
         CustomTextField(

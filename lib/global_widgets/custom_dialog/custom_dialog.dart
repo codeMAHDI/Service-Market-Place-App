@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:service_market_place_app/core/theme/app_colors.dart';
+import '../custom_text/custom_text.dart';
 
 class CustomConfirmationDialog extends StatelessWidget {
   final String title;
@@ -44,14 +45,11 @@ class CustomConfirmationDialog extends StatelessWidget {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Text(
-            title,
-            style: const TextStyle(
-              fontSize: 18,
-              fontWeight: FontWeight.w600,
-              color: AppColors.black,
-              height: 1.5,
-            ),
+          CustomText(
+            text: title,
+            fontSize: 18,
+            fontWeight: FontWeight.w600,
+            color: AppColors.black,
             textAlign: TextAlign.center,
           ),
           const SizedBox(height: 32),
@@ -67,13 +65,11 @@ class CustomConfirmationDialog extends StatelessWidget {
                     ),
                     padding: const EdgeInsets.symmetric(vertical: 14),
                   ),
-                  child: const Text(
-                    'Yes',
-                    style: TextStyle(
-                      color: Colors.red,
-                      fontSize: 16,
-                      fontWeight: FontWeight.bold,
-                    ),
+                  child: const CustomText(
+                    text: 'Yes',
+                    color: Colors.red,
+                    fontSize: 16,
+                    fontWeight: FontWeight.bold,
                   ),
                 ),
               ),
@@ -89,13 +85,11 @@ class CustomConfirmationDialog extends StatelessWidget {
                     ),
                     padding: const EdgeInsets.symmetric(vertical: 14),
                   ),
-                  child: const Text(
-                    'No',
-                    style: TextStyle(
-                      color: AppColors.white,
-                      fontSize: 16,
-                      fontWeight: FontWeight.bold,
-                    ),
+                  child: const CustomText(
+                    text: 'No',
+                    color: AppColors.white,
+                    fontSize: 16,
+                    fontWeight: FontWeight.bold,
                   ),
                 ),
               ),

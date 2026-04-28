@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:service_market_place_app/core/theme/app_colors.dart';
 import 'package:service_market_place_app/utils/app_images/app_images.dart';
+import '../../../../global_widgets/custom_text/custom_text.dart';
 
 class ServiceRatingScreen extends StatefulWidget {
   const ServiceRatingScreen({super.key});
@@ -33,13 +34,11 @@ class _ServiceRatingScreenState extends State<ServiceRatingScreen> {
           icon: const Icon(Icons.arrow_back, color: AppColors.black),
           onPressed: () => Get.back(),
         ),
-        title: const Text(
-          'Service Rating',
-          style: TextStyle(
-            fontSize: 18,
-            fontWeight: FontWeight.bold,
-            color: AppColors.black,
-          ),
+        title: const CustomText(
+          text: 'Service Rating',
+          fontSize: 18,
+          fontWeight: FontWeight.bold,
+          color: AppColors.black,
         ),
       ),
       body: SingleChildScrollView(
@@ -47,23 +46,18 @@ class _ServiceRatingScreenState extends State<ServiceRatingScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
-            const Text(
-              'Rate Your Service',
-              style: TextStyle(
-                fontSize: 24,
-                fontWeight: FontWeight.bold,
-                color: AppColors.primary,
-              ),
+            const CustomText(
+              text: 'Rate Your Service',
+              fontSize: 24,
+              fontWeight: FontWeight.bold,
+              color: AppColors.primary,
             ),
             const SizedBox(height: 8),
-            Text(
-              'Your feedback helps us maintain the\nhighest standards of cleanliness.',
+            CustomText(
+              text: 'Your feedback helps us maintain the\nhighest standards of cleanliness.',
               textAlign: TextAlign.center,
-              style: TextStyle(
-                fontSize: 14,
-                color: AppColors.black.withOpacity(0.6),
-                height: 1.5,
-              ),
+              fontSize: 14,
+              color: AppColors.black.withOpacity(0.6),
             ),
             const SizedBox(height: 32),
 
@@ -120,36 +114,29 @@ class _ServiceRatingScreenState extends State<ServiceRatingScreen> {
                   Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(
-                        'YOUR CLEANER',
-                        style: TextStyle(
-                          fontSize: 10,
-                          fontWeight: FontWeight.bold,
-                          color: AppColors.black.withOpacity(0.5),
-                          letterSpacing: 1,
-                        ),
+                      CustomText(
+                        text: 'YOUR CLEANER',
+                        fontSize: 10,
+                        fontWeight: FontWeight.bold,
+                        color: AppColors.black.withOpacity(0.5),
                       ),
                       const SizedBox(height: 4),
-                      const Text(
-                        'Sarah M.',
-                        style: TextStyle(
-                          fontSize: 20,
-                          fontWeight: FontWeight.bold,
-                          color: AppColors.primary,
-                        ),
+                      const CustomText(
+                        text: 'Sarah M.',
+                        fontSize: 20,
+                        fontWeight: FontWeight.bold,
+                        color: AppColors.primary,
                       ),
                       const SizedBox(height: 4),
                       Row(
                         children: const [
                           Icon(Icons.star, color: Colors.amber, size: 14),
                           SizedBox(width: 4),
-                          Text(
-                            '4.9 (124 reviews)',
-                            style: TextStyle(
-                              fontSize: 12,
-                              fontWeight: FontWeight.bold,
-                              color: Colors.amber,
-                            ),
+                          CustomText(
+                            text: '4.9 (124 reviews)',
+                            fontSize: 12,
+                            fontWeight: FontWeight.bold,
+                            color: Colors.amber,
                           ),
                         ],
                       ),
@@ -182,26 +169,22 @@ class _ServiceRatingScreenState extends State<ServiceRatingScreen> {
               }),
             ),
             const SizedBox(height: 12),
-            const Text(
-              'Tap to rate your experience',
-              style: TextStyle(
-                fontSize: 14,
-                fontWeight: FontWeight.bold,
-                color: AppColors.primary,
-              ),
+            const CustomText(
+              text: 'Tap to rate your experience',
+              fontSize: 14,
+              fontWeight: FontWeight.bold,
+              color: AppColors.primary,
             ),
             const SizedBox(height: 40),
 
             // What did you love?
             Align(
               alignment: Alignment.centerLeft,
-              child: const Text(
-                'What did you love?',
-                style: TextStyle(
-                  fontSize: 18,
-                  fontWeight: FontWeight.bold,
-                  color: AppColors.black,
-                ),
+              child: const CustomText(
+                text: 'What did you love?',
+                fontSize: 18,
+                fontWeight: FontWeight.bold,
+                color: AppColors.black,
               ),
             ),
             const SizedBox(height: 16),
@@ -227,13 +210,11 @@ class _ServiceRatingScreenState extends State<ServiceRatingScreen> {
                       color: isSelected ? AppColors.primary : const Color(0xFFEAECEE),
                       borderRadius: BorderRadius.circular(20),
                     ),
-                    child: Text(
-                      tag,
-                      style: TextStyle(
-                        fontSize: 12,
-                        fontWeight: FontWeight.bold,
-                        color: isSelected ? AppColors.white : AppColors.black.withOpacity(0.6),
-                      ),
+                    child: CustomText(
+                      text: tag,
+                      fontSize: 12,
+                      fontWeight: FontWeight.bold,
+                      color: isSelected ? AppColors.white : AppColors.black.withOpacity(0.6),
                     ),
                   ),
                 );
@@ -246,21 +227,17 @@ class _ServiceRatingScreenState extends State<ServiceRatingScreen> {
               alignment: Alignment.centerLeft,
               child: Row(
                 children: [
-                  const Text(
-                    'Write a review',
-                    style: TextStyle(
-                      fontSize: 18,
-                      fontWeight: FontWeight.bold,
-                      color: AppColors.black,
-                    ),
+                  const CustomText(
+                    text: 'Write a review',
+                    fontSize: 18,
+                    fontWeight: FontWeight.bold,
+                    color: AppColors.black,
                   ),
                   const SizedBox(width: 8),
-                  Text(
-                    '(Optional)',
-                    style: TextStyle(
-                      fontSize: 14,
-                      color: AppColors.black.withOpacity(0.5),
-                    ),
+                  CustomText(
+                    text: '(Optional)',
+                    fontSize: 14,
+                    color: AppColors.black.withOpacity(0.5),
                   ),
                 ],
               ),
@@ -308,13 +285,11 @@ class _ServiceRatingScreenState extends State<ServiceRatingScreen> {
                     borderRadius: BorderRadius.circular(16),
                   ),
                 ),
-                child: const Text(
-                  'Submit Review',
-                  style: TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.bold,
-                    color: AppColors.white,
-                  ),
+                child: const CustomText(
+                  text: 'Submit Review',
+                  fontSize: 16,
+                  fontWeight: FontWeight.bold,
+                  color: AppColors.white,
                 ),
               ),
             ),

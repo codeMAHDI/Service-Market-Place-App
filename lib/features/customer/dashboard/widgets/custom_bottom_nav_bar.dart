@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:service_market_place_app/core/theme/app_colors.dart';
+import '../../../../global_widgets/custom_text/custom_text.dart';
 import 'package:service_market_place_app/utils/app_icons/app_icons.dart';
 
 class CustomBottomNavBar extends StatelessWidget {
@@ -66,13 +67,11 @@ class CustomBottomNavBar extends StatelessWidget {
               height: 24,
             ),
             const SizedBox(height: 4),
-            Text(
-              label,
-              style: TextStyle(
-                fontSize: 12,
-                fontWeight: isSelected ? FontWeight.w600 : FontWeight.w400,
-                color: isSelected ? AppColors.white : AppColors.gery2,
-              ),
+            CustomText(
+              text: label,
+              fontSize: 12,
+              fontWeight: isSelected ? FontWeight.w600 : FontWeight.w400,
+              color: isSelected ? AppColors.white : AppColors.gery2,
             ),
           ],
         ),

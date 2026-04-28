@@ -5,6 +5,7 @@ import 'package:service_market_place_app/core/theme/app_colors.dart';
 import 'package:service_market_place_app/utils/app_icons/app_icons.dart';
 import '../view_models/choose_role_controller.dart';
 import '../widgets/role_card.dart';
+import '../../../global_widgets/custom_text/custom_text.dart';
 
 class ChooseRoleScreen extends StatelessWidget {
   const ChooseRoleScreen({super.key});
@@ -29,21 +30,17 @@ class ChooseRoleScreen extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
             const SizedBox(height: 16),
-            const Text(
-              'Select Your Role',
-              style: TextStyle(
-                fontSize: 28,
-                fontWeight: FontWeight.bold,
-                color: AppColors.black,
-              ),
+            const CustomText(
+              text: 'Select Your Role',
+              fontSize: 28,
+              fontWeight: FontWeight.bold,
+              color: AppColors.black,
             ),
             const SizedBox(height: 8),
-            const Text(
-              "Choose how you'll use our app",
-              style: TextStyle(
-                fontSize: 16,
-                color: AppColors.greyShade,
-              ),
+            const CustomText(
+              text: "Choose how you'll use our app",
+              fontSize: 16,
+              color: AppColors.greyShade,
             ),
             const SizedBox(height: 40),
 

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:service_market_place_app/core/theme/app_colors.dart';
+import '../../../../global_widgets/custom_text/custom_text.dart';
 
 import '../view_models/job_details_controller.dart';
 
@@ -22,13 +23,11 @@ class JobDetailsScreen extends StatelessWidget {
           icon: const Icon(Icons.arrow_back, color: AppColors.black),
           onPressed: () => Get.back(),
         ),
-        title: Text(
-          'Job Details',
-          style: TextStyle(
-            fontSize: 18.sp,
-            fontWeight: FontWeight.bold,
-            color: AppColors.black,
-          ),
+        title: CustomText(
+          text: 'Job Details',
+          fontSize: 18.sp,
+          fontWeight: FontWeight.bold,
+          color: AppColors.black,
         ),
       ),
       body: SingleChildScrollView(
@@ -56,57 +55,45 @@ class JobDetailsScreen extends StatelessWidget {
                       color: AppColors.primary,
                       borderRadius: BorderRadius.circular(20.r),
                     ),
-                    child: Text(
-                      'NEW REQUEST',
-                      style: TextStyle(
-                        fontSize: 10.sp,
-                        fontWeight: FontWeight.bold,
-                        color: AppColors.white,
-                        letterSpacing: 0.5,
-                      ),
+                    child: CustomText(
+                      text: 'NEW REQUEST',
+                      fontSize: 10.sp,
+                      fontWeight: FontWeight.bold,
+                      color: AppColors.white,
                     ),
                   ),
                   SizedBox(height: 16.h),
-                  Text(
-                    'Deep Cleaning',
-                    style: TextStyle(
-                      fontSize: 20.sp,
-                      fontWeight: FontWeight.bold,
-                      color: AppColors.black,
-                    ),
+                  CustomText(
+                    text: 'Deep Cleaning',
+                    fontSize: 20.sp,
+                    fontWeight: FontWeight.bold,
+                    color: AppColors.black,
                   ),
                   SizedBox(height: 8.h),
                   Row(
                     children: [
                       Icon(Icons.location_on_outlined, color: AppColors.primary, size: 16.sp),
                       SizedBox(width: 4.w),
-                      Text(
-                        'Location • Downtown Penthouse',
-                        style: TextStyle(
-                          fontSize: 12.sp,
-                          color: AppColors.greyShade,
-                        ),
+                      CustomText(
+                        text: 'Location • Downtown Penthouse',
+                        fontSize: 12.sp,
+                        color: AppColors.greyShade,
                       ),
                     ],
                   ),
                   SizedBox(height: 24.h),
-                  Text(
-                    'ESTIMATED PAYOUT',
-                    style: TextStyle(
-                      fontSize: 10.sp,
-                      fontWeight: FontWeight.bold,
-                      color: AppColors.greyShade,
-                      letterSpacing: 1.2,
-                    ),
+                  CustomText(
+                    text: 'ESTIMATED PAYOUT',
+                    fontSize: 10.sp,
+                    fontWeight: FontWeight.bold,
+                    color: AppColors.greyShade,
                   ),
                   SizedBox(height: 4.h),
-                  Text(
-                    '\$185.00',
-                    style: TextStyle(
-                      fontSize: 36.sp,
-                      fontWeight: FontWeight.w900,
-                      color: AppColors.primary,
-                    ),
+                  CustomText(
+                    text: '\$185.00',
+                    fontSize: 36.sp,
+                    fontWeight: FontWeight.w900,
+                    color: AppColors.primary,
                   ),
                   SizedBox(height: 24.h),
                   Row(
@@ -127,13 +114,11 @@ class JobDetailsScreen extends StatelessWidget {
               children: [
                 Icon(Icons.assignment_outlined, color: AppColors.primary, size: 20.sp),
                 SizedBox(width: 8.w),
-                Text(
-                  'Special Instructions',
-                  style: TextStyle(
-                    fontSize: 16.sp,
-                    fontWeight: FontWeight.bold,
-                    color: AppColors.black,
-                  ),
+                CustomText(
+                  text: 'Special Instructions',
+                  fontSize: 16.sp,
+                  fontWeight: FontWeight.bold,
+                  color: AppColors.black,
                 ),
               ],
             ),
@@ -145,27 +130,21 @@ class JobDetailsScreen extends StatelessWidget {
                 color: AppColors.background,
                 borderRadius: BorderRadius.circular(16.r),
               ),
-              child: Text(
-                '"Please focus on the kitchen and master bath. The kitchen floors need extra attention near the pantry. Use only eco-friendly cleaners on the master bath marble."',
-                style: TextStyle(
-                  fontSize: 14.sp,
-                  fontStyle: FontStyle.italic,
-                  color: AppColors.black.withOpacity(0.7),
-                  height: 1.5,
-                ),
+              child: CustomText(
+                text: '"Please focus on the kitchen and master bath. The kitchen floors need extra attention near the pantry. Use only eco-friendly cleaners on the master bath marble."',
+                fontSize: 14.sp,
+                color: AppColors.black.withOpacity(0.7),
+                textAlign: TextAlign.start,
               ),
             ),
             SizedBox(height: 30.h),
 
             // Customer
-            Text(
-              'CUSTOMER',
-              style: TextStyle(
-                fontSize: 10.sp,
-                fontWeight: FontWeight.bold,
-                color: AppColors.greyShade,
-                letterSpacing: 1.2,
-              ),
+            CustomText(
+              text: 'CUSTOMER',
+              fontSize: 10.sp,
+              fontWeight: FontWeight.bold,
+              color: AppColors.greyShade,
             ),
             SizedBox(height: 12.h),
             Container(
@@ -204,13 +183,11 @@ class JobDetailsScreen extends StatelessWidget {
                         ],
                       ),
                       SizedBox(width: 16.w),
-                      Text(
-                        'Elena Richardson',
-                        style: TextStyle(
-                          fontSize: 16.sp,
-                          fontWeight: FontWeight.bold,
-                          color: AppColors.black,
-                        ),
+                      CustomText(
+                        text: 'Elena Richardson',
+                        fontSize: 16.sp,
+                        fontWeight: FontWeight.bold,
+                        color: AppColors.black,
                       ),
                     ],
                   ),
@@ -230,14 +207,12 @@ class JobDetailsScreen extends StatelessWidget {
                         children: [
                           Icon(Icons.chat_bubble_outline, color: AppColors.white, size: 18.sp),
                           SizedBox(width: 8.w),
-                          Text(
-                            'Contact Customer',
-                            style: TextStyle(
-                              fontSize: 14.sp,
-                              fontWeight: FontWeight.bold,
-                              color: AppColors.white,
-                            ),
-                          ),
+                           CustomText(
+                             text: 'Contact Customer',
+                             fontSize: 14.sp,
+                             fontWeight: FontWeight.bold,
+                             color: AppColors.white,
+                           ),
                         ],
                       ),
                     ),
@@ -248,14 +223,11 @@ class JobDetailsScreen extends StatelessWidget {
             SizedBox(height: 30.h),
 
             // Service Checklist
-            Text(
-              'SERVICE CHECKLIST',
-              style: TextStyle(
-                fontSize: 10.sp,
-                fontWeight: FontWeight.bold,
-                color: AppColors.greyShade,
-                letterSpacing: 1.2,
-              ),
+            CustomText(
+              text: 'SERVICE CHECKLIST',
+              fontSize: 10.sp,
+              fontWeight: FontWeight.bold,
+              color: AppColors.greyShade,
             ),
             SizedBox(height: 12.h),
             Container(
@@ -281,12 +253,11 @@ class JobDetailsScreen extends StatelessWidget {
                         ),
                         SizedBox(width: 12.w),
                         Expanded(
-                          child: Text(
-                            item.title,
-                            style: TextStyle(
-                              fontSize: 14.sp,
-                              color: item.isCompleted ? AppColors.black : AppColors.greyShade,
-                            ),
+                          child: CustomText(
+                            text: item.title,
+                            fontSize: 14.sp,
+                            color: item.isCompleted ? AppColors.black : AppColors.greyShade,
+                            textAlign: TextAlign.start,
                           ),
                         ),
                       ],
@@ -298,14 +269,11 @@ class JobDetailsScreen extends StatelessWidget {
             SizedBox(height: 30.h),
 
             // Earnings Estimate
-            Text(
-              'EARNINGS ESTIMATE',
-              style: TextStyle(
-                fontSize: 10.sp,
-                fontWeight: FontWeight.bold,
-                color: AppColors.greyShade,
-                letterSpacing: 1.2,
-              ),
+            CustomText(
+              text: 'EARNINGS ESTIMATE',
+              fontSize: 10.sp,
+              fontWeight: FontWeight.bold,
+              color: AppColors.greyShade,
             ),
             SizedBox(height: 12.h),
             Container(
@@ -331,21 +299,17 @@ class JobDetailsScreen extends StatelessWidget {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      Text(
-                        'Total',
-                        style: TextStyle(
-                          fontSize: 16.sp,
-                          fontWeight: FontWeight.bold,
-                          color: AppColors.black,
-                        ),
+                      CustomText(
+                        text: 'Total',
+                        fontSize: 16.sp,
+                        fontWeight: FontWeight.bold,
+                        color: AppColors.black,
                       ),
-                      Text(
-                        '\$119.00',
-                        style: TextStyle(
-                          fontSize: 20.sp,
-                          fontWeight: FontWeight.bold,
-                          color: AppColors.primary,
-                        ),
+                      CustomText(
+                        text: '\$119.00',
+                        fontSize: 20.sp,
+                        fontWeight: FontWeight.bold,
+                        color: AppColors.primary,
                       ),
                     ],
                   ),
@@ -380,13 +344,11 @@ class JobDetailsScreen extends StatelessWidget {
                     borderRadius: BorderRadius.circular(25.r),
                   ),
                   padding: EdgeInsets.symmetric(vertical: 16.h),
-                  child: Text(
-                    'Decline',
-                    style: TextStyle(
-                      fontSize: 14.sp,
-                      fontWeight: FontWeight.bold,
-                      color: AppColors.black,
-                    ),
+                  child: CustomText(
+                    text: 'Decline',
+                    fontSize: 14.sp,
+                    fontWeight: FontWeight.bold,
+                    color: AppColors.black,
                   ),
                 ),
               ),
@@ -400,13 +362,11 @@ class JobDetailsScreen extends StatelessWidget {
                     borderRadius: BorderRadius.circular(25.r),
                   ),
                   padding: EdgeInsets.symmetric(vertical: 16.h),
-                  child: Text(
-                    'Accept',
-                    style: TextStyle(
-                      fontSize: 14.sp,
-                      fontWeight: FontWeight.bold,
-                      color: AppColors.white,
-                    ),
+                  child: CustomText(
+                    text: 'Accept',
+                    fontSize: 14.sp,
+                    fontWeight: FontWeight.bold,
+                    color: AppColors.white,
                   ),
                 ),
               ),
@@ -433,21 +393,18 @@ class JobDetailsScreen extends StatelessWidget {
         Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(
-              title,
-              style: TextStyle(
-                fontSize: 10.sp,
-                color: AppColors.greyShade,
-              ),
+            CustomText(
+              text: title,
+              fontSize: 10.sp,
+              color: AppColors.greyShade,
             ),
             SizedBox(height: 2.h),
-            Text(
-              value,
-              style: TextStyle(
-                fontSize: 12.sp,
-                fontWeight: FontWeight.bold,
-                color: AppColors.black,
-              ),
+            CustomText(
+              text: value,
+              fontSize: 12.sp,
+              fontWeight: FontWeight.bold,
+              color: AppColors.black,
+              textAlign: TextAlign.start,
             ),
           ],
         ),
@@ -459,20 +416,16 @@ class JobDetailsScreen extends StatelessWidget {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        Text(
-          title,
-          style: TextStyle(
-            fontSize: 14.sp,
-            color: AppColors.greyShade,
-          ),
+        CustomText(
+          text: title,
+          fontSize: 14.sp,
+          color: AppColors.greyShade,
         ),
-        Text(
-          amount,
-          style: TextStyle(
-            fontSize: 14.sp,
-            fontWeight: FontWeight.w600,
-            color: AppColors.black,
-          ),
+        CustomText(
+          text: amount,
+          fontSize: 14.sp,
+          fontWeight: FontWeight.w600,
+          color: AppColors.black,
         ),
       ],
     );

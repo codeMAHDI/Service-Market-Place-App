@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:service_market_place_app/core/theme/app_colors.dart';
+import '../../../global_widgets/custom_text/custom_text.dart';
 
 class ProfileMenuItem extends StatelessWidget {
   final IconData icon;
@@ -43,13 +44,11 @@ class ProfileMenuItem extends StatelessWidget {
             ),
             const SizedBox(width: 16),
             Expanded(
-              child: Text(
-                title,
-                style: TextStyle(
-                  fontSize: 16,
-                  fontWeight: FontWeight.w600,
-                  color: isLogout ? Colors.red : AppColors.black,
-                ),
+              child: CustomText(
+                text: title,
+                fontSize: 16,
+                fontWeight: FontWeight.w600,
+                color: isLogout ? Colors.red : AppColors.black,
               ),
             ),
             if (!isLogout)

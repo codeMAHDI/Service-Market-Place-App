@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 import 'package:service_market_place_app/core/theme/app_colors.dart';
+import '../../../../global_widgets/custom_text/custom_text.dart';
 import '../view_models/booking_controller.dart';
 import '../widgets/provider_info_card.dart';
 
@@ -22,13 +23,11 @@ class ReviewServiceScreen extends StatelessWidget {
           icon: const Icon(Icons.arrow_back, color: AppColors.black),
           onPressed: () => Get.back(),
         ),
-        title: const Text(
-          'Review Service',
-          style: TextStyle(
-            fontSize: 18,
-            fontWeight: FontWeight.bold,
-            color: AppColors.black,
-          ),
+        title: const CustomText(
+          text: 'Review Service',
+          fontSize: 18,
+          fontWeight: FontWeight.bold,
+          color: AppColors.black,
         ),
       ),
       body: SingleChildScrollView(
@@ -55,15 +54,17 @@ class ReviewServiceScreen extends StatelessWidget {
                         children: const [
                           Icon(Icons.calendar_today_outlined, color: AppColors.primary, size: 20),
                           SizedBox(width: 12),
-                          Text(
-                            'Date',
-                            style: TextStyle(fontSize: 16, color: AppColors.black),
+                          CustomText(
+                            text: 'Date',
+                            fontSize: 16,
+                            color: AppColors.black,
                           ),
                         ],
                       ),
-                      Obx(() => Text(
-                        DateFormat('MMM dd, yyyy').format(controller.selectedDate.value),
-                        style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+                      Obx(() => CustomText(
+                        text: DateFormat('MMM dd, yyyy').format(controller.selectedDate.value),
+                        fontSize: 16,
+                        fontWeight: FontWeight.bold,
                       )),
                     ],
                   ),
@@ -78,15 +79,17 @@ class ReviewServiceScreen extends StatelessWidget {
                         children: const [
                           Icon(Icons.access_time_outlined, color: AppColors.primary, size: 20),
                           SizedBox(width: 12),
-                          Text(
-                            'Time',
-                            style: TextStyle(fontSize: 16, color: AppColors.black),
+                          CustomText(
+                            text: 'Time',
+                            fontSize: 16,
+                            color: AppColors.black,
                           ),
                         ],
                       ),
-                      Obx(() => Text(
-                        controller.selectedTime.value,
-                        style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+                      Obx(() => CustomText(
+                        text: controller.selectedTime.value,
+                        fontSize: 16,
+                        fontWeight: FontWeight.bold,
                       )),
                     ],
                   ),
@@ -106,25 +109,25 @@ class ReviewServiceScreen extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Text(
-                    'Payment Summary',
-                    style: TextStyle(
-                      fontSize: 18,
-                      fontWeight: FontWeight.bold,
-                      color: AppColors.black,
-                    ),
+                  const CustomText(
+                    text: 'Payment Summary',
+                    fontSize: 18,
+                    fontWeight: FontWeight.bold,
+                    color: AppColors.black,
                   ),
                   const SizedBox(height: 16),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      Text(
-                        'Base Service',
-                        style: TextStyle(fontSize: 14, color: AppColors.black.withOpacity(0.6)),
+                      CustomText(
+                        text: 'Base Service',
+                        fontSize: 14,
+                        color: AppColors.black.withOpacity(0.6),
                       ),
-                      Text(
-                        '\$${controller.basePrice.toStringAsFixed(2)}',
-                        style: const TextStyle(fontSize: 14, fontWeight: FontWeight.bold),
+                      CustomText(
+                        text: '\$${controller.basePrice.toStringAsFixed(2)}',
+                        fontSize: 14,
+                        fontWeight: FontWeight.bold,
                       ),
                     ],
                   ),
@@ -132,13 +135,15 @@ class ReviewServiceScreen extends StatelessWidget {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      Text(
-                        'Add-ons',
-                        style: TextStyle(fontSize: 14, color: AppColors.black.withOpacity(0.6)),
+                      CustomText(
+                        text: 'Add-ons',
+                        fontSize: 14,
+                        color: AppColors.black.withOpacity(0.6),
                       ),
-                      Obx(() => Text(
-                        '\$${controller.addOnsTotal.toStringAsFixed(2)}',
-                        style: const TextStyle(fontSize: 14, fontWeight: FontWeight.bold),
+                      Obx(() => CustomText(
+                        text: '\$${controller.addOnsTotal.toStringAsFixed(2)}',
+                        fontSize: 14,
+                        fontWeight: FontWeight.bold,
                       )),
                     ],
                   ),
@@ -149,21 +154,17 @@ class ReviewServiceScreen extends StatelessWidget {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      const Text(
-                        'Total',
-                        style: TextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.bold,
-                          color: AppColors.black,
-                        ),
+                      const CustomText(
+                        text: 'Total',
+                        fontSize: 16,
+                        fontWeight: FontWeight.bold,
+                        color: AppColors.black,
                       ),
-                      Obx(() => Text(
-                        '\$${controller.finalTotal.toStringAsFixed(2)}',
-                        style: const TextStyle(
-                          fontSize: 20,
-                          fontWeight: FontWeight.bold,
-                          color: AppColors.primary,
-                        ),
+                      Obx(() => CustomText(
+                        text: '\$${controller.finalTotal.toStringAsFixed(2)}',
+                        fontSize: 20,
+                        fontWeight: FontWeight.bold,
+                        color: AppColors.primary,
                       )),
                     ],
                   ),
@@ -185,13 +186,11 @@ class ReviewServiceScreen extends StatelessWidget {
                     borderRadius: BorderRadius.circular(16),
                   ),
                 ),
-                child: const Text(
-                  'Confirm & Pay',
-                  style: TextStyle(
-                    fontSize: 18,
-                    fontWeight: FontWeight.bold,
-                    color: AppColors.white,
-                  ),
+                child: const CustomText(
+                  text: 'Confirm & Pay',
+                  fontSize: 18,
+                  fontWeight: FontWeight.bold,
+                  color: AppColors.white,
                 ),
               ),
             ),

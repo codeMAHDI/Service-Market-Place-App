@@ -5,6 +5,8 @@ import 'package:service_market_place_app/core/theme/app_colors.dart';
 import '../view_models/onboarding_controller.dart';
 import '../../../global_widgets/custom_text/custom_text.dart';
 
+import 'package:service_market_place_app/global_widgets/custom_button/custom_button.dart';
+
 class OnboardingScreen extends StatelessWidget {
   const OnboardingScreen({super.key});
 
@@ -135,41 +137,17 @@ class OnboardingScreen extends StatelessWidget {
                   const SizedBox(height: 32),
                   
                   // Next / Get Started Button
-                  SizedBox(
-                    width: double.infinity,
-                    height: 56,
-                    child: Obx(() {
-                      bool isLastPage = controller.currentIndex.value ==
-                          controller.onboardingPages.length - 1;
-                      return ElevatedButton(
-                        onPressed: controller.nextPage,
-                        style: ElevatedButton.styleFrom(
-                          backgroundColor: AppColors.primary,
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(28),
-                          ),
-                          elevation: 0,
-                        ),
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            CustomText(
-                              text: isLastPage ? 'Get Started' : 'Next',
-                              fontSize: 18,
-                              fontWeight: FontWeight.w600,
-                              color: AppColors.white,
-                            ),
-                            const SizedBox(width: 8),
-                            const Icon(
-                              Icons.arrow_forward,
-                              color: AppColors.white,
-                              size: 20,
-                            ),
-                          ],
-                        ),
-                      );
-                    }),
-                  ),
+                  Obx(() {
+                    bool isLastPage = controller.currentIndex.value ==
+                        controller.onboardingPages.length - 1;
+                    return CustomButton(
+                      onTap: controller.nextPage,
+                      title: isLastPage ? 'Get Started' : 'Next',
+                      fillColor: AppColors.primary,
+                      borderRadius: 28.r,
+                      suffixIcon: Icons.arrow_forward,
+                    );
+                  }),
                 ],
               ),
             ),

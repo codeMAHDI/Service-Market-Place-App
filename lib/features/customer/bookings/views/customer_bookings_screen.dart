@@ -5,56 +5,39 @@ import 'package:service_market_place_app/core/theme/app_colors.dart';
 import 'package:service_market_place_app/utils/app_images/app_images.dart';
 import '../../../../global_widgets/custom_text/custom_text.dart';
 import 'package:service_market_place_app/global_widgets/custom_royel_appbar/custom_royel_appbar.dart';
+import 'package:service_market_place_app/global_widgets/custom_pill_tab_bar/custom_pill_tab_bar.dart';
+import '../view_models/customer_bookings_controller.dart';
 
-class CustomerBookingsScreen extends StatefulWidget {
+class CustomerBookingsScreen extends GetView<CustomerBookingsController> {
   const CustomerBookingsScreen({super.key});
-
-  @override
-  State<CustomerBookingsScreen> createState() => _CustomerBookingsScreenState();
-}
-
-class _CustomerBookingsScreenState extends State<CustomerBookingsScreen> with SingleTickerProviderStateMixin {
-  late TabController _tabController;
-
-  @override
-  void initState() {
-    super.initState();
-    _tabController = TabController(length: 3, vsync: this);
-  }
-
-  @override
-  void dispose() {
-    _tabController.dispose();
-    super.dispose();
-  }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.background,
-      appBar: CustomRoyelAppbar(
-        titleName: 'Service Bookings',
-        leftIcon: false,
-        bottom: TabBar(
-          controller: _tabController,
-          labelColor: AppColors.primary,
-          unselectedLabelColor: AppColors.greyShade,
-          indicatorColor: AppColors.primary,
-          labelStyle: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14),
-          unselectedLabelStyle: const TextStyle(fontWeight: FontWeight.normal, fontSize: 14),
-          tabs: const [
-            Tab(text: 'Active'),
-            Tab(text: 'Past'),
-            Tab(text: 'Need Accept'),
-          ],
-        ),
+      appBar: const CustomRoyelAppbar(
+        titleName: "Service Bookings",
+        leftIcon: true,
       ),
-      body: TabBarView(
-        controller: _tabController,
+      body: Column(
         children: [
-          _buildActiveBookings(),
-          _buildPastBookings(),
-          _buildNeedAcceptBookings(),
+          Obx(() => CustomPillTabBar(
+                tabs: const ['Active', 'Past', 'Need Accept'],
+                selectedIndex: controller.selectedIndex.value,
+                onTabSelected: (index) {
+                  controller.tabController.animateTo(index);
+                },
+              )),
+          Expanded(
+            child: TabBarView(
+              controller: controller.tabController,
+              children: [
+                _buildActiveBookings(),
+                _buildPastBookings(),
+                _buildNeedAcceptBookings(),
+              ],
+            ),
+          ),
         ],
       ),
     );
@@ -133,8 +116,8 @@ class _CustomerBookingsScreenState extends State<CustomerBookingsScreen> with Si
                 borderRadius: BorderRadius.circular(12),
                 child: Image.asset(
                   AppImages.premiumBarberShop, // Placeholder
-                  width: 60,
-                  height: 60,
+                  width: 70,
+                  height: 70,
                   fit: BoxFit.cover,
                 ),
               ),
@@ -152,7 +135,7 @@ class _CustomerBookingsScreenState extends State<CustomerBookingsScreen> with Si
                             fontSize: 16,
                             fontWeight: FontWeight.bold,
                             color: AppColors.black,
-                            maxLines: 1,
+                            maxLines: 3,
                             overflow: TextOverflow.ellipsis,
                           ),
                         ),
@@ -164,6 +147,7 @@ class _CustomerBookingsScreenState extends State<CustomerBookingsScreen> with Si
                             borderRadius: BorderRadius.circular(8),
                           ),
                           child: CustomText(
+
                             text: status,
                             fontSize: 10,
                             fontWeight: FontWeight.bold,

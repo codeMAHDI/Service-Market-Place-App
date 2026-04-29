@@ -31,7 +31,7 @@ class CustomPillTabBar extends StatelessWidget {
               margin: EdgeInsets.symmetric(horizontal: 4.w),
               padding: EdgeInsets.symmetric(vertical: 12.h, horizontal: 20.w),
               decoration: BoxDecoration(
-                color: isSelected ? AppColors.red : const Color(0xFFF6F6F6),
+                color: isSelected ? AppColors.primary : const Color(0xFFF6F6F6),
                 borderRadius: BorderRadius.circular(24.r),
               ),
               child: Center(

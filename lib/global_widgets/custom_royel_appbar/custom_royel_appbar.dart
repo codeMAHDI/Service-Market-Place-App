@@ -62,7 +62,7 @@ class CustomRoyelAppbar extends StatelessWidget implements PreferredSizeWidget {
               width: 40,
               height: 40,
               decoration: BoxDecoration(
-                color: AppColors.red,
+                color: AppColors.primary,
                 borderRadius: BorderRadius.circular(12),
               ),
               child: IconButton(
@@ -83,7 +83,7 @@ class CustomRoyelAppbar extends StatelessWidget implements PreferredSizeWidget {
         text: titleName ?? "",
         fontSize: 24.w,
         fontWeight: FontWeight.w700,
-        color: AppColors.red,
+        color: AppColors.primary,
       ),
       bottom: bottom,
     );

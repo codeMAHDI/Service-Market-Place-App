@@ -43,6 +43,7 @@ import 'package:service_market_place_app/features/provider/jobs/bindings/open_jo
 import 'package:service_market_place_app/features/provider/jobs/bindings/job_details_binding.dart';
 import 'package:service_market_place_app/features/provider/jobs/bindings/work_progress_binding.dart';
 import 'package:service_market_place_app/features/provider/profile_setup/bindings/cleaner_profile_setup_binding.dart';
+import 'package:service_market_place_app/features/customer/bookings/bindings/service_rating_binding.dart';
 
 class AppRoutes {
   /// ==================== INITIAL & AUTH ROUTES ====================
@@ -116,7 +117,7 @@ class AppRoutes {
     GetPage(name: paymentScreen, page: () => const PaymentScreen(), binding: BookingBinding()),
     GetPage(name: bookingConfirmedScreen, page: () => const BookingConfirmedScreen(), binding: BookingBinding()),
     GetPage(name: bookingDetailsScreen, page: () => const BookingDetailsScreen()),
-    GetPage(name: serviceRatingScreen, page: () => const ServiceRatingScreen()),
+    GetPage(name: serviceRatingScreen, page: () => const ServiceRatingScreen(), binding: ServiceRatingBinding()),
 
     /// ==================== CLEANER PAGES ====================
     GetPage(name: cleanerDashboardScreen, page: () => const ProviderNavBar(), binding: ProviderHomeBinding()),

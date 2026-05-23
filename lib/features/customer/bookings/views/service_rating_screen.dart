@@ -5,24 +5,10 @@ import 'package:service_market_place_app/utils/app_images/app_images.dart';
 import '../../../../global_widgets/custom_text/custom_text.dart';
 import 'package:service_market_place_app/global_widgets/custom_royel_appbar/custom_royel_appbar.dart';
 import 'package:service_market_place_app/global_widgets/custom_text_field/custom_text_field.dart';
+import '../view_models/service_rating_controller.dart';
 
-class ServiceRatingScreen extends StatefulWidget {
+class ServiceRatingScreen extends GetView<ServiceRatingController> {
   const ServiceRatingScreen({super.key});
-
-  @override
-  State<ServiceRatingScreen> createState() => _ServiceRatingScreenState();
-}
-
-class _ServiceRatingScreenState extends State<ServiceRatingScreen> {
-  int _selectedStars = 4;
-  final List<String> _tags = [
-    'Punctuality',
-    'Attention to Detail',
-    'Eco-Products',
-    'Communication',
-    'Organization',
-  ];
-  final List<String> _selectedTags = ['Punctuality'];
 
   @override
   Widget build(BuildContext context) {
@@ -139,26 +125,22 @@ class _ServiceRatingScreenState extends State<ServiceRatingScreen> {
             const SizedBox(height: 32),
 
             // Stars
-            Row(
+            Obx(() => Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: List.generate(5, (index) {
                 return GestureDetector(
-                  onTap: () {
-                    setState(() {
-                      _selectedStars = index + 1;
-                    });
-                  },
+                  onTap: () => controller.updateStars(index),
                   child: Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 4),
                     child: Icon(
-                      index < _selectedStars ? Icons.star : Icons.star_border,
+                      index < controller.selectedStars.value ? Icons.star : Icons.star_border,
                       color: Colors.amber,
                       size: 40,
                     ),
                   ),
                 );
               }),
-            ),
+            )),
             const SizedBox(height: 12),
             const CustomText(
               text: 'Tap to rate your experience',
@@ -179,22 +161,14 @@ class _ServiceRatingScreenState extends State<ServiceRatingScreen> {
               ),
             ),
             const SizedBox(height: 16),
-            Wrap(
+            Obx(() => Wrap(
               spacing: 8,
               runSpacing: 12,
               alignment: WrapAlignment.start,
-              children: _tags.map((tag) {
-                final isSelected = _selectedTags.contains(tag);
+              children: controller.tags.map((tag) {
+                final isSelected = controller.selectedTags.contains(tag);
                 return GestureDetector(
-                  onTap: () {
-                    setState(() {
-                      if (isSelected) {
-                        _selectedTags.remove(tag);
-                      } else {
-                        _selectedTags.add(tag);
-                      }
-                    });
-                  },
+                  onTap: () => controller.toggleTag(tag),
                   child: Container(
                     padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
                     decoration: BoxDecoration(
@@ -210,7 +184,7 @@ class _ServiceRatingScreenState extends State<ServiceRatingScreen> {
                   ),
                 );
               }).toList(),
-            ),
+            )),
             const SizedBox(height: 32),
 
             // Write a review
@@ -247,17 +221,7 @@ class _ServiceRatingScreenState extends State<ServiceRatingScreen> {
               width: double.infinity,
               height: 56,
               child: ElevatedButton(
-                onPressed: () {
-                  // Submit Rating logic here
-                  Get.back();
-                  Get.snackbar(
-                    'Success',
-                    'Review submitted successfully!',
-                    snackPosition: SnackPosition.BOTTOM,
-                    backgroundColor: Colors.green,
-                    colorText: AppColors.white,
-                  );
-                },
+                onPressed: controller.submitReview,
                 style: ElevatedButton.styleFrom(
                   backgroundColor: AppColors.primary,
                   elevation: 0,

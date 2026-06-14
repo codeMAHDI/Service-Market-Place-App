@@ -43,12 +43,9 @@ import 'package:service_market_place_app/features/provider/jobs/bindings/open_jo
 import 'package:service_market_place_app/features/provider/jobs/bindings/job_details_binding.dart';
 import 'package:service_market_place_app/features/provider/jobs/bindings/work_progress_binding.dart';
 import 'package:service_market_place_app/features/provider/profile_setup/bindings/cleaner_profile_setup_binding.dart';
-<<<<<<< HEAD
 import 'package:service_market_place_app/features/customer/bookings/bindings/service_rating_binding.dart';
-=======
 import 'package:service_market_place_app/features/notification/views/notification_screen.dart';
 import 'package:service_market_place_app/features/notification/bindings/notification_binding.dart';
->>>>>>> 70f1b83 (Added notification screen)
 
 class AppRoutes {
   /// ==================== INITIAL & AUTH ROUTES ====================

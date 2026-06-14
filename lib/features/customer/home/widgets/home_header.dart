@@ -3,7 +3,8 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:service_market_place_app/core/theme/app_colors.dart';
 import 'package:service_market_place_app/utils/app_icons/app_icons.dart';
 import '../../../../global_widgets/custom_text/custom_text.dart';
-
+import 'package:get/get.dart';
+import 'package:service_market_place_app/core/app_routes/app_routes.dart';
 class HomeHeader extends StatelessWidget {
   const HomeHeader({super.key});
 
@@ -41,28 +42,31 @@ class HomeHeader extends StatelessWidget {
             ),
           ],
         ),
-        Stack(
-          children: [
-            SvgPicture.asset(
-              AppIcons.notification,
-              height: 24,
-              width: 24,
-              colorFilter: const ColorFilter.mode(AppColors.primary, BlendMode.srcIn),
-            ),
-            Positioned(
-              right: 0,
-              top: 0,
-              child: Container(
-                height: 10,
-                width: 10,
-                decoration: BoxDecoration(
-                  color: AppColors.primary,
-                  shape: BoxShape.circle,
-                  border: Border.all(color: AppColors.white, width: 2),
+        GestureDetector(
+          onTap: () => Get.toNamed(AppRoutes.notificationScreen),
+          child: Stack(
+            children: [
+              SvgPicture.asset(
+                AppIcons.notification,
+                height: 24,
+                width: 24,
+                colorFilter: const ColorFilter.mode(AppColors.primary, BlendMode.srcIn),
+              ),
+              Positioned(
+                right: 0,
+                top: 0,
+                child: Container(
+                  height: 10,
+                  width: 10,
+                  decoration: BoxDecoration(
+                    color: AppColors.primary,
+                    shape: BoxShape.circle,
+                    border: Border.all(color: AppColors.white, width: 2),
+                  ),
                 ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ],
     );

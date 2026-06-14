@@ -43,7 +43,12 @@ import 'package:service_market_place_app/features/provider/jobs/bindings/open_jo
 import 'package:service_market_place_app/features/provider/jobs/bindings/job_details_binding.dart';
 import 'package:service_market_place_app/features/provider/jobs/bindings/work_progress_binding.dart';
 import 'package:service_market_place_app/features/provider/profile_setup/bindings/cleaner_profile_setup_binding.dart';
+<<<<<<< HEAD
 import 'package:service_market_place_app/features/customer/bookings/bindings/service_rating_binding.dart';
+=======
+import 'package:service_market_place_app/features/notification/views/notification_screen.dart';
+import 'package:service_market_place_app/features/notification/bindings/notification_binding.dart';
+>>>>>>> 70f1b83 (Added notification screen)
 
 class AppRoutes {
   /// ==================== INITIAL & AUTH ROUTES ====================
@@ -65,6 +70,7 @@ class AppRoutes {
   static const String paymentHistoryScreen = "/payment_history_screen";
   static const String chatListScreen = "/chat_list_screen";
   static const String chatDetailsScreen = "/chat_details_screen";
+  static const String notificationScreen = "/notification_screen";
 
   /// ==================== CUSTOMER ROLE ROUTES ====================
   static const String customerDashboardScreen = "/customer_dashboard_screen";
@@ -106,6 +112,7 @@ class AppRoutes {
     GetPage(name: paymentHistoryScreen, page: () => const PaymentHistoryScreen()),
     GetPage(name: chatListScreen, page: () => const ChatListScreen(), binding: ChatBinding()),
     GetPage(name: chatDetailsScreen, page: () => const ChatDetailsScreen(), binding: ChatBinding()),
+    GetPage(name: notificationScreen, page: () => const NotificationScreen(), binding: NotificationBinding()),
 
     /// ==================== CUSTOMER PAGES ====================
     GetPage(name: customerDashboardScreen, page: () => const CustomerDashboardScreen(), binding: CustomerDashboardBinding()),

@@ -48,7 +48,27 @@ class ProviderHomeScreen extends StatelessWidget {
                       ],
                     ),
                   ),
-                  Icon(Icons.notifications, color: AppColors.primary, size: 28.sp),
+                  GestureDetector(
+                    onTap: () => Get.toNamed(AppRoutes.notificationScreen),
+                    child: Stack(
+                      children: [
+                        Icon(Icons.notifications, color: AppColors.primary, size: 28.sp),
+                        Positioned(
+                          right: 2.w,
+                          top: 2.h,
+                          child: Container(
+                            height: 10.w,
+                            width: 10.w,
+                            decoration: BoxDecoration(
+                              color: AppColors.primary,
+                              shape: BoxShape.circle,
+                              border: Border.all(color: AppColors.white, width: 1.5.w),
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
                 ],
               ),
               SizedBox(height: 16.h),

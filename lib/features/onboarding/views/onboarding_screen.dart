@@ -4,7 +4,6 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:service_market_place_app/core/theme/app_colors.dart';
 import '../view_models/onboarding_controller.dart';
 import '../../../global_widgets/custom_text/custom_text.dart';
-
 import 'package:service_market_place_app/global_widgets/custom_button/custom_button.dart';
 
 class OnboardingScreen extends StatelessWidget {
@@ -31,7 +30,7 @@ class OnboardingScreen extends StatelessWidget {
                   ),
                   child: const CustomText(
                     text: 'Skip',
-                    fontSize: 14,
+                    fontSize: 16,
                     fontWeight: FontWeight.w600,
                     color: AppColors.greyShade,
                   ),

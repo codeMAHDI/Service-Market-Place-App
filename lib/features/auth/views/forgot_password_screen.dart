@@ -7,6 +7,7 @@ import 'package:service_market_place_app/global_widgets/custom_text_field/custom
 import '../../../global_widgets/custom_text/custom_text.dart';
 
 import 'package:service_market_place_app/global_widgets/custom_royel_appbar/custom_royel_appbar.dart';
+import 'package:service_market_place_app/global_widgets/custom_loader/custom_loader.dart';
 
 class ForgotPasswordScreen extends StatelessWidget {
   const ForgotPasswordScreen({super.key});
@@ -67,26 +68,28 @@ class ForgotPasswordScreen extends StatelessWidget {
               fieldBorderColor: AppColors.gery2.withOpacity(0.3),
             ),
             const SizedBox(height: 25),
-            SizedBox(
-              width: double.infinity,
-              height: 56,
-              child: ElevatedButton(
-                onPressed: controller.sendForgotPasswordLink,
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: AppColors.primary,
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(16),
-                  ),
-                  elevation: 0,
-                ),
-                child: const CustomText(
-                  text: 'Send',
-                  fontSize: 18,
-                  fontWeight: FontWeight.bold,
-                  color: AppColors.white,
-                ),
-              ),
-            ),
+            Obx(() => controller.isSendingForgotLink.value
+                ? const Center(child: CustomLoader())
+                : SizedBox(
+                    width: double.infinity,
+                    height: 56,
+                    child: ElevatedButton(
+                      onPressed: controller.sendForgotPasswordLink,
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: AppColors.primary,
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(16),
+                        ),
+                        elevation: 0,
+                      ),
+                      child: const CustomText(
+                        text: 'Send',
+                        fontSize: 18,
+                        fontWeight: FontWeight.bold,
+                        color: AppColors.white,
+                      ),
+                    ),
+                  )),
             const SizedBox(height: 10),
             TextButton(
               onPressed: () => Get.back(),

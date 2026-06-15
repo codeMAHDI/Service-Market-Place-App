@@ -4,6 +4,7 @@ import 'package:service_market_place_app/core/theme/app_colors.dart';
 import '../view_models/auth_controller.dart';
 import 'package:service_market_place_app/global_widgets/custom_text_field/custom_text_field.dart';
 import '../../../global_widgets/custom_text/custom_text.dart';
+import 'package:service_market_place_app/global_widgets/custom_loader/custom_loader.dart';
 
 class RegisterForm extends StatelessWidget {
   const RegisterForm({super.key});
@@ -98,26 +99,28 @@ class RegisterForm extends StatelessWidget {
           fieldBorderColor: AppColors.gery2.withOpacity(0.3),
         ),
         const SizedBox(height: 30),
-        SizedBox(
-          width: double.infinity,
-          height: 56,
-          child: ElevatedButton(
-            onPressed: controller.register,
-            style: ElevatedButton.styleFrom(
-              backgroundColor: AppColors.primary,
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(16),
-              ),
-              elevation: 0,
-            ),
-            child: const CustomText(
-              text: 'Sign Up',
-              fontSize: 18,
-              fontWeight: FontWeight.bold,
-              color: AppColors.white,
-            ),
-          ),
-        ),
+        Obx(() => controller.isRegistering.value
+            ? const Center(child: CustomLoader())
+            : SizedBox(
+                width: double.infinity,
+                height: 56,
+                child: ElevatedButton(
+                  onPressed: controller.register,
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: AppColors.primary,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(16),
+                    ),
+                    elevation: 0,
+                  ),
+                  child: const CustomText(
+                    text: 'Sign Up',
+                    fontSize: 18,
+                    fontWeight: FontWeight.bold,
+                    color: AppColors.white,
+                  ),
+                ),
+              )),
         const SizedBox(height: 40),
       ],
     );

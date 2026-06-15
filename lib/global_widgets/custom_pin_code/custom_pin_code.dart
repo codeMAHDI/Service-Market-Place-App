@@ -5,12 +5,16 @@ import '../../core/theme/app_colors.dart';
 class CustomPinCode extends StatelessWidget {
   const CustomPinCode({
     super.key,
-    required this.controller,
+    this.controller,
     this.length = 4,
     this.activeColor = AppColors.red,
+    this.onChanged,
+    this.onCompleted,
   });
 
-  final TextEditingController controller;
+  final TextEditingController? controller;
+  final Function(String)? onChanged;
+  final Function(String)? onCompleted;
   final int length;
   final Color activeColor;
 
@@ -51,8 +55,8 @@ class CustomPinCode extends StatelessWidget {
         cursorHeight: 24,
         cursorWidth: 2,
         autoFocus: false,
-        onChanged: (value) {},
-        onCompleted: (value) {
+        onChanged: onChanged ?? (value) {},
+        onCompleted: onCompleted ?? (value) {
           print('OTP Completed: $value');
         },
       ),

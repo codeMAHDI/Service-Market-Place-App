@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:service_market_place_app/global_widgets/custom_button/custom_button.dart';
 import 'package:get/get.dart';
 import 'package:service_market_place_app/core/app_routes/app_routes.dart';
 import 'package:service_market_place_app/core/theme/app_colors.dart';
@@ -134,22 +135,11 @@ class TrustedServiceCard extends StatelessWidget {
               ),
               const SizedBox(width: 16),
               Expanded(
-                child: ElevatedButton(
-                  onPressed: () => Get.toNamed(AppRoutes.bookServiceScreen),
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: AppColors.primary,
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(24),
-                    ),
-                    padding: const EdgeInsets.symmetric(vertical: 14),
-                    elevation: 0,
-                  ),
-                  child: const CustomText(
-                    text: 'Book Now',
-                    color: AppColors.white,
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
+                child: CustomButton(
+  onTap: () => Get.toNamed(AppRoutes.bookServiceScreen),
+  title: 'Book Now',
+  fillColor: AppColors.primary,
+),
               ),
             ],
           ),

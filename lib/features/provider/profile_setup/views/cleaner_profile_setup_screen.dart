@@ -3,12 +3,13 @@ import 'package:get/get.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:dotted_border/dotted_border.dart';
 import 'package:service_market_place_app/core/theme/app_colors.dart';
+import '../../../../global_widgets/custom_royel_appbar/custom_royel_appbar.dart';
 import '../../../../global_widgets/custom_text/custom_text.dart';
 
 import '../view_models/cleaner_profile_setup_controller.dart';
 
-import 'package:service_market_place_app/global_widgets/custom_royel_appbar/custom_royel_appbar.dart';
 import 'package:service_market_place_app/global_widgets/custom_text_field/custom_text_field.dart';
+import 'package:service_market_place_app/global_widgets/custom_button/custom_button.dart';
 
 class CleanerProfileSetupScreen extends StatelessWidget {
   const CleanerProfileSetupScreen({super.key});
@@ -269,30 +270,12 @@ class CleanerProfileSetupScreen extends StatelessWidget {
             SizedBox(height: 32.h),
 
             // Complete Setup Button
-            SizedBox(
-              width: double.infinity,
-              height: 50.h,
-              child: ElevatedButton(
-                onPressed: controller.completeSetup,
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: AppColors.primary,
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(25.r)),
-                  elevation: 0,
-                ),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    CustomText(
-                      text: 'Complete Setup',
-                      fontSize: 16.sp,
-                      fontWeight: FontWeight.bold,
-                      color: AppColors.white,
-                    ),
-                    SizedBox(width: 8.w),
-                    Icon(Icons.arrow_forward, color: AppColors.white, size: 20.sp),
-                  ],
-                ),
-              ),
+            CustomButton(
+              onTap: controller.completeSetup,
+              title: 'Complete Setup',
+              fillColor: AppColors.primary,
+              suffixIcon: Icons.arrow_forward,
+              suffixIconColor: AppColors.white,
             ),
             SizedBox(height: 30.h),
           ],

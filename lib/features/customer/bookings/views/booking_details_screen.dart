@@ -6,6 +6,7 @@ import 'package:service_market_place_app/utils/app_images/app_images.dart';
 import '../../../../global_widgets/custom_text/custom_text.dart';
 
 import 'package:service_market_place_app/global_widgets/custom_royel_appbar/custom_royel_appbar.dart';
+import 'package:service_market_place_app/global_widgets/custom_button/custom_button.dart';
 
 class BookingDetailsScreen extends StatelessWidget {
   const BookingDetailsScreen({super.key});
@@ -364,27 +365,12 @@ class BookingDetailsScreen extends StatelessWidget {
               const SizedBox(height: 24),
               _buildPhotoSection('After Photos'),
               const SizedBox(height: 40),
-              SizedBox(
-                width: double.infinity,
-                height: 56,
-                child: ElevatedButton(
-                  onPressed: () {
-                    Get.toNamed(AppRoutes.serviceRatingScreen);
-                  },
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: AppColors.primary,
-                    elevation: 0,
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(12),
-                    ),
-                  ),
-                  child: const CustomText(
-                    text: 'Mark as Completed',
-                    fontSize: 16,
-                    fontWeight: FontWeight.bold,
-                    color: AppColors.white,
-                  ),
-                ),
+              CustomButton(
+                onTap: () {
+                  Get.toNamed(AppRoutes.serviceRatingScreen);
+                },
+                title: 'Mark as Completed',
+                fillColor: AppColors.primary,
               ),
               const SizedBox(height: 16),
             ] else ...[

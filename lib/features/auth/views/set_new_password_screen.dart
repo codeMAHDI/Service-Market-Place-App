@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:service_market_place_app/global_widgets/custom_button/custom_button.dart';
 import 'package:get/get.dart';
 import 'package:service_market_place_app/core/theme/app_colors.dart';
 import 'package:service_market_place_app/utils/app_images/app_images.dart';
@@ -84,26 +85,11 @@ class SetNewPasswordScreen extends StatelessWidget {
             const SizedBox(height: 40),
             Obx(() => controller.isResettingPassword.value
                 ? const Center(child: CustomLoader())
-                : SizedBox(
-                    width: double.infinity,
-                    height: 56,
-                    child: ElevatedButton(
-                      onPressed: controller.setNewPassword,
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: AppColors.primary,
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(16),
-                        ),
-                        elevation: 0,
-                      ),
-                      child: const CustomText(
-                        text: 'Update Password',
-                        fontSize: 18,
-                        fontWeight: FontWeight.bold,
-                        color: AppColors.white,
-                      ),
-                    ),
-                  )),
+                : CustomButton(
+  onTap: controller.setNewPassword,
+  title: 'Update Password',
+  fillColor: AppColors.primary,
+)),
           ],
         ),
       ),

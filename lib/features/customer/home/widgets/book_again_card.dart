@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:service_market_place_app/global_widgets/custom_button/custom_button.dart';
 import 'package:service_market_place_app/core/theme/app_colors.dart';
 import '../../../../global_widgets/custom_text/custom_text.dart';
 
@@ -55,24 +56,11 @@ class BookAgainCard extends StatelessWidget {
               ],
             ),
           ),
-          ElevatedButton(
-            onPressed: () {},
-            style: ElevatedButton.styleFrom(
-              backgroundColor: const Color(0xFFFFD568), // Yellow color from design
-              foregroundColor: AppColors.black,
-              elevation: 0,
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(40),
-              ),
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-            ),
-            child: const CustomText(
-              text: 'Rebook',
-              fontWeight: FontWeight.bold,
-              fontSize: 12,
-              color: AppColors.black,
-            ),
-          ),
+          CustomButton(
+  onTap: () {},
+  title: 'Rebook',
+  fillColor: AppColors.primary,
+),
         ],
       ),
     );

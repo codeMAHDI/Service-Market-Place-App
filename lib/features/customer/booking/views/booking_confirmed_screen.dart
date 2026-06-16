@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:service_market_place_app/global_widgets/custom_button/custom_button.dart';
 import 'package:get/get.dart';
 import 'package:service_market_place_app/core/theme/app_colors.dart';
 import '../../../../global_widgets/custom_text/custom_text.dart';
@@ -50,26 +51,11 @@ class BookingConfirmedScreen extends StatelessWidget {
                 textAlign: TextAlign.center,
               ),
               const Spacer(),
-              SizedBox(
-                width: double.infinity,
-                height: 56,
-                child: ElevatedButton(
-                  onPressed: controller.backToHome,
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: AppColors.primary,
-                    elevation: 0,
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(16),
-                    ),
-                  ),
-                   child: const CustomText(
-                    text: 'Back to Home',
-                    fontSize: 18,
-                    fontWeight: FontWeight.bold,
-                    color: AppColors.white,
-                  ),
-                ),
-              ),
+              CustomButton(
+  onTap: controller.backToHome,
+  title: 'Back to Home',
+  fillColor: AppColors.primary,
+),
             ],
           ),
         ),

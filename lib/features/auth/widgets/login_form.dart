@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:service_market_place_app/global_widgets/custom_button/custom_button.dart';
 import 'package:get/get.dart';
 import 'package:service_market_place_app/core/theme/app_colors.dart';
 import '../view_models/auth_controller.dart';
@@ -65,26 +66,11 @@ class LoginForm extends StatelessWidget {
         const SizedBox(height: 20),
         Obx(() => controller.isLoggingIn.value
             ? const Center(child: CustomLoader())
-            : SizedBox(
-                width: double.infinity,
-                height: 56,
-                child: ElevatedButton(
-                  onPressed: controller.login,
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: AppColors.primary,
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(16),
-                    ),
-                    elevation: 0,
-                  ),
-                  child: const CustomText(
-                    text: 'Login',
-                    fontSize: 18,
-                    fontWeight: FontWeight.bold,
-                    color: AppColors.white,
-                  ),
-                ),
-              )),
+            : CustomButton(
+  onTap: controller.login,
+  title: 'Login',
+  fillColor: AppColors.primary,
+)),
         const SizedBox(height: 30),
         Row(
           mainAxisAlignment: MainAxisAlignment.center,

@@ -5,12 +5,16 @@ import 'package:service_market_place_app/global_widgets/custom_text_field/custom
 import '../../../global_widgets/custom_text/custom_text.dart';
 
 import 'package:service_market_place_app/global_widgets/custom_royel_appbar/custom_royel_appbar.dart';
+import 'package:service_market_place_app/features/profile/view_models/change_password_controller.dart';
+import 'package:service_market_place_app/global_widgets/custom_loader/custom_loader.dart';
+import 'package:service_market_place_app/global_widgets/custom_button/custom_button.dart';
 
 class ChangePasswordScreen extends StatelessWidget {
   const ChangePasswordScreen({super.key});
 
-  @override
   Widget build(BuildContext context) {
+    final controller = Get.put(ChangePasswordController());
+
     return Scaffold(
       backgroundColor: AppColors.background,
       appBar: const CustomRoyelAppbar(
@@ -21,39 +25,26 @@ class ChangePasswordScreen extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 24),
         child: Column(
           children: [
-            _buildFieldGroup('Current Password'),
+            _buildFieldGroup('Current Password', controller.oldPasswordController),
             const SizedBox(height: 24),
-            _buildFieldGroup('New Password'),
+            _buildFieldGroup('New Password', controller.newPasswordController),
             const SizedBox(height: 24),
-            _buildFieldGroup('Confirm Password'),
+            _buildFieldGroup('Confirm Password', controller.confirmPasswordController),
             const SizedBox(height: 60),
-            SizedBox(
-              width: double.infinity,
-              height: 56,
-              child: ElevatedButton(
-                onPressed: () => Get.back(),
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: AppColors.primary,
-                  elevation: 0,
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(16),
-                  ),
-                ),
-                child: const CustomText(
-                  text: 'Update Password',
-                  fontSize: 18,
-                  fontWeight: FontWeight.bold,
-                  color: AppColors.white,
-                ),
-              ),
-            ),
+            Obx(() => controller.isChanging.value
+                ? const Center(child: CustomLoader())
+                : CustomButton(
+                    onTap: controller.changePassword,
+                    title: 'Update Password',
+                    fillColor: AppColors.primary,
+                  )),
           ],
         ),
       ),
     );
   }
 
-  Widget _buildFieldGroup(String label) {
+  Widget _buildFieldGroup(String label, TextEditingController fieldController) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -65,6 +56,7 @@ class ChangePasswordScreen extends StatelessWidget {
         ),
         const SizedBox(height: 8),
         CustomTextField(
+          textEditingController: fieldController,
           hintText: '********',
           isPassword: true,
           fillColor: AppColors.white,

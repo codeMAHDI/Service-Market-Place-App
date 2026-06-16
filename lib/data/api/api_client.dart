@@ -215,23 +215,23 @@ class ApiClient extends GetxService {
       http.MultipartRequest('PATCH', Uri.parse(ApiUrl.baseUrl + uri));
       request.fields.addAll(body);
 
-      if (multipartBody!.isNotEmpty) {
-        // ignore: avoid_function_literals_in_foreach_calls
-        multipartBody.forEach((element) async {
+      if (multipartBody != null && multipartBody.isNotEmpty) {
+        for (var element in multipartBody) {
           debugPrint("path : ${element.file.path}");
 
           var mimeType = lookupMimeType(element.file.path);
 
           debugPrint("MimeType================$mimeType");
 
-          var multipartImg = await http.MultipartFile.fromPath(
-            element.key,
-            element.file.path,
-            contentType: MediaType.parse(mimeType!),
-          );
-          request.files.add(multipartImg);
-          //request.files.add(await http.MultipartFile.fromPath(element.key, element.file.path,contentType: MediaType('video', 'mp4')));
-        });
+          if (mimeType != null) {
+            var multipartImg = await http.MultipartFile.fromPath(
+              element.key,
+              element.file.path,
+              contentType: MediaType.parse(mimeType),
+            );
+            request.files.add(multipartImg);
+          }
+        }
       }
 
       request.headers.addAll(mainHeaders);
@@ -240,10 +240,17 @@ class ApiClient extends GetxService {
       debugPrint(
           '====> API Response: [${response.statusCode}}] $uri\n$content');
 
+      dynamic responseBody;
+      try {
+        responseBody = jsonDecode(content);
+      } catch (e) {
+        responseBody = content;
+      }
+
       return Response(
           statusCode: response.statusCode,
-          statusText: somethingWentWrong,
-          body: content);
+          statusText: response.reasonPhrase,
+          body: responseBody);
     } catch (e) {
       debugPrint('------------${e.toString()}');
 

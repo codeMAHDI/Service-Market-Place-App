@@ -5,25 +5,36 @@ import 'package:service_market_place_app/core/app_routes/app_routes.dart';
 import 'package:service_market_place_app/core/theme/app_colors.dart';
 import 'package:service_market_place_app/global_widgets/custom_dialog/custom_dialog.dart';
 import '../../../global_widgets/custom_text/custom_text.dart';
-import '../widgets/profile_menu_item.dart';
 
 import 'package:service_market_place_app/global_widgets/custom_royel_appbar/custom_royel_appbar.dart';
+import 'package:service_market_place_app/features/profile/view_models/profile_controller.dart';
+import 'package:service_market_place_app/data/api/api_url.dart';
+import 'package:service_market_place_app/global_widgets/custom_loader/custom_loader.dart';
 
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final controller = Get.put(ProfileController());
+
     return Scaffold(
       backgroundColor: AppColors.background,
       appBar: const CustomRoyelAppbar(
         titleName: 'Profile',
       ),
-      body: SingleChildScrollView(
-        padding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 20.h),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
+      body: Obx(() {
+        if (controller.isLoading.value) {
+          return const Center(child: CustomLoader());
+        }
+
+        var profile = controller.profileModel.value;
+
+        return SingleChildScrollView(
+          padding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 20.h),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
             // Profile Header
             Container(
               padding: EdgeInsets.all(16.w),
@@ -46,8 +57,10 @@ class ProfileScreen extends StatelessWidget {
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
                       border: Border.all(color: AppColors.primary, width: 2),
-                      image: const DecorationImage(
-                        image: NetworkImage('https://i.pravatar.cc/150?img=12'),
+                      image: DecorationImage(
+                        image: profile?.photo != null && profile!.photo!.isNotEmpty
+                            ? NetworkImage('${ApiUrl.imageUrl}${profile.photo}')
+                            : const NetworkImage('https://i.pravatar.cc/150?img=12'),
                         fit: BoxFit.cover,
                       ),
                     ),
@@ -58,22 +71,28 @@ class ProfileScreen extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         CustomText(
-                          text: 'John Smith',
+                          text: profile?.name ?? 'Unknown',
                           fontSize: 22.sp,
                           fontWeight: FontWeight.bold,
                           color: AppColors.black,
                         ),
-                        SizedBox(height: 4.h),
-                        CustomText(
-                          text: 'Professional Service Provider',
-                          fontSize: 14.sp,
-                          color: AppColors.greyShade,
-                          fontWeight: FontWeight.w500,
-                        ),
+                        if (controller.userRole.value.toLowerCase() == 'cleaner')
+                          Padding(
+                            padding: EdgeInsets.only(top: 4.h),
+                            child: CustomText(
+                              text: 'Professional ${controller.userRole.value.capitalizeFirst}',
+                              fontSize: 14.sp,
+                              color: AppColors.greyShade,
+                              fontWeight: FontWeight.w500,
+                            ),
+                          )
+                        else
+                          SizedBox(height: 12.h), // Pushes the name slightly up when role text is absent
                       ],
                     ),
                   ),
-                  const Icon(Icons.verified, color: Colors.blue, size: 24),
+                  if (controller.userRole.value.toLowerCase() == 'cleaner')
+                    const Icon(Icons.verified, color: Colors.blue, size: 24),
                 ],
               ),
             ),
@@ -146,7 +165,8 @@ class ProfileScreen extends StatelessWidget {
             SizedBox(height: 40.h),
           ],
         ),
-      ),
+      );
+      }),
     );
   }
 

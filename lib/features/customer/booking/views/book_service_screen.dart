@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:service_market_place_app/global_widgets/custom_button/custom_button.dart';
 import 'package:get/get.dart';
 import 'package:service_market_place_app/core/theme/app_colors.dart';
 import '../../../../global_widgets/custom_text/custom_text.dart';
@@ -82,26 +83,11 @@ class BookServiceScreen extends StatelessWidget {
             
             const SizedBox(height: 16),
             
-            SizedBox(
-              width: double.infinity,
-              height: 56,
-              child: ElevatedButton(
-                onPressed: controller.goToSelectAddOns,
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: AppColors.primary,
-                  elevation: 0,
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(16),
-                  ),
-                ),
-                child: const CustomText(
-                  text: 'Select Add-ons',
-                  fontSize: 18,
-                  fontWeight: FontWeight.bold,
-                  color: AppColors.white,
-                ),
-              ),
-            ),
+            CustomButton(
+  onTap: controller.goToSelectAddOns,
+  title: 'Select Add-ons',
+  fillColor: AppColors.primary,
+),
             const SizedBox(height: 40),
           ],
         ),

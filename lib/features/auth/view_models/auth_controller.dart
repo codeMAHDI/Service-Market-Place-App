@@ -76,7 +76,7 @@ class AuthController extends GetxController {
         headers: {'Content-Type': 'application/json'}
       );
 
-      var jsonResponse = response.body is String ? jsonDecode(response.body) : response.body;
+      var jsonResponse = response.body != null ? (response.body is String ? jsonDecode(response.body) : response.body) : {};
 
       if (response.statusCode == 200 || response.statusCode == 201) {
         // Decode Role and Validate
@@ -266,7 +266,7 @@ class AuthController extends GetxController {
         headers: {'Content-Type': 'application/json'}
       );
 
-      var jsonResponse = response.body is String ? jsonDecode(response.body) : response.body;
+      var jsonResponse = response.body != null ? (response.body is String ? jsonDecode(response.body) : response.body) : {};
 
       if (response.statusCode == 200 || response.statusCode == 201) {
         String successMsg = jsonResponse['data']?['message'] ?? jsonResponse['message'] ?? "Successfully Send Email";
@@ -317,7 +317,7 @@ class AuthController extends GetxController {
           headers: {'Content-Type': 'application/json'}
         );
 
-        var jsonResponse = response.body is String ? jsonDecode(response.body) : response.body;
+        var jsonResponse = response.body != null ? (response.body is String ? jsonDecode(response.body) : response.body) : {};
 
         if (response.statusCode == 200 || response.statusCode == 201) {
           String successMsg = jsonResponse['message'] ?? "OTP Verified Successfully";
@@ -364,7 +364,7 @@ class AuthController extends GetxController {
           headers: {'Content-Type': 'application/json'}
         );
 
-        var jsonResponse = response.body is String ? jsonDecode(response.body) : response.body;
+        var jsonResponse = response.body != null ? (response.body is String ? jsonDecode(response.body) : response.body) : {};
 
         if (response.statusCode == 200 || response.statusCode == 201) {
           String successMsg = jsonResponse['message'] ?? "Successfully Verify User";
@@ -429,7 +429,7 @@ class AuthController extends GetxController {
         headers: {'Content-Type': 'application/json'}
       );
 
-      var jsonResponse = response.body is String ? jsonDecode(response.body) : response.body;
+      var jsonResponse = response.body != null ? (response.body is String ? jsonDecode(response.body) : response.body) : {};
 
       if (response.statusCode == 200 || response.statusCode == 201) {
         String successMsg = jsonResponse['data']?['message'] ?? jsonResponse['message'] ?? "Successfully Reset Password";

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:service_market_place_app/global_widgets/custom_button/custom_button.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 import 'package:service_market_place_app/core/theme/app_colors.dart';
@@ -165,26 +166,11 @@ class ReviewServiceScreen extends StatelessWidget {
             
             const SizedBox(height: 40),
             
-            SizedBox(
-              width: double.infinity,
-              height: 56,
-              child: ElevatedButton(
-                onPressed: controller.confirmAndPay,
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: AppColors.primary,
-                  elevation: 0,
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(16),
-                  ),
-                ),
-                child: const CustomText(
-                  text: 'Confirm & Pay',
-                  fontSize: 18,
-                  fontWeight: FontWeight.bold,
-                  color: AppColors.white,
-                ),
-              ),
-            ),
+            CustomButton(
+  onTap: controller.confirmAndPay,
+  title: 'Confirm & Pay',
+  fillColor: AppColors.primary,
+),
           ],
         ),
       ),

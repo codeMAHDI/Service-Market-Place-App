@@ -5,13 +5,19 @@ import 'package:service_market_place_app/utils/app_images/app_images.dart';
 import 'package:service_market_place_app/global_widgets/custom_text_field/custom_text_field.dart';
 import '../../../global_widgets/custom_text/custom_text.dart';
 
+import 'dart:io';
 import 'package:service_market_place_app/global_widgets/custom_royel_appbar/custom_royel_appbar.dart';
-
+import 'package:service_market_place_app/features/profile/view_models/edit_profile_controller.dart';
+import 'package:service_market_place_app/features/profile/view_models/profile_controller.dart';
+import 'package:service_market_place_app/data/api/api_url.dart';
+import 'package:service_market_place_app/global_widgets/custom_loader/custom_loader.dart';
+import 'package:service_market_place_app/global_widgets/custom_button/custom_button.dart';
 class EditProfileScreen extends StatelessWidget {
   const EditProfileScreen({super.key});
 
-  @override
   Widget build(BuildContext context) {
+    final controller = Get.put(EditProfileController());
+    final profileController = Get.find<ProfileController>();
     return Scaffold(
       backgroundColor: AppColors.background,
       appBar: const CustomRoyelAppbar(
@@ -25,35 +31,54 @@ class EditProfileScreen extends StatelessWidget {
             Center(
               child: Column(
                 children: [
-                  Stack(
-                    children: [
-                      ClipRRect(
-                        borderRadius: BorderRadius.circular(60),
-                        child: Image.asset(
-                          AppImages.premiumBarberShop,
-                          width: 120,
-                          height: 120,
-                          fit: BoxFit.cover,
-                        ),
-                      ),
-                      Positioned(
-                        bottom: 0,
-                        right: 0,
-                        child: Container(
-                          padding: const EdgeInsets.all(8),
-                          decoration: BoxDecoration(
-                            color: AppColors.background,
-                            shape: BoxShape.circle,
-                            border: Border.all(color: AppColors.gery2.withOpacity(0.2)),
+                  GestureDetector(
+                    onTap: controller.pickImage,
+                    child: Stack(
+                      children: [
+                        Obx(() {
+                          var profile = profileController.profileModel.value;
+                          ImageProvider imageProvider;
+                          
+                          if (controller.selectedImagePath.value.isNotEmpty) {
+                            imageProvider = FileImage(File(controller.selectedImagePath.value));
+                          } else if (profile?.photo != null && profile!.photo!.isNotEmpty) {
+                            imageProvider = NetworkImage('${ApiUrl.imageUrl}${profile.photo}');
+                          } else {
+                            imageProvider = const NetworkImage('https://i.pravatar.cc/150?img=12');
+                          }
+
+                          return Container(
+                            width: 120,
+                            height: 120,
+                            decoration: BoxDecoration(
+                              shape: BoxShape.circle,
+                              border: Border.all(color: AppColors.primary, width: 2),
+                              image: DecorationImage(
+                                image: imageProvider,
+                                fit: BoxFit.cover,
+                              ),
+                            ),
+                          );
+                        }),
+                        Positioned(
+                          bottom: 0,
+                          right: 0,
+                          child: Container(
+                            padding: const EdgeInsets.all(8),
+                            decoration: BoxDecoration(
+                              color: AppColors.background,
+                              shape: BoxShape.circle,
+                              border: Border.all(color: AppColors.gery2.withOpacity(0.2)),
+                            ),
+                            child: const Icon(
+                              Icons.camera_alt,
+                              color: AppColors.primary,
+                              size: 20,
+                            ),
                           ),
-                          child: const Icon(
-                            Icons.camera_alt,
-                            color: AppColors.primary,
-                            size: 20,
-                          ),
                         ),
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
                   const SizedBox(height: 16),
                   CustomText(
@@ -65,41 +90,28 @@ class EditProfileScreen extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 40),
-            _buildFieldGroup('Name', 'John smith'),
+            _buildFieldGroup('Name', 'Enter your name', controller.nameController),
             const SizedBox(height: 24),
-            _buildFieldGroup('Date of Birth', '28/11/1997'),
+            _buildFieldGroup('Date of Birth', 'YYYY-MM-DD', controller.dateOfBirthController),
             const SizedBox(height: 24),
-            _buildFieldGroup('Country', 'United States'),
+            _buildFieldGroup('Country', 'Enter your country', controller.countryController),
             const SizedBox(height: 24),
-            _buildFieldGroup('Phone number', '+1234567890'),
+            _buildFieldGroup('Phone number', 'Enter phone number', controller.phoneNumberController),
             const SizedBox(height: 40),
-            SizedBox(
-              width: double.infinity,
-              height: 56,
-              child: ElevatedButton(
-                onPressed: () => Get.back(),
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: AppColors.primary,
-                  elevation: 0,
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(16),
-                  ),
-                ),
-                child: const CustomText(
-                  text: 'Save',
-                  fontSize: 18,
-                  fontWeight: FontWeight.bold,
-                  color: AppColors.white,
-                ),
-              ),
-            ),
+            Obx(() => controller.isUpdating.value
+                ? const Center(child: CustomLoader())
+                : CustomButton(
+                    onTap: controller.updateProfile,
+                    title: 'Save',
+                    fillColor: AppColors.primary,
+                  )),
           ],
         ),
       ),
     );
   }
 
-  Widget _buildFieldGroup(String label, String initialValue) {
+  Widget _buildFieldGroup(String label, String hint, TextEditingController fieldController) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -111,7 +123,8 @@ class EditProfileScreen extends StatelessWidget {
         ),
         const SizedBox(height: 8),
         CustomTextField(
-          hintText: initialValue,
+          textEditingController: fieldController,
+          hintText: hint,
           fillColor: AppColors.white,
           fieldBorderColor: AppColors.gery2.withOpacity(0.3),
         ),

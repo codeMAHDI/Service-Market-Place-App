@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:service_market_place_app/global_widgets/custom_button/custom_button.dart';
 import 'package:get/get.dart';
 import 'package:service_market_place_app/core/theme/app_colors.dart';
 import '../view_models/auth_controller.dart';
@@ -101,26 +102,11 @@ class RegisterForm extends StatelessWidget {
         const SizedBox(height: 30),
         Obx(() => controller.isRegistering.value
             ? const Center(child: CustomLoader())
-            : SizedBox(
-                width: double.infinity,
-                height: 56,
-                child: ElevatedButton(
-                  onPressed: controller.register,
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: AppColors.primary,
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(16),
-                    ),
-                    elevation: 0,
-                  ),
-                  child: const CustomText(
-                    text: 'Sign Up',
-                    fontSize: 18,
-                    fontWeight: FontWeight.bold,
-                    color: AppColors.white,
-                  ),
-                ),
-              )),
+            : CustomButton(
+  onTap: controller.register,
+  title: 'Sign Up',
+  fillColor: AppColors.primary,
+)),
         const SizedBox(height: 40),
       ],
     );

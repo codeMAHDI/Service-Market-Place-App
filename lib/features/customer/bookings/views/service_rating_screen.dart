@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:service_market_place_app/global_widgets/custom_button/custom_button.dart';
 import 'package:get/get.dart';
 import 'package:service_market_place_app/core/theme/app_colors.dart';
 import 'package:service_market_place_app/utils/app_images/app_images.dart';
@@ -217,26 +218,11 @@ class ServiceRatingScreen extends GetView<ServiceRatingController> {
             const SizedBox(height: 40),
 
             // Submit Button
-            SizedBox(
-              width: double.infinity,
-              height: 56,
-              child: ElevatedButton(
-                onPressed: controller.submitReview,
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: AppColors.primary,
-                  elevation: 0,
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(16),
-                  ),
-                ),
-                child: const CustomText(
-                  text: 'Submit Review',
-                  fontSize: 16,
-                  fontWeight: FontWeight.bold,
-                  color: AppColors.white,
-                ),
-              ),
-            ),
+            CustomButton(
+  onTap: controller.submitReview,
+  title: 'Submit Review',
+  fillColor: AppColors.primary,
+),
             const SizedBox(height: 20),
           ],
         ),

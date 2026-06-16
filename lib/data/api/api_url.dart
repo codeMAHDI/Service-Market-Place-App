@@ -16,13 +16,16 @@ class ApiUrl {
   static const String resetPassword = "user/reset_password";
 
   ///========================= Profile Screen=========================
-  ///
+
   static const String myProfile = "auth/myprofile";
   static const String updateProfile = "auth/update_my_profile";
   static const String changePassword = "user/change_password";
 
 
   ///========================= Legal Documents =========================
+  static const String aboutUs = "setting/find_by_about_us";
+  static const String privacyPolicy = "setting/find_by_privacy_policys";
+  static const String termsConditions = "setting/find_by_terms_conditions";
 
 
   ///========================= Provider Profile Setup =========================

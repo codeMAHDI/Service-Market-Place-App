@@ -8,6 +8,10 @@ import 'custom_nav_bar.dart';
 import 'package:service_market_place_app/features/chat/views/chat_list_screen.dart';
 import 'package:service_market_place_app/features/profile/views/profile_screen.dart';
 
+import 'dart:io';
+import 'package:flutter/services.dart';
+import 'package:service_market_place_app/global_widgets/custom_dialog/custom_dialog.dart';
+
 class CustomerNavBar extends StatelessWidget {
   const CustomerNavBar({super.key});
 
@@ -22,7 +26,26 @@ class CustomerNavBar extends StatelessWidget {
       const ProfileScreen(),
     ];
 
-    return Scaffold(
+    return WillPopScope(
+      onWillPop: () async {
+        if (controller.selectedIndex.value > 0) {
+          controller.changeIndex(controller.selectedIndex.value - 1);
+          return false;
+        } else {
+          CustomConfirmationDialog.show(
+            title: 'Do you want to close the App?',
+            onYesTap: () {
+              if (Platform.isAndroid) {
+                SystemNavigator.pop();
+              } else {
+                exit(0);
+              }
+            },
+          );
+          return false;
+        }
+      },
+      child: Scaffold(
       extendBody: true,
       backgroundColor: AppColors.background,
       body: Obx(() => screens[controller.selectedIndex.value]),
@@ -32,6 +55,7 @@ class CustomerNavBar extends StatelessWidget {
           selectedIndex: controller.selectedIndex.value,
           onItemSelected: controller.changeIndex,
         ),
+      ),
       ),
     );
   }

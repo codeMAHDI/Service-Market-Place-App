@@ -57,10 +57,11 @@ class BookAgainCard extends StatelessWidget {
             ),
           ),
           CustomButton(
-  onTap: () {},
-  title: 'Rebook',
-  fillColor: AppColors.primary,
-),
+            onTap: () {},
+            title: 'Rebook',
+            fillColor: AppColors.primary,
+            width: 100,
+          ),
         ],
       ),
     );

@@ -5,6 +5,10 @@ import 'package:service_market_place_app/global_widgets/custom_nav_bar/custom_na
 import 'package:service_market_place_app/features/choose_role/view_models/choose_role_controller.dart';
 import '../view_models/customer_dashboard_controller.dart';
 
+import 'dart:io';
+import 'package:flutter/services.dart';
+import 'package:service_market_place_app/global_widgets/custom_dialog/custom_dialog.dart';
+
 class CustomerDashboardScreen extends StatelessWidget {
   const CustomerDashboardScreen({super.key});
 
@@ -20,7 +24,26 @@ class CustomerDashboardScreen extends StatelessWidget {
       }
     }
 
-    return Scaffold(
+    return WillPopScope(
+      onWillPop: () async {
+        if (controller.selectedIndex.value > 0) {
+          controller.changePage(controller.selectedIndex.value - 1);
+          return false;
+        } else {
+          CustomConfirmationDialog.show(
+            title: 'Do you want to close the App?',
+            onYesTap: () {
+              if (Platform.isAndroid) {
+                SystemNavigator.pop();
+              } else {
+                exit(0);
+              }
+            },
+          );
+          return false;
+        }
+      },
+      child: Scaffold(
       extendBody: true,
       backgroundColor: AppColors.background,
       body: Stack(
@@ -38,6 +61,7 @@ class CustomerDashboardScreen extends StatelessWidget {
                 )),
           ),
         ],
+      ),
       ),
     );
   }

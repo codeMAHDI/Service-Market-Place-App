@@ -7,7 +7,7 @@ class ApiUrl {
 
 
   ///========================= Authentication =========================
-  ///
+
   static const String signUp = "user/create_user";
   static const String verifyOtp = "user/user_verification";
   static const String login = "auth/login_user";
@@ -23,6 +23,7 @@ class ApiUrl {
 
 
   ///========================= Legal Documents =========================
+
   static const String aboutUs = "setting/find_by_about_us";
   static const String privacyPolicy = "setting/find_by_privacy_policys";
   static const String termsConditions = "setting/find_by_terms_conditions";

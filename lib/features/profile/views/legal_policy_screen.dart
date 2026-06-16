@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:service_market_place_app/core/theme/app_colors.dart';
-import '../../../global_widgets/custom_text/custom_text.dart';
 
 import 'package:flutter_widget_from_html/flutter_widget_from_html.dart';
 import 'package:service_market_place_app/features/profile/view_models/legal_policy_controller.dart';

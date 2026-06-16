@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:service_market_place_app/core/theme/app_colors.dart';
-import 'package:service_market_place_app/utils/app_images/app_images.dart';
 import 'package:service_market_place_app/global_widgets/custom_text_field/custom_text_field.dart';
 import '../../../global_widgets/custom_text/custom_text.dart';
 

@@ -37,7 +37,6 @@ import 'package:service_market_place_app/features/splash/bindings/splash_binding
 import 'package:service_market_place_app/features/onboarding/bindings/onboarding_binding.dart';
 import 'package:service_market_place_app/features/choose_role/bindings/choose_role_binding.dart';
 import 'package:service_market_place_app/features/auth/bindings/auth_binding.dart';
-import 'package:service_market_place_app/features/provider/earnings/bindings/provider_earnings_binding.dart';
 import 'package:service_market_place_app/features/provider/home/bindings/provider_home_binding.dart';
 import 'package:service_market_place_app/features/provider/jobs/bindings/open_jobs_binding.dart';
 import 'package:service_market_place_app/features/provider/jobs/bindings/job_details_binding.dart';

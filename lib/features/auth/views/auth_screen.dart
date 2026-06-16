@@ -3,7 +3,6 @@ import 'package:get/get.dart';
 import 'package:service_market_place_app/core/theme/app_colors.dart';
 import 'package:service_market_place_app/utils/app_images/app_images.dart';
 import '../view_models/auth_controller.dart';
-import '../view_models/auth_controller.dart';
 import '../../../global_widgets/custom_text/custom_text.dart';
 import '../widgets/auth_toggle_bar.dart';
 import '../widgets/login_form.dart';

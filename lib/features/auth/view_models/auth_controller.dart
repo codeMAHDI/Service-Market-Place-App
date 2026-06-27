@@ -10,27 +10,22 @@ import 'package:service_market_place_app/utils/app_const/app_const.dart';
 import 'package:service_market_place_app/data/local/shared_prefe.dart';
 import 'package:jwt_decoder/jwt_decoder.dart';
 class AuthController extends GetxController {
-  // Toggle State
   var isLogin = true.obs;
 
-  // Controllers for Login
   final loginEmailController = TextEditingController();
   final loginPasswordController = TextEditingController();
 
-  // Controllers for Register
   final registerNameController = TextEditingController();
   final registerEmailController = TextEditingController();
   final registerLocationController = TextEditingController();
   final registerPasswordController = TextEditingController();
   final registerConfirmPasswordController = TextEditingController();
 
-  // Controllers for Forgot Password
   final forgotPasswordEmailController = TextEditingController();
 
   final newPasswordController = TextEditingController();
   final confirmNewPasswordController = TextEditingController();
 
-  // OTP & Reset Password
   var currentOtp = ''.obs;
   String resetPasswordToken = '';
 
@@ -41,7 +36,6 @@ class AuthController extends GetxController {
   var isLoggingIn = false.obs;
 
   Future<void> login() async {
-    // Input Validation
     if (loginEmailController.text.trim().isEmpty) {
       showCustomSnackBar("Email cannot be empty", isError: true);
       return;
@@ -79,32 +73,27 @@ class AuthController extends GetxController {
       var jsonResponse = response.body != null ? (response.body is String ? jsonDecode(response.body) : response.body) : {};
 
       if (response.statusCode == 200 || response.statusCode == 201) {
-        // Decode Role and Validate
         String? accessToken = jsonResponse['data']?['accessToken'];
-        String role = 'customer'; // Default role
+        String role = 'customer';
 
         if (accessToken != null && accessToken.isNotEmpty) {
           try {
-            // Decode the token to get actual role
             Map<String, dynamic> decodedToken = JwtDecoder.decode(accessToken);
             role = decodedToken['role']?.toString().toLowerCase() ?? 'customer';
             debugPrint("Decoded Role: $role | Selected Role: $selectedRole");
 
-            // Validate if the backend role matches the selected role
             if (role != selectedRole) {
               showCustomSnackBar("You are not allowed to login as a ${selectedRole.capitalizeFirst}.", isError: true);
               isLoggingIn.value = false;
-              return; // Stop login process
+              return;
             }
 
-            // Save token only if validation passes
             await SharePrefsHelper.setString(AppConstants.bearerToken, accessToken);
           } catch (e) {
             debugPrint("Error decoding token: $e");
           }
         }
 
-        // If validation passed, show success message
         String successMsg = jsonResponse['message'] ?? "Successfully Login";
         showCustomSnackBar(successMsg, isError: false);
 
@@ -112,7 +101,6 @@ class AuthController extends GetxController {
         loginPasswordController.clear();
         currentOtp.value = '';
 
-        // Navigate based on decoded role
         if (role.toLowerCase() == 'cleaner') {
           Get.offAllNamed(AppRoutes.cleanerProfileSetupScreen);
         } else {
@@ -130,11 +118,9 @@ class AuthController extends GetxController {
     }
   }
 
-  // Status
   var isRegistering = false.obs;
 
   Future<void> register() async {
-    // [Step 1] Input Validation
     if (registerNameController.text.trim().isEmpty ||
         registerEmailController.text.trim().isEmpty ||
         registerLocationController.text.trim().isEmpty) {
@@ -167,17 +153,14 @@ class AuthController extends GetxController {
       return;
     }
 
-    // [Step 2] Loading Start
     isRegistering.value = true;
 
     try {
-      // Get selected role from ChooseRoleController
-      String role = 'customer'; // Default role
+      String role = 'customer';
       if (Get.isRegistered<ChooseRoleController>()) {
         role = Get.find<ChooseRoleController>().selectedRole.value.toLowerCase();
       }
 
-      // [Step 3] Prepare Request Body
       Map<String, String> body = {
         "name": registerNameController.text.trim(),
         "email": registerEmailController.text.trim(),
@@ -186,26 +169,21 @@ class AuthController extends GetxController {
         "location": registerLocationController.text.trim(),
       };
 
-      // [Step 4] Without File (Raw JSON Request)
       var response = await ApiClient.postData(
         ApiUrl.signUp, 
         jsonEncode(body), 
         headers: {'Content-Type': 'application/json'} 
       );
 
-      // [Step 5] Universal Decoding
-      var jsonResponse = response.body is String 
+      var jsonResponse = response.body is String
           ? jsonDecode(response.body) 
           : response.body;
 
-      // [Step 6] Status Check (200 OK or 201 Created)
       if (response.statusCode == 200 || response.statusCode == 201) {
         
-        // [Step 7] Success Logic
         String successMsg = jsonResponse['data']?['message'] ?? "Account created successfully. OTP sent to email.";
         showCustomSnackBar(successMsg, isError: false);
         
-        // Navigate to OTP Screen
         Get.toNamed(
           AppRoutes.verifyOtpScreen, 
           arguments: {
@@ -215,17 +193,14 @@ class AuthController extends GetxController {
         );
 
       } else {
-        // [Step 8] API Error Handling
         String errorMsg = jsonResponse['message'] ?? "Registration failed";
         showCustomSnackBar(errorMsg, isError: true);
       }
 
     } catch (e) {
-      // [Step 9] Exception Handling
       debugPrint("Error in register: $e");
       showCustomSnackBar("Something went wrong", isError: true);
     } finally {
-      // [Step 10] Stop Loading
       isRegistering.value = false;
     }
   }
@@ -304,7 +279,6 @@ class AuthController extends GetxController {
     bool isFromSignUp = Get.arguments?['isFromSignUp'] ?? false;
 
     if (isFromSignUp) {
-      // -------------------- SIGN UP OTP VERIFICATION --------------------
       isVerifyingOtp.value = true;
       try {
         Map<String, String> body = {
@@ -323,16 +297,13 @@ class AuthController extends GetxController {
           String successMsg = jsonResponse['message'] ?? "OTP Verified Successfully";
           showCustomSnackBar(successMsg, isError: false);
 
-          // Save Token to Local Storage
           String? accessToken = jsonResponse['data']?['accessToken'];
           if (accessToken != null && accessToken.isNotEmpty) {
             await SharePrefsHelper.setString(AppConstants.bearerToken, accessToken);
           }
 
-          // Go back to login screen
-          // We use Get.until to avoid destroying the AuthController while the screen is still in stack
+
           Get.until((route) => route.settings.name == AppRoutes.authScreen);
-          // Optional: switch to login tab and clear fields
           isLogin.value = true;
           registerNameController.clear();
           registerEmailController.clear();
@@ -351,7 +322,6 @@ class AuthController extends GetxController {
         isVerifyingOtp.value = false;
       }
     } else {
-      // -------------------- FORGOT PASSWORD OTP VERIFICATION --------------------
       isVerifyingOtp.value = true;
       try {
         Map<String, String> body = {
@@ -370,7 +340,6 @@ class AuthController extends GetxController {
           String successMsg = jsonResponse['message'] ?? "Successfully Verify User";
           showCustomSnackBar(successMsg, isError: false);
 
-          // Save Token to local storage and variable
           String? accessToken = jsonResponse['data']?['accessToken'];
           if (accessToken != null && accessToken.isNotEmpty) {
             await SharePrefsHelper.setString(AppConstants.bearerToken, accessToken);
@@ -413,7 +382,6 @@ class AuthController extends GetxController {
     isResettingPassword.value = true;
 
     try {
-      // If resetPasswordToken is empty, try to get from local storage just in case
       if (resetPasswordToken.isEmpty) {
         resetPasswordToken = await SharePrefsHelper.getString(AppConstants.bearerToken);
       }
@@ -440,7 +408,6 @@ class AuthController extends GetxController {
         forgotPasswordEmailController.clear();
         resetPasswordToken = '';
 
-        // Navigate back to login
         Get.offAllNamed(AppRoutes.authScreen);
       } else {
         String errorMsg = jsonResponse['message'] ?? "Failed to reset password";

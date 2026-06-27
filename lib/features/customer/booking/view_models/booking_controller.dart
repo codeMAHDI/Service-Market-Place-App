@@ -2,10 +2,7 @@ import 'package:get/get.dart';
 import 'package:service_market_place_app/core/app_routes/app_routes.dart';
 
 class BookingController extends GetxController {
-  // State for Book Service Screen
-  // Keeping it simple for UI demo
-  
-  // State for Customize Service Screen (Add-ons)
+
   var selectedAddOns = <String>[].obs;
   
   final double basePrice = 49.00;

@@ -6,11 +6,7 @@ class ChooseRoleController extends GetxController {
 
   void selectRole(String role) {
     selectedRole.value = role;
-    
-    // Save the selected role locally if needed
-    // Get.find<LocalAuth>().saveRole(role);
-    
-    // Navigate to Auth Screen
+
     Get.toNamed(AppRoutes.authScreen);
   }
 }

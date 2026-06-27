@@ -31,9 +31,7 @@ class AuthScreen extends StatelessWidget {
                 width: 70,
               ),
               const SizedBox(height: 16),
-              
-              // Only show this text on login view based on the screenshot, 
-              // or maybe it's always there. Let's make it conditional or static.
+
               Obx(() => controller.isLogin.value 
                 ? const CustomText(
                     text: 'Get started with easy cleaning services',

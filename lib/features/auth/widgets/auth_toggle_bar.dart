@@ -18,7 +18,7 @@ class AuthToggleBar extends StatelessWidget {
       height: 56,
       padding: const EdgeInsets.all(4),
       decoration: BoxDecoration(
-        color: const Color(0xFFF8F9FA), // Very light grey background
+        color: const Color(0xFFF8F9FA),
         borderRadius: BorderRadius.circular(16),
       ),
       child: Row(

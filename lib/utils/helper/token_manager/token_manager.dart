@@ -5,7 +5,6 @@ import 'package:flutter/foundation.dart';
 class TokenManager {
   static const String _keyEmail = "currentUserEmail";
 
-  /// Save login data locally
   static Future<void> saveTokens({
     required String accessToken,
     required String refreshToken,
@@ -50,9 +49,6 @@ class TokenManager {
     await SharePrefsHelper.remove(AppConstants.bearerToken);
     await SharePrefsHelper.remove(AppConstants.refreshToken);
     await SharePrefsHelper.remove(AppConstants.role);
-    // Note: If you want to remember the email for next login, don't clear email.
-    // However, for strict logout, clearing it is safer.
-    // await SharePrefsHelper.remove(_keyEmail); // Kept if you need it for auto-filling login screen.
     debugPrint("Tokens cleared.");
   }
 }

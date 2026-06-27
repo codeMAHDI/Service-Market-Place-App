@@ -5,9 +5,7 @@ import '../../core/theme/app_colors.dart';
 import '../custom_text/custom_text.dart';
 
 class ConfirmationDialog {
-  /// Shows a confirmation dialog with Yes/No buttons.
-  /// [title] is the question text.
-  /// [onYes] is the callback for the Yes button.
+
   static void show({
     required String title,
     required VoidCallback onYes,
@@ -35,7 +33,6 @@ class ConfirmationDialog {
               SizedBox(height: 24.h),
               Row(
                 children: [
-                  // Yes Button
                   Expanded(
                     child: GestureDetector(
                       onTap: () {
